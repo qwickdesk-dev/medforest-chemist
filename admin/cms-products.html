@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog, Banners, Coupons & Unlisted CMS | MedForest Owner Admin</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .cms-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .cms-tab-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .cms-tab-btn.active,
+    .cms-tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .mini-prod-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: contain;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      padding: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Owner Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Owner ERP</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Owner Authentication Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Sign in with the Founder account to manage store catalog, banners, coupons, and unlisted requests.
+      </p>
+      <a href="index.html" class="btn btn-primary btn-lg btn-block mt-3">Go to Admin Login →</a>
+    </div>
+  </div>
+
+  <!-- Authenticated Owner ERP Shell -->
+  <div id="adminPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
+
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link active">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+            <span class="sidebar-badge" id="navUnlistedBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link">
+            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Store CMS: Products, Banners, Coupons & Unlisted</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <div class="user-chip">
+            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- 4-Tab CMS Switcher -->
+        <div class="cms-tabs-bar" id="cmsTabsBar">
+          <button type="button" class="cms-tab-btn active" data-cmstab="products">💊 Store Catalog & New Launches</button>
+          <button type="button" class="cms-tab-btn" data-cmstab="unlisted">📸 CX Unlisted Requests (<span id="tabUnlistedCount">0</span>)</button>
+          <button type="button" class="cms-tab-btn" data-cmstab="banners">🖼️ Promotional Banners</button>
+          <button type="button" class="cms-tab-btn" data-cmstab="coupons">🏷️ Discount Coupons</button>
+        </div>
+
+        <!-- TAB 1: STORE CATALOG & NEWLY LAUNCHED -->
+        <section class="cms-panel" id="cmsPanel-products">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <!-- Add New Product Card -->
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-emerald">Live Storefront Sync</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Add Product to Catalog</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Published items appear immediately on the public store and Customer Portal.
+              </p>
+
+              <form id="addProductForm">
+                <div class="form-group">
+                  <label class="form-label" for="prodName">Product Name & Pack Size</label>
+                  <input type="text" id="prodName" class="form-control" required placeholder="e.g., Bioderma Atoderm Creme 200ml" />
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="prodBrand">Brand / Manufacturer</label>
+                    <input type="text" id="prodBrand" class="form-control" required placeholder="e.g., Bioderma / Cipla" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prodCategory">Store Category</label>
+                    <select id="prodCategory" class="form-control" required>
+                      <option value="Derma & Skin">Derma & Skin</option>
+                      <option value="Vitamins & Nutrition">Vitamins & Nutrition</option>
+                      <option value="Diabetic & Cardiac Care">Diabetic & Cardiac Care</option>
+                      <option value="Baby & Mother Care">Baby & Mother Care</option>
+                      <option value="Devices & Ortho">Devices & Ortho</option>
+                      <option value="Ayurvedic & Herbal">Ayurvedic & Herbal</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="prodMrp">Printed MRP (₹)</label>
+                    <input type="number" id="prodMrp" class="form-control" min="1" required placeholder="e.g., 699" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prodPrice">MedForest Selling Price (₹)</label>
+                    <input type="number" id="prodPrice" class="form-control" min="1" required placeholder="e.g., 599" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodImageFile">Product Pack Photo (Cloudinary Upload)</label>
+                  <input type="file" id="prodImageFile" class="form-control" accept="image/*" />
+                </div>
+
+                <div style="display:flex; gap:18px; margin-bottom:14px; font-size:0.83rem; font-weight:700;">
+                  <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+                    <input type="checkbox" id="prodIsNew" checked style="width:16px; height:16px; accent-color:var(--primary);" />
+                    <span>Tag as "Newly Launched"</span>
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+                    <input type="checkbox" id="prodInStock" checked style="width:16px; height:16px; accent-color:var(--primary);" />
+                    <span>In Stock</span>
+                  </label>
+                </div>
+
+                <button type="submit" id="saveProdBtn" class="btn btn-primary btn-block">
+                  Publish Product to Store →
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Inventory List -->
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                <h2 style="font-size:1.08rem; font-weight:800;">Live Store Products (<span id="totalProductsBadge">0</span>)</h2>
+                <input type="text" id="adminProdFilter" class="form-control" style="max-width:210px;" placeholder="Filter catalog..." />
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>MRP / Offer</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminProductsTableBody">
+                    <tr><td colspan="4" class="text-muted" style="text-align:center;">Loading catalog...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CUSTOMER UNLISTED PRODUCT REQUESTS -->
+        <section class="cms-panel hidden" id="cmsPanel-unlisted">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.12rem; font-weight:800;">Customer Unlisted Item Requests (Photo + MRP)</h2>
+                <p class="text-muted" style="font-size:0.8rem;">
+                  Review items requested by Nanded customers. Approving publishes the item directly into your live Store Catalog and alerts the customer.
+                </p>
+              </div>
+            </div>
+
+            <div id="adminUnlistedFeed">
+              <p class="text-muted" style="font-size:0.84rem;">No unlisted product requests yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PROMOTIONAL BANNERS (CLOUDINARY) -->
+        <section class="cms-panel hidden" id="cmsPanel-banners">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-emerald">Homepage & Offers CMS</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Upload Promotional Discount Banner</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Publish seasonal discounts, derma fests, or chronic care banners to the storefront.
+              </p>
+
+              <form id="addBannerForm">
+                <div class="form-group">
+                  <label class="form-label" for="bannerTitle">Banner Headline</label>
+                  <input type="text" id="bannerTitle" class="form-control" required placeholder="e.g., Flat 18% Off on Diabetic & Cardiac Essentials" />
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="bannerTag">Offer Category Badge</label>
+                    <select id="bannerTag" class="form-control">
+                      <option value="Wellness Offer">Wellness Offer</option>
+                      <option value="Nanded Care">Nanded Care</option>
+                      <option value="Baby & Nutrition">Baby & Nutrition</option>
+                      <option value="Devices & Ortho">Devices & Ortho</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bannerLink">Destination Action</label>
+                    <select id="bannerLink" class="form-control">
+                      <option value="products.html">Open Wellness Store</option>
+                      <option value="promotions.html">Open Promotions & Coupons</option>
+                      <option value="cx/regular-meds.html">Open Monthly Refill Alerts</option>
+                      <option value="wa">Open WhatsApp Rx Desk</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bannerDesc">Offer Subtitle / Details</label>
+                  <input type="text" id="bannerDesc" class="form-control" required placeholder="Short offer description for Nanded customers..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bannerFile">Banner Graphic (Cloudinary Upload)</label>
+                  <input type="file" id="bannerFile" class="form-control" accept="image/*" required />
+                </div>
+
+                <button type="submit" id="saveBannerBtn" class="btn btn-primary btn-block">
+                  Upload & Publish Banner →
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">Active Promotional Banners</h2>
+              <div id="adminBannersList">
+                <p class="text-muted" style="font-size:0.84rem;">Loading promotional banners...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: DISCOUNT COUPONS -->
+        <section class="cms-panel hidden" id="cmsPanel-coupons">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-amber">Cart Checkout Promos</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Create Store Coupon Code</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Customers can copy active coupons from the Promotions page and redeem them in their Cart.
+              </p>
+
+              <form id="addCouponForm">
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="coupCode">Coupon Code</label>
+                    <input type="text" id="coupCode" class="form-control" required placeholder="e.g., NANDED150" style="text-transform:uppercase;" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="coupType">Discount Type</label>
+                    <select id="coupType" class="form-control">
+                      <option value="flat">Flat Amount (₹ Off)</option>
+                      <option value="percent">Percentage (% Off)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-3" style="gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="coupValue">Discount Value</label>
+                    <input type="number" id="coupValue" class="form-control" min="1" required placeholder="150 or 15" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="coupMinOrder">Min Order (₹)</label>
+                    <input type="number" id="coupMinOrder" class="form-control" min="0" value="499" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="coupMaxDisc">Max Cap (₹ if %)</label>
+                    <input type="number" id="coupMaxDisc" class="form-control" min="0" placeholder="250" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="coupTitle">Offer Headline</label>
+                  <input type="text" id="coupTitle" class="form-control" required placeholder="e.g., Flat ₹150 Off on Wellness Orders Above ₹999" />
+                </div>
+
+                <button type="submit" id="saveCouponBtn" class="btn btn-primary btn-block">
+                  Create & Activate Coupon →
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">Store Coupon Codes</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Code & Title</th>
+                      <th>Benefit</th>
+                      <th>Status</th>
+                      <th>Manage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCouponsTableBody">
+                    <tr><td colspan="4" class="text-muted" style="text-align:center;">Loading coupons...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      deleteRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      updateRecord,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      calcDiscountPercent,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let allProducts = [];
+    let allUnlisted = [];
+    let allBanners = [];
+    let allCoupons = [];
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    // CMS Tab Switcher
+    document.querySelectorAll("#cmsTabsBar .cms-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cmsTabsBar .cms-tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".cms-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(`cmsPanel-${btn.dataset.cmstab}`)?.classList.remove("hidden");
+      });
+    });
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo || roleInfo.role !== "admin") {
+        window.location.href = roleInfo?.role === "staff" ? "../staff/dashboard.html" : "index.html";
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      listenCollection("products", (items) => {
+        allProducts = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderProductsTable();
+      });
+
+      listenCollection("unlisted_requests", (items) => {
+        allUnlisted = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const pendingCnt = allUnlisted.filter((u) => (u.status || "pending") === "pending").length;
+        document.getElementById("navUnlistedBadge").textContent = pendingCnt;
+        document.getElementById("tabUnlistedCount").textContent = pendingCnt;
+        renderUnlistedFeed();
+      });
+
+      listenCollection("promotions", (items) => {
+        allBanners = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderBannersList();
+      });
+
+      listenCollection("coupons", (items) => {
+        allCoupons = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderCouponsTable();
+      });
+    });
+
+    // 1. RENDER PRODUCTS TABLE
+    function renderProductsTable() {
+      const q = (document.getElementById("adminProdFilter").value || "").toLowerCase();
+      const filtered = allProducts.filter(
+        (p) => !q || (p.name || "").toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q)
+      );
+      document.getElementById("totalProductsBadge").textContent = allProducts.length;
+      const tbody = document.getElementById("adminProductsTableBody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No products in catalog yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p) => {
+        const off = calcDiscountPercent(p.mrp, p.price);
+        return `
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=200&q=80"}" alt="${p.name}" class="mini-prod-img" />
+                <div>
+                  <div class="font-bold" style="font-size:0.84rem;">${p.name}</div>
+                  <div class="text-muted" style="font-size:0.74rem;">${p.brand} • ${p.category}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="font-extrabold text-primary">${formatINR(p.price)}</div>
+              <div class="text-muted" style="font-size:0.73rem;">MRP ${formatINR(p.mrp)} (${off}% off)</div>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <span class="badge ${p.inStock !== false ? "badge-emerald" : "badge-rose"}">${p.inStock !== false ? "In Stock" : "Out of Stock"}</span>
+                ${p.isNew ? `<span class="badge badge-amber">NEW LAUNCH</span>` : ""}
+              </div>
+            </td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-toggle-stock="${p.id}">
+                  ${p.inStock !== false ? "Mark Out" : "Restock"}
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-toggle-new="${p.id}">
+                  ${p.isNew ? "Unmark New" : "Tag New"}
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-prod="${p.id}">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-toggle-stock]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = allProducts.find((x) => x.id === btn.dataset.toggleStock);
+          if (!item) return;
+          await updateRecord("products", item.id, { inStock: item.inStock === false });
+          showToast("Stock status updated!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-toggle-new]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = allProducts.find((x) => x.id === btn.dataset.toggleNew);
+          if (!item) return;
+          await updateRecord("products", item.id, { isNew: !item.isNew });
+          showToast("New launch badge updated!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-prod]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("products", btn.dataset.delProd);
+          showToast("Product removed from catalog.", "success");
+        });
+      });
+    }
+
+    document.getElementById("adminProdFilter").addEventListener("input", renderProductsTable);
+
+    // Add New Product Form
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveProdBtn");
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+
+      try {
+        let imageUrl = "";
+        const file = document.getElementById("prodImageFile").files[0];
+        if (file) {
+          btn.textContent = "Uploading Photo to Cloudinary...";
+          imageUrl = await uploadToCloudinary(file, "products");
+        }
+
+        await addRecord("products", {
+          name: document.getElementById("prodName").value.trim(),
+          brand: document.getElementById("prodBrand").value.trim(),
+          category: document.getElementById("prodCategory").value,
+          mrp: Number(document.getElementById("prodMrp").value),
+          price: Number(document.getElementById("prodPrice").value),
+          imageUrl,
+          isNew: document.getElementById("prodIsNew").checked,
+          inStock: document.getElementById("prodInStock").checked
+        });
+
+        showToast("Product published to MedForest Store!", "success");
+        e.target.reset();
+        document.getElementById("prodIsNew").checked = true;
+        document.getElementById("prodInStock").checked = true;
+      } catch (err) {
+        showToast(err.message || "Failed to add product.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Product to Store →";
+      }
+    });
+
+    // 2. RENDER CUSTOMER UNLISTED REQUESTS
+    function renderUnlistedFeed() {
+      const box = document.getElementById("adminUnlistedFeed");
+      if (allUnlisted.length === 0) {
+        box.innerHTML = `<p class="text-muted" style="font-size:0.84rem;">No unlisted item requests submitted by customers yet.</p>`;
+        return;
+      }
+
+      box.innerHTML = allUnlisted.map((r) => {
+        const st = r.status || "pending";
+        const badge = st === "approved" ? "badge-emerald" : st === "declined" ? "badge-rose" : "badge-amber";
+        const defaultSell = Math.round((Number(r.mrp) || 0) * 0.9);
+
+        return `
+          <div class="order-card">
+            <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+              ${
+                r.imageUrl
+                  ? `<a href="${r.imageUrl}" target="_blank">
+                      <img src="${r.imageUrl}" alt="${r.itemName}" class="order-rx-preview" />
+                    </a>`
+                  : ""
+              }
+              <div style="flex:1; min-width:240px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong style="font-size:1rem;">${r.itemName}</strong>
+                  <span class="badge ${badge}">${st.toUpperCase()}</span>
+                </div>
+                <p class="text-muted mt-1" style="font-size:0.8rem;">
+                  Requested by <strong>${r.customerName}</strong> (${r.customerPhone || "No phone"}) • Brand: ${r.brand || "N/A"} • Printed MRP: <strong>${formatINR(r.mrp)}</strong> • Qty: ${r.qty} • ${formatReadableDate(r.createdAt)}
+                </p>
+                ${r.notes ? `<p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">CX Note: ${r.notes}</p>` : ""}
+
+                <div class="grid-3 mt-2" style="gap:10px; align-items:end; background:var(--bg-page); padding:12px; border-radius:10px;">
+                  <div>
+                    <label class="form-label" style="font-size:0.72rem;">Store Offer Price (₹)</label>
+                    <input type="number" id="unlPrice_${r.id}" class="form-control" value="${defaultSell}" />
+                  </div>
+                  <div>
+                    <label class="form-label" style="font-size:0.72rem;">Pharmacist Note to CX</label>
+                    <input type="text" id="unlNote_${r.id}" class="form-control" value="${r.adminNote || ""}" placeholder="Available at store / added to catalog..." />
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" data-publish-unl="${r.id}">
+                      ✓ Approve & Publish
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" data-decline-unl="${r.id}">
+                      ✕ Decline
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Approve & Publish Unlisted Item into Live Store Products
+      box.querySelectorAll("[data-publish-unl]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.publishUnl;
+          const req = allUnlisted.find((x) => x.id === id);
+          if (!req) return;
+
+          const sellPrice = Number(document.getElementById(`unlPrice_${id}`).value) || Number(req.mrp);
+          const note = document.getElementById(`unlNote_${id}`).value.trim() || "Added to MedForest Store Catalog & available in Nanded.";
+
+          btn.disabled = true;
+          try {
+            await addRecord("products", {
+              name: req.itemName,
+              brand: req.brand || "MedForest Verified",
+              category: "Vitamins & Nutrition",
+              mrp: Number(req.mrp) || sellPrice,
+              price: sellPrice,
+              imageUrl: req.imageUrl || "",
+              isNew: true,
+              inStock: true
+            });
+
+            await updateRecord("unlisted_requests", id, {
+              status: "approved",
+              adminNote: note
+            });
+
+            if (req.customerUid) {
+              await addRecord("notifications", {
+                customerUid: req.customerUid,
+                type: "unlisted",
+                title: `Requested Item Available: ${req.itemName}`,
+                message: `${note} Offer Price: ${formatINR(sellPrice)}. You can now add it to your cart!`,
+                read: false
+              });
+            }
+
+            showToast("Published to Store Catalog & Customer notified!", "success");
+          } catch (err) {
+            showToast(err.message || "Publish failed.", "error");
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Decline Unlisted Request
+      box.querySelectorAll("[data-decline-unl]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.declineUnl;
+          const req = allUnlisted.find((x) => x.id === id);
+          const note = document.getElementById(`unlNote_${id}`).value.trim() || "Currently unavailable from authorized distributors.";
+          await updateRecord("unlisted_requests", id, { status: "declined", adminNote: note });
+          if (req?.customerUid) {
+            await addRecord("notifications", {
+              customerUid: req.customerUid,
+              type: "unlisted",
+              title: `Update on Request: ${req.itemName}`,
+              message: `Pharmacist Note: ${note}`,
+              read: false
+            });
+          }
+          showToast("Request declined.", "success");
+        });
+      });
+    }
+
+    // 3. RENDER & UPLOAD PROMOTIONAL BANNERS
+    function renderBannersList() {
+      const box = document.getElementById("adminBannersList");
+      if (allBanners.length === 0) {
+        box.innerHTML = `<p class="text-muted" style="font-size:0.84rem;">No custom banners uploaded yet (storefront shows default banners).</p>`;
+        return;
+      }
+
+      box.innerHTML = allBanners.map((b) => `
+        <div class="card-flat" style="margin-bottom:12px; display:flex; gap:12px; align-items:center;">
+          ${b.imageUrl ? `<img src="${b.imageUrl}" alt="${b.title}" style="width:92px; height:62px; object-fit:cover; border-radius:8px;" />` : ""}
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="font-size:0.9rem;">${b.title}</strong>
+              <span class="badge ${b.active !== false ? "badge-emerald" : "badge-slate"}">${b.active !== false ? "Live" : "Hidden"}</span>
+            </div>
+            <p class="text-muted" style="font-size:0.76rem; margin-top:2px;">${b.tag} • ${b.description}</p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" data-toggle-banner="${b.id}">
+              ${b.active !== false ? "Hide" : "Show"}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-banner="${b.id}">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-toggle-banner]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = allBanners.find((x) => x.id === btn.dataset.toggleBanner);
+          if (!item) return;
+          await updateRecord("promotions", item.id, { active: item.active === false });
+          showToast("Banner visibility updated!", "success");
+        });
+      });
+
+      box.querySelectorAll("[data-del-banner]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("promotions", btn.dataset.delBanner);
+          showToast("Banner deleted.", "success");
+        });
+      });
+    }
+
+    document.getElementById("addBannerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = document.getElementById("bannerFile").files[0];
+      if (!file) return;
+
+      const btn = document.getElementById("saveBannerBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading Banner to Cloudinary...";
+
+      try {
+        const imageUrl = await uploadToCloudinary(file, "banners");
+        await addRecord("promotions", {
+          title: document.getElementById("bannerTitle").value.trim(),
+          tag: document.getElementById("bannerTag").value,
+          linkUrl: document.getElementById("bannerLink").value,
+          description: document.getElementById("bannerDesc").value.trim(),
+          imageUrl,
+          active: true
+        });
+        showToast("Promotional banner published!", "success");
+        e.target.reset();
+      } catch (err) {
+        showToast(err.message || "Banner upload failed.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload & Publish Banner →";
+      }
+    });
+
+    // 4. RENDER & CREATE COUPONS
+    function renderCouponsTable() {
+      const tbody = document.getElementById("adminCouponsTableBody");
+      if (allCoupons.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No custom coupons created yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allCoupons.map((c) => {
+        const label =
+          c.type === "percent"
+            ? `${c.value}% Off (Min ${formatINR(c.minOrder)})`
+            : `Flat ${formatINR(c.value)} Off (Min ${formatINR(c.minOrder)})`;
+        return `
+          <tr>
+            <td>
+              <strong style="font-family:monospace; color:var(--primary); font-size:0.9rem;">${c.code}</strong>
+              <div class="text-muted" style="font-size:0.75rem;">${c.title || ""}</div>
+            </td>
+            <td class="font-bold">${label}</td>
+            <td>
+              <span class="badge ${c.active !== false ? "badge-emerald" : "badge-slate"}">
+                ${c.active !== false ? "Active" : "Paused"}
+              </span>
+            </td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" data-toggle-coup="${c.id}">
+                  ${c.active !== false ? "Pause" : "Activate"}
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-coup="${c.id}">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-toggle-coup]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = allCoupons.find((x) => x.id === btn.dataset.toggleCoup);
+          if (!item) return;
+          await updateRecord("coupons", item.id, { active: item.active === false });
+          showToast("Coupon status updated!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-coup]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("coupons", btn.dataset.delCoup);
+          showToast("Coupon deleted.", "success");
+        });
+      });
+    }
+
+    document.getElementById("addCouponForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveCouponBtn");
+      btn.disabled = true;
+
+      try {
+        await addRecord("coupons", {
+          code: document.getElementById("coupCode").value.trim().toUpperCase(),
+          type: document.getElementById("coupType").value,
+          value: Number(document.getElementById("coupValue").value),
+          minOrder: Number(document.getElementById("coupMinOrder").value) || 0,
+          maxDiscount: Number(document.getElementById("coupMaxDisc").value) || null,
+          title: document.getElementById("coupTitle").value.trim(),
+          description: `Applicable on Nanded cart orders above ${formatINR(document.getElementById("coupMinOrder").value)}.`,
+          active: true
+        });
+        showToast("Coupon created and live on Promotions page!", "success");
+        e.target.reset();
+      } catch (err) {
+        showToast(err.message || "Failed to create coupon.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
