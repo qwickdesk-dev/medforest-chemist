@@ -1,9 +1,10 @@
 /* ==========================================================================
    MedForest Chemist & Lifestyle - Shared Business & UI Utilities (js/app-utils.js)
-   Handles: Cart, Nanded Pincode Lock, Coupons, Auto-Salary, Refill Alerts, WhatsApp
+   Handles: Cart, Nanded Pincode Lock, Coupons, Auto-Salary, Refill Alerts,
+            24/7 Running Ticker & Profile-Click Logout Dropdown
    ========================================================================== */
 
-import { STORE_META } from "./firebase-core.js";
+import { STORE_META, logoutUser } from "./firebase-core.js";
 
 // 1. Toast Notification System
 export function showToast(message, type = "success") {
@@ -206,7 +207,7 @@ export function checkRefillStatus(nextRefillDateISO) {
   return { status: "ok", daysLeft: diffDays, label: `Due in ${diffDays} days` };
 }
 
-// 8. Mobile Sidebar & Live Store Clock Helpers
+// 8. Portal Mobile Sidebar & Profile-Click Logout Dropdown
 export function initPortalSidebar() {
   const sidebar = document.getElementById("portalSidebar");
   const overlay = document.getElementById("sidebarOverlay");
@@ -222,20 +223,73 @@ export function initPortalSidebar() {
       overlay.classList.remove("active");
     });
   }
+
+  initPortalProfileDropdown();
 }
 
+export function initPortalProfileDropdown() {
+  const chip = document.querySelector(".portal-topbar .user-chip");
+  if (!chip || chip.dataset.dropdownReady === "1") return;
+  chip.dataset.dropdownReady = "1";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "profile-menu-container";
+  chip.parentNode.insertBefore(wrapper, chip);
+  wrapper.appendChild(chip);
+
+  const isPortalSubdir = /\/(cx|staff|admin)\//.test(window.location.pathname);
+  const homeHref = isPortalSubdir ? "../index.html" : "index.html";
+  const portalKind = window.location.pathname.includes("/admin/")
+    ? "Owner Admin ERP"
+    : window.location.pathname.includes("/staff/")
+    ? "Staff HR Portal"
+    : "Customer Account";
+
+  const menu = document.createElement("div");
+  menu.className = "profile-dropdown-menu";
+  menu.innerHTML = `
+    <div class="profile-dropdown-header">
+      <div class="profile-dropdown-title" id="dropdownProfileName">Signed In</div>
+      <div class="profile-dropdown-sub">${portalKind}</div>
+    </div>
+    <a href="${homeHref}" class="profile-dropdown-item">🏠 Public Storefront</a>
+    <button type="button" class="profile-dropdown-item logout-action" id="profileDropdownLogoutBtn">
+      ⏻ Logout / Switch Account
+    </button>
+  `;
+  wrapper.appendChild(menu);
+
+  chip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const nameText = chip.querySelector(".user-chip-name")?.textContent?.trim() || "MedForest User";
+    const titleEl = menu.querySelector("#dropdownProfileName");
+    if (titleEl) titleEl.textContent = nameText;
+    menu.classList.toggle("open");
+  });
+
+  menu.querySelector("#profileDropdownLogoutBtn").addEventListener("click", () => {
+    logoutUser(homeHref);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!wrapper.contains(e.target)) {
+      menu.classList.remove("open");
+    }
+  });
+}
+
+// 9. Live "STORE OPEN 24 HOURS" Running Ticker
 export function initLiveStoreStatus(elId = "storeLiveStatusText") {
   const target = document.getElementById(elId);
   if (!target) return;
-  const hour = new Date().getHours();
-  const isOpen = hour >= 8 && hour < 23;
-  target.textContent = isOpen
-    ? "Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra"
-    : "Store Closed • Opens 8:30 AM | WhatsApp Rx Active 24/7";
+  target.innerHTML =
+    `<span class="pulse-dot"></span> STORE OPEN 24 HOURS • Nanded City Delivery (431601–431606) &nbsp;&nbsp;•&nbsp;&nbsp; ` +
+    `<span class="pulse-dot"></span> 24/7 Emergency Medicines & WhatsApp Rx Desk: +91 77670 43135 &nbsp;&nbsp;•&nbsp;&nbsp; ` +
+    `<span class="pulse-dot"></span> 100% Batch-Verified Medicines & Cold-Chain Storage`;
 }
 
-// Capture referral code from URL if present (?ref=MFXXXXXX)
-(function captureReferralParam() {
+// Capture referral code from URL if present (?ref=MFXXXXXX) & Initialize Shared UI
+(function bootstrapSharedUI() {
   const params = new URLSearchParams(window.location.search);
   const ref = params.get("ref");
   if (ref && ref.startsWith("MF")) {
@@ -244,5 +298,6 @@ export function initLiveStoreStatus(elId = "storeLiveStatusText") {
   document.addEventListener("DOMContentLoaded", () => {
     syncCartBadges();
     initLiveStoreStatus();
+    initPortalProfileDropdown();
   });
 })();
