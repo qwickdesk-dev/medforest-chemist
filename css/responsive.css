@@ -1,6 +1,6 @@
 /* ==========================================================================
    MedForest Chemist & Lifestyle - Mobile & Tablet Responsive (css/responsive.css)
-   Centered Blue Brand Logo + Zero-Clipping Portal Topbar + Profile Dropdown
+   Zero-Overlap Mobile Header + Full-Width Smooth Running Ticker
    ========================================================================== */
 
 .mobile-bottom-nav {
@@ -55,49 +55,88 @@
     display: none !important;
   }
 
+  /* Full-Width Unboxed 24/7 Running Ticker on Mobile */
   .top-utility-bar {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     padding: 6px 0;
   }
 
-  /* Mobile Storefront Header: Centered Blue Logo + Compact Actions */
-  .header-main-row {
-    grid-template-columns: 1fr auto 1fr;
-    gap: 6px;
-    padding: 9px 0;
+  .top-utility-bar .container {
+    padding: 0;
   }
 
-  .location-pill {
+  .top-utility-inner {
+    display: block;
+    width: 100%;
+  }
+
+  .running-ticker-wrap {
+    width: 100%;
+    display: block;
+  }
+
+  .running-ticker-track {
+    animation-duration: 18s;
+  }
+
+  .top-utility-links {
     display: none;
   }
 
+  /* Mobile Storefront Header: Row 1 = Centered Blue Logo, Row 2 = Cart (Left) & Login/Profile (Right) */
+  .header-main-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 8px;
+  }
+
+  .header-left-group {
+    display: none;
+  }
+
+  .header-center-brand {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
   .brand-logo {
-    padding: 4px 10px;
-    gap: 7px;
+    padding: 5px 14px;
+    gap: 9px;
   }
 
   .brand-mark {
-    width: 31px;
-    height: 31px;
-    font-size: 0.98rem;
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
   }
 
   .brand-name {
-    font-size: 1.02rem;
+    font-size: 1.12rem;
   }
 
   .brand-tagline {
-    font-size: 0.56rem;
+    font-size: 0.6rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   .cart-btn-wrap {
-    padding: 6px 8px;
-    font-size: 0.76rem;
+    padding: 7px 12px;
+    font-size: 0.8rem;
   }
 
   .header-actions .btn-sm {
-    padding: 6px 9px;
-    font-size: 0.73rem;
+    padding: 7px 12px;
+    font-size: 0.78rem;
   }
 
   .hero-title {
@@ -131,7 +170,7 @@
     font-size: 1.22rem;
   }
 
-  /* Portal Topbar Clean Single-Row Mobile Layout (Zero Text Clipping!) */
+  /* Portal Topbar Clean Single-Row Mobile Layout */
   .portal-topbar {
     padding: 9px 12px;
     gap: 6px;
@@ -139,7 +178,7 @@
 
   .portal-page-title {
     font-size: 0.9rem;
-    max-width: 145px;
+    max-width: 150px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
