@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Reimbursements & Claims | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- Staff Login Gate -->
+  <div id="staffLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Nanded HR</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Staff Session Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Please sign in through the Staff Portal to submit personal travel, food, or delivery expense claims.
+      </p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg btn-block mt-3">
+        Go to Staff Sign In →
+      </a>
+    </div>
+  </div>
+
+  <!-- Authenticated Staff Portal Shell -->
+  <div id="staffPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Staff HR Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-staff" id="staffRoleChip">Pharmacy Staff</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Attendance & HR</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">⏱️ Punch-In & Attendance</span>
+          </a>
+          <a href="leaves.html" class="sidebar-link">
+            <span class="sidebar-link-left">📅 Leave Requests & PL</span>
+          </a>
+
+          <div class="sidebar-section-label">Claims & Payroll</div>
+          <a href="reimbursements.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🧾 Expense Claims</span>
+          </a>
+          <a href="payroll-docs.html" class="sidebar-link">
+            <span class="sidebar-link-left">📄 Salary Slip & Offer Letter</span>
+          </a>
+
+          <div class="sidebar-section-label">Quick Links</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Public Website</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="staffLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Personal Expense Claims & Reimbursements</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="payroll-docs.html" class="btn btn-outline btn-sm">View Salary Bucket →</a>
+          <div class="user-chip">
+            <div class="user-avatar" id="staffAvatarInitials">ST</div>
+            <span class="user-chip-name" id="staffDisplayName">Staff Member</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Reimbursement KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Approved Salary Bucket (Month)</div>
+            <div class="kpi-value" id="kpiApprovedMonthAmt">₹0</div>
+            <div class="kpi-sub">Auto-added to your monthly salary</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Pending Owner Review</div>
+            <div class="kpi-value" id="kpiPendingClaimAmt">₹0</div>
+            <div class="kpi-sub" id="kpiPendingClaimCount">0 claim(s) awaiting approval</div>
+          </div>
+          <div class="kpi-card slate">
+            <div class="kpi-label">Total Claims Submitted</div>
+            <div class="kpi-value" id="kpiTotalClaimsCount">0</div>
+            <div class="kpi-sub">All-time claim history</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">Declined Claims</div>
+            <div class="kpi-value" id="kpiRejectedClaimsCount">0</div>
+            <div class="kpi-sub">Check admin remark for reason</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start; gap:24px;">
+          <!-- Left: Submit New Expense Claim Form -->
+          <div class="card" style="border-color:var(--primary-border);">
+            <span class="badge badge-emerald">Salary Bucket Reimbursement</span>
+            <h2 style="font-size:1.12rem; font-weight:800; margin-top:8px;">Submit Personal Expense Claim</h2>
+            <p class="text-muted mt-1" style="font-size:0.8rem; margin-bottom:14px;">
+              Spent personal money for Nanded medicine delivery fuel, travel, stock pickup, or approved duty meals? Upload the receipt below. Once approved by Owner Admin, it adds straight to your monthly salary.
+            </p>
+
+            <form id="reimbursementForm">
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="claimCategory">Expense Category</label>
+                  <select id="claimCategory" class="form-control" required>
+                    <option value="Travelling & Petrol / Fuel">Travelling & Petrol / Fuel</option>
+                    <option value="Food & Duty Refreshment">Food & Duty Refreshment</option>
+                    <option value="Local Delivery / Auto Fare">Local Delivery / Auto Fare</option>
+                    <option value="Store Packaging / Urgent Purchase">Store Packaging / Urgent Purchase</option>
+                    <option value="Phone / Internet Duty Recharge">Phone / Internet Duty Recharge</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="claimDate">Expense Date</label>
+                  <input type="date" id="claimDate" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="claimAmount">Claim Amount (₹ INR)</label>
+                <input type="number" id="claimAmount" class="form-control" min="1" step="1" required placeholder="e.g., 250" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="claimDescription">Purpose / Route / Order Reference</label>
+                <textarea
+                  id="claimDescription"
+                  class="form-control"
+                  rows="2"
+                  required
+                  placeholder="e.g., Petrol for CIDCO & Taroda Naka urgent insulin delivery + stock pickup from Vazirabad..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="claimReceiptFile">Upload Bill / Receipt Photo (Optional but Recommended)</label>
+                <input type="file" id="claimReceiptFile" class="form-control" accept="image/*" />
+              </div>
+
+              <button type="submit" id="submitClaimBtn" class="btn btn-primary btn-block">
+                Submit Claim for Owner Approval →
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Staff's Submitted Expense Claims Table -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">My Expense Claims Ledger</h2>
+                <p class="text-muted" style="font-size:0.78rem;">Approved claims reflect automatically in your monthly salary slip.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Category</th>
+                    <th>Amount</th>
+                    <th>Receipt</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="myClaimsTableBody">
+                  <tr>
+                    <td colspan="4" class="text-muted" style="text-align:center;">No expense claims submitted yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Receipt Image Lightbox Modal -->
+  <div class="modal-backdrop" id="receiptLightboxModal">
+    <div class="modal-box" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Uploaded Expense Receipt</h3>
+        <button type="button" id="closeReceiptModalBtn" class="btn btn-outline btn-sm">✕ Close</button>
+      </div>
+      <img id="receiptLightboxImg" src="" alt="Receipt" style="width:100%; border-radius:12px; border:1px solid var(--border-color);" />
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let staffProfile = null;
+    const loginGate = document.getElementById("staffLoginGate");
+    const portalApp = document.getElementById("staffPortalApp");
+
+    document.getElementById("claimDate").value = todayISO();
+    document.getElementById("staffLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+      if (roleInfo.role === "admin") {
+        window.location.href = "../admin/index.html";
+        return;
+      }
+
+      staffProfile = roleInfo;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      const initials = (roleInfo.name || "ST")
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById("staffAvatarInitials").textContent = initials;
+      document.getElementById("staffDisplayName").textContent = roleInfo.name || "Staff";
+      document.getElementById("staffRoleChip").textContent = roleInfo.designation || "Pharmacy Staff";
+
+      const monthKey = currentMonthKey();
+
+      listenCollection("reimbursements", (items) => {
+        const sorted = items.sort((a, b) => (b.expenseDate || "").localeCompare(a.expenseDate || ""));
+
+        const approvedMonthTotal = sorted
+          .filter((c) => c.status === "approved" && (c.expenseDate || "").startsWith(monthKey))
+          .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+
+        const pendingItems = sorted.filter((c) => (c.status || "pending") === "pending");
+        const pendingTotal = pendingItems.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+        const rejectedCount = sorted.filter((c) => c.status === "rejected").length;
+
+        document.getElementById("kpiApprovedMonthAmt").textContent = formatINR(approvedMonthTotal);
+        document.getElementById("kpiPendingClaimAmt").textContent = formatINR(pendingTotal);
+        document.getElementById("kpiPendingClaimCount").textContent = `${pendingItems.length} claim(s) awaiting approval`;
+        document.getElementById("kpiTotalClaimsCount").textContent = sorted.length;
+        document.getElementById("kpiRejectedClaimsCount").textContent = rejectedCount;
+
+        renderClaimsTable(sorted);
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+    });
+
+    function renderClaimsTable(claims) {
+      const tbody = document.getElementById("myClaimsTableBody");
+      if (claims.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No expense claims submitted yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = claims.map((c) => {
+        const st = c.status || "pending";
+        const badgeClass = st === "approved" ? "badge-emerald" : st === "rejected" ? "badge-rose" : "badge-amber";
+        const label =
+          st === "approved"
+            ? "✓ Approved (In Salary Bucket)"
+            : st === "rejected"
+            ? "✕ Declined"
+            : "⏳ Pending Review";
+
+        return `
+          <tr>
+            <td>
+              <div class="font-bold" style="font-size:0.84rem;">${c.category}</div>
+              <div class="text-muted" style="font-size:0.75rem;">${formatReadableDate(c.expenseDate)} • ${c.description || ""}</div>
+              ${c.adminNote ? `<div style="font-size:0.74rem; color:var(--primary); margin-top:2px;">Note: ${c.adminNote}</div>` : ""}
+            </td>
+            <td class="font-extrabold">${formatINR(c.amount)}</td>
+            <td>
+              ${
+                c.receiptUrl
+                  ? `<button type="button" class="btn btn-outline btn-sm" data-view-receipt="${c.receiptUrl}">View Bill</button>`
+                  : `<span class="text-muted" style="font-size:0.75rem;">No Photo</span>`
+              }
+            </td>
+            <td><span class="badge ${badgeClass}">${label}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-view-receipt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("receiptLightboxImg").src = btn.dataset.viewReceipt;
+          document.getElementById("receiptLightboxModal").classList.add("active");
+        });
+      });
+    }
+
+    // Submit Claim Form
+    document.getElementById("reimbursementForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!staffProfile) return;
+
+      const btn = document.getElementById("submitClaimBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Claim...";
+
+      try {
+        let receiptUrl = "";
+        const file = document.getElementById("claimReceiptFile").files[0];
+        if (file) {
+          btn.textContent = "Uploading Bill Photo...";
+          receiptUrl = await uploadToCloudinary(file, "staff_claims");
+        }
+
+        const expenseDate = document.getElementById("claimDate").value;
+        await addRecord("reimbursements", {
+          staffId: staffProfile.staffId,
+          staffName: staffProfile.name,
+          staffEmail: staffProfile.email,
+          designation: staffProfile.designation || "Pharmacy Staff",
+          category: document.getElementById("claimCategory").value,
+          expenseDate,
+          monthKey: (expenseDate || currentMonthKey()).slice(0, 7),
+          amount: Number(document.getElementById("claimAmount").value),
+          description: document.getElementById("claimDescription").value.trim(),
+          receiptUrl,
+          status: "pending",
+          adminNote: ""
+        });
+
+        showToast("Expense claim sent to Owner Admin for approval!", "success");
+        e.target.reset();
+        document.getElementById("claimDate").value = todayISO();
+      } catch (err) {
+        showToast(err.message || "Could not submit claim.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Claim for Owner Approval →";
+      }
+    });
+
+    const modal = document.getElementById("receiptLightboxModal");
+    document.getElementById("closeReceiptModalBtn").addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
