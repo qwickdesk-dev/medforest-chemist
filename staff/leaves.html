@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Requests & Paid Leave Balance | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- Staff Login Gate -->
+  <div id="staffLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Nanded HR</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Staff Session Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Please sign in through the Staff Portal to view your Paid Leave (PL) balance and submit leave applications.
+      </p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg btn-block mt-3">
+        Go to Staff Sign In →
+      </a>
+    </div>
+  </div>
+
+  <!-- Authenticated Staff Portal Shell -->
+  <div id="staffPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Staff HR Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-staff" id="staffRoleChip">Pharmacy Staff</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Attendance & HR</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">⏱️ Punch-In & Attendance</span>
+          </a>
+          <a href="leaves.html" class="sidebar-link active">
+            <span class="sidebar-link-left">📅 Leave Requests & PL</span>
+          </a>
+
+          <div class="sidebar-section-label">Claims & Payroll</div>
+          <a href="reimbursements.html" class="sidebar-link">
+            <span class="sidebar-link-left">🧾 Expense Claims</span>
+          </a>
+          <a href="payroll-docs.html" class="sidebar-link">
+            <span class="sidebar-link-left">📄 Salary Slip & Offer Letter</span>
+          </a>
+
+          <div class="sidebar-section-label">Quick Links</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Public Website</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="staffLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Leave Management & Paid Leave (PL)</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <div class="user-chip">
+            <div class="user-avatar" id="staffAvatarInitials">ST</div>
+            <span class="user-chip-name" id="staffDisplayName">Staff Member</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Leave Balance KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Available Paid Leave (PL)</div>
+            <div class="kpi-value" id="kpiAvailablePl">12 Days</div>
+            <div class="kpi-sub">No salary deduction when approved</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Pending Requests</div>
+            <div class="kpi-value" id="kpiPendingLeaves">0</div>
+            <div class="kpi-sub">Awaiting Owner approval</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Approved Paid Leaves</div>
+            <div class="kpi-value" id="kpiApprovedPlDays">0 Days</div>
+            <div class="kpi-sub">Counted as paid working days</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">Unpaid Leaves (LWP)</div>
+            <div class="kpi-value" id="kpiUnpaidDays">0 Days</div>
+            <div class="kpi-sub">Pro-rata deducted in payroll</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start; gap:24px;">
+          <!-- Left: Leave Application Form -->
+          <div class="card">
+            <span class="badge badge-emerald">HR Leave Application</span>
+            <h2 style="font-size:1.12rem; font-weight:800; margin-top:8px;">Apply for Leave</h2>
+            <p class="text-muted mt-1" style="font-size:0.8rem; margin-bottom:14px;">
+              Submit your leave dates in advance so Nanded store shift coverage can be arranged smoothly.
+            </p>
+
+            <form id="leaveRequestForm">
+              <div class="form-group">
+                <label class="form-label" for="leaveCategory">Leave Type</label>
+                <select id="leaveCategory" class="form-control" required>
+                  <option value="Paid Leave (PL)">Paid Leave (PL) — Deducted from PL Balance</option>
+                  <option value="Sick / Medical Leave">Sick / Medical Leave (Paid if PL Available)</option>
+                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Unpaid Leave (LWP)">Unpaid Leave (Leave Without Pay)</option>
+                </select>
+              </div>
+
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="leaveFromDate">From Date</label>
+                  <input type="date" id="leaveFromDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="leaveToDate">To Date</label>
+                  <input type="date" id="leaveToDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="leaveTotalDays">Total Days</label>
+                  <input type="number" id="leaveTotalDays" class="form-control" min="0.5" step="0.5" value="1" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leaveReason">Reason / Shift Handover Note</label>
+                <textarea
+                  id="leaveReason"
+                  class="form-control"
+                  rows="3"
+                  required
+                  placeholder="Mention reason for leave and who will cover counter/delivery duties..."
+                ></textarea>
+              </div>
+
+              <div class="card-flat mb-3" style="background:var(--bg-page); font-size:0.77rem; color:var(--text-muted); margin-bottom:14px;">
+                <strong>Payroll Rule:</strong> Approved <em>Paid Leave (PL)</em> preserves your full monthly salary and deducts from your PL balance. <em>Unpaid Leave (LWP)</em> is adjusted automatically on a per-day pro-rata basis in monthly payroll.
+              </div>
+
+              <button type="submit" id="submitLeaveBtn" class="btn btn-primary btn-block">
+                Submit Leave Application →
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Leave Policy & Quick Summary -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card" style="background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-color:var(--primary-border);">
+              <h3 style="font-size:1rem; font-weight:800; color:var(--primary);">MedForest Nanded Leave Guidelines</h3>
+              <ul class="footer-links mt-2" style="font-size:0.82rem; color:var(--text-secondary);">
+                <li>✓ Apply at least <strong>48 hours prior</strong> for planned Paid Leaves (PL).</li>
+                <li>✓ For sudden medical absence, inform Proprietor <strong>SAINATH GAIKWAD</strong> (+91 77670 43135) before shift opening (8:30 AM).</li>
+                <li>✓ Once approved by Owner Admin, your PL balance and payroll attendance sheet update automatically.</li>
+              </ul>
+            </div>
+
+            <!-- Leave History Table -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="font-size:1.05rem; font-weight:800;">My Leave Applications</h2>
+                <span class="badge badge-slate" id="totalLeavesCountBadge">0 Records</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dates & Days</th>
+                      <th>Type & Reason</th>
+                      <th>Status</th>
+                      <th>Admin Note</th>
+                    </tr>
+                  </thead>
+                  <tbody id="myLeavesTableBody">
+                    <tr>
+                      <td colspan="4" class="text-muted" style="text-align:center;">No leave requests submitted yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      currentMonthKey,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let staffProfile = null;
+    const loginGate = document.getElementById("staffLoginGate");
+    const portalApp = document.getElementById("staffPortalApp");
+
+    const fromInput = document.getElementById("leaveFromDate");
+    const toInput = document.getElementById("leaveToDate");
+    const daysInput = document.getElementById("leaveTotalDays");
+
+    fromInput.value = todayISO();
+    toInput.value = todayISO();
+
+    function autoComputeLeaveDays() {
+      if (!fromInput.value || !toInput.value) return;
+      const d1 = new Date(fromInput.value);
+      const d2 = new Date(toInput.value);
+      if (d2 >= d1) {
+        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+        daysInput.value = diff;
+      }
+    }
+
+    fromInput.addEventListener("change", () => {
+      if (toInput.value < fromInput.value) toInput.value = fromInput.value;
+      autoComputeLeaveDays();
+    });
+    toInput.addEventListener("change", autoComputeLeaveDays);
+
+    document.getElementById("staffLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+      if (roleInfo.role === "admin") {
+        window.location.href = "../admin/index.html";
+        return;
+      }
+
+      staffProfile = roleInfo;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      const initials = (roleInfo.name || "ST")
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById("staffAvatarInitials").textContent = initials;
+      document.getElementById("staffDisplayName").textContent = roleInfo.name || "Staff";
+      document.getElementById("staffRoleChip").textContent = roleInfo.designation || "Pharmacy Staff";
+      document.getElementById("kpiAvailablePl").textContent = `${roleInfo.plBalance ?? 12} Days`;
+
+      // Listen to Staff's Leave Applications
+      listenCollection("leaves", (items) => {
+        const sorted = items.sort((a, b) => (b.fromDate || "").localeCompare(a.fromDate || ""));
+        document.getElementById("totalLeavesCountBadge").textContent = `${sorted.length} Record(s)`;
+
+        const pendingCount = sorted.filter((l) => (l.status || "pending") === "pending").length;
+        const approvedPl = sorted
+          .filter((l) => l.status === "approved" && l.isPaidLeave === true)
+          .reduce((sum, l) => sum + (Number(l.days) || 0), 0);
+        const unpaidApproved = sorted
+          .filter((l) => l.status === "approved" && l.isPaidLeave === false)
+          .reduce((sum, l) => sum + (Number(l.days) || 0), 0);
+
+        document.getElementById("kpiPendingLeaves").textContent = pendingCount;
+        document.getElementById("kpiApprovedPlDays").textContent = `${approvedPl} Days`;
+        document.getElementById("kpiUnpaidDays").textContent = `${unpaidApproved} Days`;
+
+        renderLeavesTable(sorted);
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+    });
+
+    function renderLeavesTable(leaves) {
+      const tbody = document.getElementById("myLeavesTableBody");
+      if (leaves.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No leave requests submitted yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leaves.map((l) => {
+        const st = l.status || "pending";
+        const badgeClass = st === "approved" ? "badge-emerald" : st === "rejected" ? "badge-rose" : "badge-amber";
+        const label = st === "approved" ? "✓ Approved" : st === "rejected" ? "✕ Rejected" : "⏳ Pending";
+
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${formatReadableDate(l.fromDate)} → ${formatReadableDate(l.toDate)}</div>
+              <span class="badge badge-slate mt-1">${l.days} Day(s)</span>
+            </td>
+            <td>
+              <div class="font-bold" style="font-size:0.82rem;">${l.leaveType}</div>
+              <div class="text-muted" style="font-size:0.76rem;">${l.reason || "-"}</div>
+            </td>
+            <td><span class="badge ${badgeClass}">${label}</span></td>
+            <td style="font-size:0.78rem;">${l.adminNote || "-"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Submit Leave Request
+    document.getElementById("leaveRequestForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!staffProfile) return;
+
+      const leaveType = document.getElementById("leaveCategory").value;
+      const days = Number(daysInput.value) || 1;
+      const isPaidLeave = leaveType !== "Unpaid Leave (LWP)";
+      const currentPl = Number(staffProfile.plBalance ?? 12);
+
+      if (isPaidLeave && days > currentPl) {
+        showToast(`Insufficient PL balance (${currentPl} days left). Select Unpaid Leave (LWP) or reduce days.`, "error");
+        return;
+      }
+
+      const btn = document.getElementById("submitLeaveBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Application...";
+
+      try {
+        await addRecord("leaves", {
+          staffId: staffProfile.staffId,
+          staffName: staffProfile.name,
+          staffEmail: staffProfile.email,
+          designation: staffProfile.designation || "Pharmacy Staff",
+          leaveType,
+          isPaidLeave,
+          fromDate: fromInput.value,
+          toDate: toInput.value,
+          monthKey: (fromInput.value || currentMonthKey()).slice(0, 7),
+          days,
+          reason: document.getElementById("leaveReason").value.trim(),
+          status: "pending",
+          adminNote: ""
+        });
+
+        showToast("Leave request submitted to MedForest Admin!", "success");
+        e.target.reset();
+        fromInput.value = todayISO();
+        toInput.value = todayISO();
+        daysInput.value = 1;
+      } catch (err) {
+        showToast(err.message || "Failed to submit leave.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Leave Application →";
+      }
+    });
+  </script>
+</body>
+</html>
