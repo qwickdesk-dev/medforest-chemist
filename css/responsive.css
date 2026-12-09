@@ -1,0 +1,323 @@
+/* ==========================================================================
+   MedForest Chemist & Lifestyle - Responsive & Mobile App UI (css/responsive.css)
+   Covers: Tablet Breakpoints, Mobile Slide-Over Sidebar, Bottom App Bar
+   ========================================================================== */
+
+/* Mobile Bottom App Bar (Hidden on Desktop, Shown on Mobile Storefront) */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-color);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  z-index: 920;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 0 4px;
+}
+
+.mobile-bottom-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 6px 2px;
+  position: relative;
+}
+
+.mobile-bottom-link.active,
+.mobile-bottom-link:hover {
+  color: var(--primary);
+}
+
+.mobile-bottom-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.mobile-bottom-badge {
+  position: absolute;
+  top: 2px;
+  right: 18%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+}
+
+/* Sidebar Overlay Backdrop for Mobile Portals */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 940;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* ==========================================================================
+   Large Tablet & Small Laptop (max-width: 1120px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .location-pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Tablet Portrait & Portal Drawer Breakpoint (max-width: 920px)
+   ========================================================================== */
+@media (max-width: 920px) {
+  /* Storefront Hero & Promo Adjustments */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .promo-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-strip-section {
+    margin-top: 20px;
+  }
+
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Portal Slide-Over Sidebar */
+  .portal-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .portal-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .portal-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-trigger {
+    display: inline-flex;
+  }
+
+  .portal-topbar {
+    padding: 0 16px;
+  }
+
+  .portal-content {
+    padding: 20px 16px 80px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Phones (max-width: 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 66px; /* Space for mobile bottom nav */
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .section-pad {
+    padding: 36px 0;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  /* Top Bar Compact */
+  .top-utility-links .hide-mobile {
+    display: none;
+  }
+
+  /* Header Wrap for Search Bar on Mobile */
+  .header-main-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .brand-logo {
+    order: 1;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .header-actions {
+    order: 2;
+    gap: 6px;
+  }
+
+  .header-actions .hide-mobile {
+    display: none;
+  }
+
+  .header-search {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  /* Store Hero Mobile */
+  .store-hero {
+    padding: 24px 0 32px;
+  }
+
+  .hero-title {
+    font-size: 1.62rem;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .hero-trust-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .metric-item strong {
+    font-size: 1rem;
+  }
+
+  .metric-item span {
+    font-size: 0.68rem;
+  }
+
+  /* 2-Column Compact Mobile Product Grid (Like MedPlus / 1mg Mobile App) */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card {
+    padding: 11px;
+    border-radius: var(--radius-md);
+  }
+
+  .product-thumb-wrap {
+    height: 120px;
+    margin-bottom: 8px;
+  }
+
+  .product-title {
+    font-size: 0.82rem;
+  }
+
+  .price-selling {
+    font-size: 0.95rem;
+  }
+
+  .product-actions-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .product-actions-row .btn {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* Single Column Grids on Small Screens */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .kpi-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Floating WhatsApp lifted above Mobile Bottom Bar */
+  .floating-wa-btn {
+    bottom: 76px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.35rem;
+  }
+
+  .mf-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 76px;
+  }
+
+  /* Enable Mobile Bottom App Bar on Storefront */
+  .mobile-bottom-nav.storefront-only {
+    display: grid;
+  }
+
+  /* Printable Doc Sheet Mobile */
+  .doc-sheet {
+    padding: 20px 16px;
+  }
+
+  .doc-sheet-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .user-chip-name {
+    display: none;
+  }
+}
