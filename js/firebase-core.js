@@ -10,6 +10,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -30,7 +31,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// 1. Firebase Configuration
+// 1. Primary Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyA4gg1ImrtxqwnMp5oXYCig4yTDav_qMu8",
   authDomain: "medforest-chemist.firebaseapp.com",
@@ -43,7 +44,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+// Force Google Account Picker every time so browser never auto-logs into a cached account
 const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+// Secondary App Instance so Owner Admin can create Staff Auth IDs without signing out
+const secondaryStaffApp = initializeApp(firebaseConfig, "MedForestStaffProvisioner");
+const secondaryStaffAuth = getAuth(secondaryStaffApp);
 
 // 2. Store & Cloudinary Constants
 export const STORE_META = {
@@ -78,7 +86,7 @@ export async function uploadToCloudinary(file, subfolder = "general") {
   return data.secure_url;
 }
 
-// 4. Customer Google One-Tap Sign-In (Zero OTP Friction)
+// 4. Customer Google Sign-In (With Account Switcher)
 export async function loginCustomerWithGoogle() {
   const result = await signInWithPopup(auth, googleProvider);
   const user = result.user;
@@ -105,14 +113,39 @@ export async function loginCustomerWithGoogle() {
   return user;
 }
 
-// 5. Staff & Owner Email/Password Login + Role Resolution
+// 5. Direct Staff Account Creation by Owner Admin (Creates Auth Login + Active Staff Record)
+export async function createStaffAccountFromAdmin(staffPayload, initialPassword) {
+  const cleanEmail = staffPayload.email.trim().toLowerCase();
+  let createdAuthUid = "";
+
+  try {
+    const cred = await createUserWithEmailAndPassword(secondaryStaffAuth, cleanEmail, initialPassword);
+    createdAuthUid = cred.user.uid;
+    await signOut(secondaryStaffAuth);
+  } catch (err) {
+    if (err.code !== "auth/email-already-in-use") {
+      throw err;
+    }
+  }
+
+  return await addDoc(collection(db, "staff"), {
+    ...staffPayload,
+    email: cleanEmail,
+    authUid: createdAuthUid,
+    tempPasswordHint: initialPassword,
+    status: "active",
+    createdAt: serverTimestamp()
+  });
+}
+
+// 6. Staff & Owner Email/Password Login + Active Status Check
 export async function loginStaffOrOwner(email, password) {
   const cleanEmail = email.trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
   const roleInfo = await resolvePortalRole(cred.user);
   if (!roleInfo) {
     await signOut(auth);
-    throw new Error("Access denied: Account not registered in MedForest Staff or Admin records.");
+    throw new Error("Access Denied: Your Staff ID is inactive or not registered by Owner Admin.");
   }
   return roleInfo;
 }
@@ -136,7 +169,8 @@ export async function resolvePortalRole(user) {
   if (!snap.empty) {
     const staffDoc = snap.docs[0];
     const data = staffDoc.data();
-    if (data.status === "inactive") return null;
+    // Only Active IDs granted by Owner Admin can open Staff Portal
+    if (data.status !== "active") return null;
     return {
       role: "staff",
       uid: user.uid,
@@ -147,16 +181,22 @@ export async function resolvePortalRole(user) {
   return null;
 }
 
+// 7. Complete Session Sign-Out
 export async function logoutUser(redirectUrl = "../index.html") {
-  await signOut(auth);
-  window.location.href = redirectUrl;
+  try {
+    sessionStorage.clear();
+    localStorage.removeItem("mf_pending_coupon");
+    await signOut(auth);
+  } finally {
+    window.location.href = redirectUrl;
+  }
 }
 
 export function watchAuth(callback) {
   return onAuthStateChanged(auth, callback);
 }
 
-// 6. Generic Firestore CRUD & Real-Time Stream Helpers
+// 8. Generic Firestore CRUD & Real-Time Stream Helpers
 export async function addRecord(colName, payload) {
   return await addDoc(collection(db, colName), {
     ...payload,
