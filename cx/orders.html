@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders & Prescription Status | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .status-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .status-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .status-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .status-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .order-items-mini {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .order-items-mini li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .order-items-mini li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Login Gate -->
+  <div id="cxLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded City Exclusive (431601–06)</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px;">Sign In to View Your Orders</h1>
+      <p class="text-muted mt-1" style="font-size:0.84rem;">
+        Log in with Google to track pharmacist prescription verification, final approved bills, and delivery updates.
+      </p>
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+      <div class="mt-3">
+        <a href="../index.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link active">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">My Orders & Prescription Verification</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="cart-checkout.html" class="btn btn-primary btn-sm">+ New Order / Upload Rx</a>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Status Filter Pills -->
+        <div class="status-filter-bar" id="orderStatusTabs">
+          <button type="button" class="status-tab active" data-status="ALL">All Orders</button>
+          <button type="button" class="status-tab" data-status="pending">Pending Review</button>
+          <button type="button" class="status-tab" data-status="approved">Approved (Ready)</button>
+          <button type="button" class="status-tab" data-status="delivered">Delivered</button>
+          <button type="button" class="status-tab" data-status="declined">Declined</button>
+        </div>
+
+        <!-- Live Orders Feed -->
+        <div id="cxOrdersContainer">
+          <div class="card" style="text-align:center;">
+            <p class="text-muted" style="font-size:0.86rem;">Loading your Nanded orders...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Prescription Image Lightbox Modal -->
+  <div class="modal-backdrop" id="rxLightboxModal">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Uploaded Doctor Prescription</h3>
+        <button type="button" id="closeRxLightboxBtn" class="btn btn-outline btn-sm">✕ Close</button>
+      </div>
+      <img id="rxLightboxImg" src="" alt="Full Prescription" style="width:100%; border-radius:12px; border:1px solid var(--border-color);" />
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      listenCollection,
+      loginCustomerWithGoogle,
+      logoutUser,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      addToCart,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      openWhatsAppChat,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let allOrders = [];
+    let selectedStatus = "ALL";
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+      } catch (err) {
+        showToast(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth((user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Customer";
+      document.getElementById("cxAvatarImg").src =
+        user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      listenCollection("orders", (items) => {
+        // Sort newest first client-side
+        allOrders = items.sort((a, b) => {
+          const ta = a.createdAt?.seconds || 0;
+          const tb = b.createdAt?.seconds || 0;
+          return tb - ta;
+        });
+        renderOrders();
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+    });
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case "approved":
+          return `<span class="badge badge-emerald">✓ Pharmacist Approved</span>`;
+        case "delivered":
+          return `<span class="badge badge-emerald">✓ Delivered</span>`;
+        case "declined":
+          return `<span class="badge badge-rose">✕ Declined by Pharmacist</span>`;
+        default:
+          return `<span class="badge badge-amber">⏳ Pending Pharmacist Review</span>`;
+      }
+    }
+
+    function renderOrders() {
+      const container = document.getElementById("cxOrdersContainer");
+      const filtered = allOrders.filter(
+        (o) => selectedStatus === "ALL" || (o.status || "pending") === selectedStatus
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding:36px 20px;">
+            <p class="font-bold" style="font-size:1rem;">No orders found in this category.</p>
+            <p class="text-muted mt-1" style="font-size:0.84rem;">
+              Order wellness products or upload a doctor's prescription for Nanded delivery.
+            </p>
+            <a href="cart-checkout.html" class="btn btn-primary btn-sm mt-3">Place New Order / Upload Rx</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((o) => {
+        const items = Array.isArray(o.items) ? o.items : [];
+        const status = o.status || "pending";
+        const finalAmt = o.approvedFinalAmount !== null && o.approvedFinalAmount !== undefined
+          ? o.approvedFinalAmount
+          : o.estimatedTotal;
+
+        let decisionBanner = "";
+        if (status === "approved") {
+          decisionBanner = `
+            <div class="order-decision-banner decision-approved">
+              <strong>✓ Approved by MedForest Pharmacist!</strong>
+              Final Payable Bill: <strong>${formatINR(finalAmt)}</strong>
+              ${o.adminRemark ? `<div style="margin-top:4px; font-weight:500;">Pharmacist Note: ${o.adminRemark}</div>` : ""}
+            </div>
+          `;
+        } else if (status === "declined") {
+          decisionBanner = `
+            <div class="order-decision-banner decision-declined">
+              <strong>✕ Order / Prescription Declined</strong>
+              <div style="margin-top:4px; font-weight:500;">
+                Reason: ${o.adminRemark || "Prescription did not meet regulatory verification requirements. Please contact our Nanded pharmacist on WhatsApp."}
+              </div>
+            </div>
+          `;
+        } else if (status === "delivered") {
+          decisionBanner = `
+            <div class="order-decision-banner decision-approved">
+              <strong>✓ Order Completed & Delivered in Nanded</strong> • Final Bill: <strong>${formatINR(finalAmt)}</strong>
+            </div>
+          `;
+        } else {
+          decisionBanner = `
+            <div class="order-decision-banner decision-pending">
+              <strong>⏳ Awaiting Pharmacist Verification:</strong> Our Nanded pharmacist is reviewing your items/prescription and will update the final bill shortly.
+            </div>
+          `;
+        }
+
+        return `
+          <div class="order-card">
+            <div class="order-card-header">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <strong style="font-size:1rem;">Order #${o.orderNumber || o.id.slice(0, 6).toUpperCase()}</strong>
+                  ${getStatusBadge(status)}
+                </div>
+                <p class="text-muted mt-1" style="font-size:0.78rem;">
+                  Placed on ${formatReadableDate(o.createdAt)} • ${o.fulfillmentMode || "Nanded Delivery"} (${o.pincode})
+                </p>
+              </div>
+              <div style="text-align:right;">
+                <div class="text-muted" style="font-size:0.72rem; font-weight:700;">
+                  ${o.approvedFinalAmount !== null && o.approvedFinalAmount !== undefined ? "APPROVED BILL" : "ESTIMATED TOTAL"}
+                </div>
+                <strong style="font-size:1.15rem; color:var(--primary);">${formatINR(finalAmt)}</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+              ${
+                o.rxImageUrl
+                  ? `<div>
+                      <img src="${o.rxImageUrl}" alt="Prescription" class="order-rx-preview" data-zoom-rx="${o.rxImageUrl}" />
+                      <div class="text-muted" style="font-size:0.68rem; text-align:center; margin-top:4px;">Click to zoom Rx</div>
+                    </div>`
+                  : ""
+              }
+
+              <div style="flex:1; min-width:240px;">
+                <p style="font-size:0.82rem; color:var(--text-secondary);">
+                  <strong>Delivery Address:</strong> ${o.address}, Nanded - ${o.pincode} (${o.customerPhone})
+                </p>
+                ${o.notes ? `<p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"><strong>Customer Note:</strong> ${o.notes}</p>` : ""}
+
+                ${
+                  items.length > 0
+                    ? `<ul class="order-items-mini">
+                        ${items.map((it) => `
+                          <li>
+                            <span>${it.name} <strong>× ${it.qty}</strong></span>
+                            <span>${formatINR(it.price * it.qty)}</span>
+                          </li>
+                        `).join("")}
+                      </ul>`
+                    : `<p class="text-muted mt-2" style="font-size:0.8rem;"><em>Prescription-only order (items billed from uploaded Rx).</em></p>`
+                }
+              </div>
+            </div>
+
+            ${decisionBanner}
+
+            <div class="mt-3" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+              ${
+                items.length > 0
+                  ? `<button type="button" class="btn btn-outline btn-sm" data-reorder-id="${o.id}">
+                      🔄 Reorder Cart Items
+                    </button>`
+                  : ""
+              }
+              <button type="button" class="btn btn-whatsapp btn-sm" data-wa-order="${o.orderNumber || o.id}">
+                💬 Ask Pharmacist on WhatsApp
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Zoom Rx Image Lightbox
+      container.querySelectorAll("[data-zoom-rx]").forEach((img) => {
+        img.addEventListener("click", () => {
+          document.getElementById("rxLightboxImg").src = img.dataset.zoomRx;
+          document.getElementById("rxLightboxModal").classList.add("active");
+        });
+      });
+
+      // Reorder Cart Items
+      container.querySelectorAll("[data-reorder-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const order = allOrders.find((x) => x.id === btn.dataset.reorderId);
+          if (!order || !Array.isArray(order.items)) return;
+          order.items.forEach((it) => addToCart(it, it.qty || 1));
+          showToast("Items added to cart! Redirecting to checkout...", "success");
+          setTimeout(() => {
+            window.location.href = "cart-checkout.html";
+          }, 800);
+        });
+      });
+
+      // WhatsApp Order Support
+      container.querySelectorAll("[data-wa-order]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openWhatsAppChat(`Hello MedForest Chemist Nanded, I have a query regarding my Order #${btn.dataset.waOrder}.`);
+        });
+      });
+    }
+
+    document.querySelectorAll("#orderStatusTabs .status-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#orderStatusTabs .status-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedStatus = tab.dataset.status;
+        renderOrders();
+      });
+    });
+
+    const lightbox = document.getElementById("rxLightboxModal");
+    document.getElementById("closeRxLightboxBtn").addEventListener("click", () => lightbox.classList.remove("active"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
