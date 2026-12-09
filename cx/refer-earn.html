@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refer & Earn Nanded Rewards | MedForest Chemist & Lifestyle</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .ref-hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .ref-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+    .ref-code-digits {
+      font-family: monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+    }
+    .step-badge-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Login Gate -->
+  <div id="cxLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded Family Referral Club</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px;">Sign In to Access Refer & Earn</h1>
+      <p class="text-muted mt-1" style="font-size:0.84rem;">
+        Continue with Google to unlock your unique Nanded referral code and earn wallet credits on every neighbor & family invite.
+      </p>
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+      <div class="mt-3">
+        <a href="../index.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Refer & Earn Nanded Rewards</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="cart-checkout.html" class="btn btn-outline btn-sm">🛒 Cart (<span data-cart-count>0</span>)</a>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Referral Hero Banner -->
+        <div class="ref-hero-card">
+          <div class="grid-2" style="align-items:center; gap:24px;">
+            <div>
+              <span class="badge badge-emerald">Earn 100 Credits Per Nanded Referral</span>
+              <h2 class="section-title mt-2" style="font-size:1.55rem;">
+                Invite Nanded Friends & Family to MedForest Chemist
+              </h2>
+              <p class="text-muted mt-1" style="font-size:0.86rem; line-height:1.6;">
+                Share your personal referral link with friends in Nanded (431601–431606). They get <strong>50 Welcome Credits</strong> on Google sign-in, and you earn <strong>100 Reward Credits</strong> when they join!
+              </p>
+
+              <div class="ref-code-pill">
+                <div>
+                  <div class="text-muted" style="font-size:0.68rem; font-weight:800; text-transform:uppercase;">Your Referral Code</div>
+                  <div class="ref-code-digits" id="myReferralCodeText">MF------</div>
+                </div>
+                <button type="button" id="copyRefCodeBtn" class="btn btn-outline btn-sm">Copy Code</button>
+              </div>
+
+              <div class="hero-cta-row mt-3">
+                <button type="button" id="shareWaInviteBtn" class="btn btn-whatsapp">
+                  💬 Share Invite on WhatsApp
+                </button>
+                <button type="button" id="copyInviteLinkBtn" class="btn btn-secondary">
+                  🔗 Copy Referral Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Wallet & Redemption Box -->
+            <div class="card" style="background:#ffffff;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Available Reward Balance</span>
+                <span class="badge badge-amber">1 Credit = ₹1 Value</span>
+              </div>
+              <div class="kpi-value" style="font-size:2.2rem; color:var(--primary);" id="walletPointsBalance">50 Credits</div>
+              <p class="text-muted" style="font-size:0.8rem;">
+                Redeem <strong>100 Credits</strong> to unlock a personal <strong>₹100 OFF</strong> coupon for your next Nanded wellness cart order.
+              </p>
+
+              <div class="mt-3">
+                <button type="button" id="redeem100PtsBtn" class="btn btn-primary btn-block">
+                  Redeem 100 Credits → Unlock ₹100 Coupon
+                </button>
+              </div>
+
+              <div id="unlockedCouponBanner" class="card-flat hidden mt-3" style="background:var(--bg-emerald-tint); border-color:var(--primary-border);">
+                <div style="font-size:0.76rem; font-weight:700; color:var(--primary);">✓ Unlocked Personal Coupon:</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                  <strong style="font-family:monospace; font-size:1rem;" id="unlockedCouponCode">REWARD100</strong>
+                  <a href="cart-checkout.html" class="btn btn-primary btn-sm">Apply in Cart →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works 3 Steps -->
+        <div class="grid-3 mb-4" style="margin-bottom:24px;">
+          <div class="card">
+            <div class="step-badge-circle">1</div>
+            <h3 style="font-size:0.98rem; font-weight:800;">Share Your Nanded Link</h3>
+            <p class="text-muted mt-1" style="font-size:0.81rem;">
+              Send your unique referral link via WhatsApp to family or neighbors in Nanded city (431601–431606).
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-badge-circle">2</div>
+            <h3 style="font-size:0.98rem; font-weight:800;">Friend Logs In With Google</h3>
+            <p class="text-muted mt-1" style="font-size:0.81rem;">
+              When they open your link and sign in with Google, your referral code attaches automatically.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-badge-circle">3</div>
+            <h3 style="font-size:0.98rem; font-weight:800;">Claim & Redeem ₹100 Coupons</h3>
+            <p class="text-muted mt-1" style="font-size:0.81rem;">
+              Click "Claim Referral Bonus" below whenever a friend joins to add +100 Credits to your wallet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Referred Neighbors / Friends Table -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:1.08rem; font-weight:800;">My Nanded Referrals</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Friends who joined MedForest using your referral code.</p>
+            </div>
+            <span class="badge badge-emerald" id="totalReferredBadge">0 Friends Joined</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Friend Name</th>
+                  <th>Locality / Pincode</th>
+                  <th>Joined Date</th>
+                  <th>Reward Status</th>
+                </tr>
+              </thead>
+              <tbody id="referralsTableBody">
+                <tr>
+                  <td colspan="4" class="text-muted" style="text-align:center;">No referrals yet. Share your link on WhatsApp to start earning!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      fetchRecord,
+      listenCollection,
+      loginCustomerWithGoogle,
+      logoutUser,
+      setRecord,
+      updateRecord,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      formatReadableDate,
+      initPortalSidebar,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let currentUser = null;
+    let cxProfile = null;
+    let myRefCode = "";
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+      } catch (err) {
+        showToast(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    function buildInviteUrl(code) {
+      const origin = window.location.origin;
+      const basePath = window.location.pathname.replace(/\/cx\/refer-earn\.html.*$/, "");
+      return `${origin}${basePath}/index.html?ref=${code}`;
+    }
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Customer";
+      document.getElementById("cxAvatarImg").src =
+        user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      cxProfile = await fetchRecord("customers", user.uid);
+      myRefCode = cxProfile?.referralCode || "MF" + user.uid.slice(0, 6).toUpperCase();
+
+      if (!cxProfile?.referralCode) {
+        await setRecord("customers", user.uid, { referralCode: myRefCode });
+      }
+
+      document.getElementById("myReferralCodeText").textContent = myRefCode;
+      document.getElementById("walletPointsBalance").textContent = `${cxProfile?.rewardPoints ?? 50} Credits`;
+
+      // Listen to customers who signed up with myRefCode
+      listenCollection("customers", async (referredUsers) => {
+        document.getElementById("totalReferredBadge").textContent = `${referredUsers.length} Friend(s) Joined`;
+        const tbody = document.getElementById("referralsTableBody");
+
+        if (referredUsers.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No referrals yet. Share your link on WhatsApp to start earning!</td></tr>`;
+          return;
+        }
+
+        const claimedList = Array.isArray(cxProfile?.claimedReferralUids) ? cxProfile.claimedReferralUids : [];
+        let unclaimedCount = 0;
+
+        tbody.innerHTML = referredUsers.map((u) => {
+          const isClaimed = claimedList.includes(u.uid);
+          if (!isClaimed) unclaimedCount++;
+          return `
+            <tr>
+              <td class="font-bold">${u.name || "Nanded Member"}</td>
+              <td>${u.pincode || "Nanded"}</td>
+              <td>${formatReadableDate(u.createdAt)}</td>
+              <td>
+                ${
+                  isClaimed
+                    ? `<span class="badge badge-emerald">✓ +100 Credits Credited</span>`
+                    : `<button type="button" class="btn btn-primary btn-sm" data-claim-uid="${u.uid}">Claim +100 Credits</button>`
+                }
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("[data-claim-uid]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const targetUid = btn.dataset.claimUid;
+            const latest = await fetchRecord("customers", currentUser.uid);
+            const already = Array.isArray(latest?.claimedReferralUids) ? latest.claimedReferralUids : [];
+            if (already.includes(targetUid)) return;
+
+            const updatedPts = (Number(latest?.rewardPoints) || 50) + 100;
+            const updatedClaimed = [...already, targetUid];
+            await updateRecord("customers", currentUser.uid, {
+              rewardPoints: updatedPts,
+              claimedReferralUids: updatedClaimed
+            });
+            cxProfile = { ...latest, rewardPoints: updatedPts, claimedReferralUids: updatedClaimed };
+            document.getElementById("walletPointsBalance").textContent = `${updatedPts} Credits`;
+            showToast("+100 Referral Credits added to your wallet!", "success");
+          });
+        });
+      }, [{ field: "referredBy", op: "==", value: myRefCode }]);
+    });
+
+    // Copy Referral Code & Link
+    document.getElementById("copyRefCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(myRefCode);
+      } catch {}
+      showToast(`Referral code ${myRefCode} copied!`, "success");
+    });
+
+    document.getElementById("copyInviteLinkBtn").addEventListener("click", async () => {
+      const link = buildInviteUrl(myRefCode);
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch {}
+      showToast("Nanded referral link copied!", "success");
+    });
+
+    document.getElementById("shareWaInviteBtn").addEventListener("click", () => {
+      const link = buildInviteUrl(myRefCode);
+      const text = encodeURIComponent(
+        `Hi! I order genuine wellness & pharmacy essentials from *MedForest Chemist & Lifestyle, Nanded*.\nUse my referral code *${myRefCode}* when signing in with Google to get 50 Welcome Credits:\n${link}`
+      );
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    });
+
+    // Redeem 100 Credits into a Personal Coupon Code in Firestore
+    document.getElementById("redeem100PtsBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const latest = await fetchRecord("customers", currentUser.uid);
+      const currentPts = Number(latest?.rewardPoints) || 0;
+
+      if (currentPts < 100) {
+        showToast("You need at least 100 Credits to unlock a ₹100 coupon.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("redeem100PtsBtn");
+      btn.disabled = true;
+      btn.textContent = "Generating Coupon...";
+
+      try {
+        const couponCode = "MFREF" + Math.floor(1000 + Math.random() * 9000);
+        await addRecord("coupons", {
+          code: couponCode,
+          title: `Referral Reward ₹100 Off (${currentUser.displayName || "CX"})`,
+          description: "Personal referral reward coupon valid on Nanded orders above ₹499.",
+          type: "flat",
+          value: 100,
+          minOrder: 499,
+          active: true
+        });
+
+        const remaining = currentPts - 100;
+        await updateRecord("customers", currentUser.uid, { rewardPoints: remaining });
+        document.getElementById("walletPointsBalance").textContent = `${remaining} Credits`;
+
+        localStorage.setItem("mf_pending_coupon", couponCode);
+        document.getElementById("unlockedCouponCode").textContent = couponCode;
+        document.getElementById("unlockedCouponBanner").classList.remove("hidden");
+
+        showToast(`₹100 Coupon (${couponCode}) unlocked and copied for Cart!`, "success");
+      } catch (err) {
+        showToast(err.message || "Could not redeem credits.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Redeem 100 Credits → Unlock ₹100 Coupon";
+      }
+    });
+  </script>
+</body>
+</html>
