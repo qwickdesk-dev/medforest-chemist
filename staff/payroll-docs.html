@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary Slip & Official Offer Letter | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .doc-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .doc-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .doc-tab-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .doc-tab-btn.active,
+    .doc-tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .slip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .slip-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-page);
+    }
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .slip-row:last-child {
+      border-bottom: none;
+    }
+    .net-pay-banner {
+      background: var(--bg-emerald-tint);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    @media (max-width: 640px) {
+      .slip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Staff Login Gate -->
+  <div id="staffLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Nanded HR</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Staff Session Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Please sign in through the Staff Portal to view your Salary Slip and Official Offer Letter.
+      </p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg btn-block mt-3">
+        Go to Staff Sign In →
+      </a>
+    </div>
+  </div>
+
+  <!-- Authenticated Staff Portal Shell -->
+  <div id="staffPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Staff HR Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-staff" id="staffRoleChip">Pharmacy Staff</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Attendance & HR</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">⏱️ Punch-In & Attendance</span>
+          </a>
+          <a href="leaves.html" class="sidebar-link">
+            <span class="sidebar-link-left">📅 Leave Requests & PL</span>
+          </a>
+
+          <div class="sidebar-section-label">Claims & Payroll</div>
+          <a href="reimbursements.html" class="sidebar-link">
+            <span class="sidebar-link-left">🧾 Expense Claims</span>
+          </a>
+          <a href="payroll-docs.html" class="sidebar-link active">
+            <span class="sidebar-link-left">📄 Salary Slip & Offer Letter</span>
+          </a>
+
+          <div class="sidebar-section-label">Quick Links</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Public Website</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="staffLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Payroll, Salary Slip & Official Offer Letter</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <button type="button" id="printDocBtn" class="btn btn-primary btn-sm">
+            🖨️ Print / Save PDF
+          </button>
+          <div class="user-chip">
+            <div class="user-avatar" id="staffAvatarInitials">ST</div>
+            <span class="user-chip-name" id="staffDisplayName">Staff Member</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Document Switcher & Month Picker (Hidden when printing) -->
+        <div class="doc-switch-bar no-print">
+          <div class="doc-tabs" id="docSwitcherTabs">
+            <button type="button" class="doc-tab-btn active" data-doc="slip">📄 Monthly Salary Slip</button>
+            <button type="button" class="doc-tab-btn" data-doc="offer">📜 Official Offer Letter</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;" id="monthPickerWrap">
+            <label for="payrollMonthInput" class="text-muted" style="font-size:0.8rem; font-weight:700;">Pay Month:</label>
+            <input type="month" id="payrollMonthInput" class="form-control" style="width:auto; padding:7px 12px;" />
+          </div>
+        </div>
+
+        <!-- DOCUMENT 1: MONTHLY SALARY SLIP -->
+        <div class="doc-sheet" id="salarySlipSheet">
+          <div class="doc-sheet-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+                <div>
+                  <h2 style="font-size:1.2rem; font-weight:800; color:var(--text-main);">MedForest Chemist & Lifestyle</h2>
+                  <p class="text-muted" style="font-size:0.76rem;">Nanded, Maharashtra • Phone: +91 77670 43135 • medforestchemist@gmail.com</p>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-emerald">OFFICIAL PAYSLIP</span>
+              <div class="font-bold mt-1" style="font-size:0.88rem;" id="slipMonthTitle">Month: --</div>
+            </div>
+          </div>
+
+          <!-- Employee Metadata Grid -->
+          <div class="slip-grid">
+            <div class="slip-box">
+              <div class="slip-row"><span class="text-muted">Employee Name:</span><strong id="slipEmpName">-</strong></div>
+              <div class="slip-row"><span class="text-muted">Designation:</span><strong id="slipEmpRole">-</strong></div>
+              <div class="slip-row"><span class="text-muted">Employee Email:</span><span id="slipEmpEmail">-</span></div>
+            </div>
+            <div class="slip-box">
+              <div class="slip-row"><span class="text-muted">Joining Date:</span><strong id="slipJoinDate">-</strong></div>
+              <div class="slip-row"><span class="text-muted">Shift Timing:</span><span id="slipShiftTime">-</span></div>
+              <div class="slip-row"><span class="text-muted">Payable Days:</span><strong id="slipPayableDays">0 / 30</strong></div>
+            </div>
+          </div>
+
+          <!-- Earnings vs Deductions Breakdown -->
+          <div class="slip-grid">
+            <div class="slip-box" style="background:#ffffff;">
+              <h3 style="font-size:0.85rem; font-weight:800; color:var(--primary); text-transform:uppercase; margin-bottom:8px;">
+                Earnings & Reimbursements
+              </h3>
+              <div class="slip-row">
+                <span>Monthly Fixed Base Salary</span>
+                <strong id="slipBaseSalary">₹0</strong>
+              </div>
+              <div class="slip-row">
+                <span>Earned Base (Present + Paid Leaves)</span>
+                <strong id="slipEarnedBase">₹0</strong>
+              </div>
+              <div class="slip-row text-primary">
+                <span>Approved Expense Claims Bucket (+)</span>
+                <strong id="slipReimbursements">₹0</strong>
+              </div>
+            </div>
+
+            <div class="slip-box" style="background:#ffffff;">
+              <h3 style="font-size:0.85rem; font-weight:800; color:var(--danger); text-transform:uppercase; margin-bottom:8px;">
+                Attendance & Leave Summary
+              </h3>
+              <div class="slip-row">
+                <span>Days Punched Present</span>
+                <strong id="slipPresentDays">0 Days</strong>
+              </div>
+              <div class="slip-row">
+                <span>Approved Paid Leaves (PL)</span>
+                <strong id="slipPaidLeaves">0 Days</strong>
+              </div>
+              <div class="slip-row" style="color:var(--danger);">
+                <span>Unpaid Leave Deduction (-)</span>
+                <strong id="slipLeaveDeduction">- ₹0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Net Payable Callout -->
+          <div class="net-pay-banner">
+            <div>
+              <div class="text-muted" style="font-size:0.75rem; font-weight:800; text-transform:uppercase;">Net Payable Salary</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Includes approved personal travel/food/delivery expense claims</div>
+            </div>
+            <div style="font-size:1.65rem; font-weight:800; color:var(--primary);" id="slipNetPayable">₹0</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px; padding-top:16px; border-top:1px solid var(--border-color); font-size:0.78rem;">
+            <div class="text-muted">
+              System-generated payslip from MedForest HR & ERP Portal.<br />
+              Subject to Nanded store verification records.
+            </div>
+            <div style="text-align:right;">
+              <strong>SAINATH GAIKWAD</strong><br />
+              <span class="text-muted">Proprietor, MedForest Chemist & Lifestyle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCUMENT 2: OFFICIAL OFFER LETTER -->
+        <div class="doc-sheet hidden" id="offerLetterSheet">
+          <div class="doc-sheet-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+                <div>
+                  <h2 style="font-size:1.2rem; font-weight:800; color:var(--text-main);">MedForest Chemist & Lifestyle</h2>
+                  <p class="text-muted" style="font-size:0.76rem;">Nanded, Maharashtra • Phone: +91 77670 43135 • medforestchemist@gmail.com</p>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-slate">OFFER OF EMPLOYMENT</span>
+              <div class="text-muted mt-1" style="font-size:0.78rem;" id="offerIssueDate">Date: --</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.88rem; color:var(--text-secondary); line-height:1.75;">
+            <p>
+              <strong>To,</strong><br />
+              <strong id="offerEmpName" style="font-size:1rem; color:var(--text-main);">Employee Name</strong><br />
+              Email: <span id="offerEmpEmail">-</span><br />
+              Location: Nanded, Maharashtra
+            </p>
+
+            <p class="mt-3" style="font-weight:800; color:var(--text-main);">
+              Subject: Offer of Appointment for the Position of <span id="offerDesignationInline" class="text-primary">Pharmacy Executive</span>
+            </p>
+
+            <p class="mt-2">
+              Dear <strong id="offerSalutationName">Team Member</strong>,
+            </p>
+
+            <p class="mt-2">
+              We are pleased to offer you appointment at <strong>MedForest Chemist & Lifestyle, Nanded</strong> in the capacity of <strong id="offerRoleText">Pharmacy Staff</strong>, effective from <strong id="offerJoinDateText">-</strong>. Your dedication to patient safety, ethical dispensing, and customer service will be central to our retail pharmacy operations.
+            </p>
+
+            <div class="slip-box mt-3" style="background:var(--bg-page);">
+              <h3 style="font-size:0.86rem; font-weight:800; color:var(--primary); margin-bottom:8px;">Key Terms of Engagement</h3>
+              <div class="slip-row"><span>1. Monthly Fixed Compensation:</span><strong id="offerMonthlySalary">₹0 / Month</strong></div>
+              <div class="slip-row"><span>2. Standard Duty Shift Timing:</span><strong id="offerShiftTiming">9:00 AM – 6:00 PM</strong></div>
+              <div class="slip-row"><span>3. Annual Paid Leave (PL) Quota:</span><strong id="offerPlQuota">12 Days / Year</strong></div>
+              <div class="slip-row"><span>4. Duty Reimbursements:</span><span>Approved travel, fuel & delivery expenses added to monthly salary</span></div>
+            </div>
+
+            <p class="mt-3">
+              You are expected to adhere strictly to all provisions of the <strong>Drugs and Cosmetics Act, 1940</strong>, cold-chain storage protocols, and daily biometric/digital shift punch-in procedures at our Nanded outlet.
+            </p>
+
+            <p class="mt-3">
+              We welcome you to the MedForest family and look forward to a long and mutually rewarding association.
+            </p>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:42px; padding-top:16px; border-top:1px solid var(--border-color); font-size:0.82rem;">
+            <div>
+              <strong>Accepted & Signed By:</strong><br /><br />
+              <span class="text-muted">___________________________</span><br />
+              <span id="offerSignEmpName">Employee Signature</span>
+            </div>
+            <div style="text-align:right;">
+              <strong>For MedForest Chemist & Lifestyle</strong><br /><br />
+              <strong style="color:var(--primary); font-size:0.92rem;">SAINATH GAIKWAD</strong><br />
+              <span class="text-muted">Founder & Proprietor, Nanded</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      calculateStaffPayroll,
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let staffProfile = null;
+    let allAttendance = [];
+    let allLeaves = [];
+    let allClaims = [];
+
+    const loginGate = document.getElementById("staffLoginGate");
+    const portalApp = document.getElementById("staffPortalApp");
+    const monthInput = document.getElementById("payrollMonthInput");
+    monthInput.value = currentMonthKey();
+
+    document.getElementById("staffLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+    document.getElementById("printDocBtn").addEventListener("click", () => window.print());
+
+    // Switch between Salary Slip & Offer Letter
+    document.querySelectorAll("#docSwitcherTabs .doc-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#docSwitcherTabs .doc-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isSlip = btn.dataset.doc === "slip";
+        document.getElementById("salarySlipSheet").classList.toggle("hidden", !isSlip);
+        document.getElementById("offerLetterSheet").classList.toggle("hidden", isSlip);
+        document.getElementById("monthPickerWrap").classList.toggle("hidden", !isSlip);
+      });
+    });
+
+    function renderDocuments() {
+      if (!staffProfile) return;
+      const selectedMonth = monthInput.value || currentMonthKey();
+
+      // Populate Offer Letter
+      const joinFormatted = formatReadableDate(staffProfile.joiningDate || staffProfile.createdAt);
+      document.getElementById("offerIssueDate").textContent = `Issued: ${joinFormatted}`;
+      document.getElementById("offerEmpName").textContent = staffProfile.name || "-";
+      document.getElementById("offerEmpEmail").textContent = staffProfile.email || "-";
+      document.getElementById("offerDesignationInline").textContent = staffProfile.designation || "Pharmacy Executive";
+      document.getElementById("offerSalutationName").textContent = staffProfile.name || "Team Member";
+      document.getElementById("offerRoleText").textContent = staffProfile.designation || "Pharmacy Executive";
+      document.getElementById("offerJoinDateText").textContent = joinFormatted;
+      document.getElementById("offerMonthlySalary").textContent = `${formatINR(staffProfile.baseSalary || 0)} / Month`;
+      document.getElementById("offerShiftTiming").textContent = staffProfile.shiftTiming || "9:00 AM – 6:00 PM";
+      document.getElementById("offerPlQuota").textContent = `${staffProfile.plBalance ?? 12} Days / Year`;
+      document.getElementById("offerSignEmpName").textContent = staffProfile.name || "Employee";
+
+      // Calculate Monthly Payslip
+      const presentDays = allAttendance.filter(
+        (a) => (a.date || "").startsWith(selectedMonth) && a.punchIn
+      ).length;
+
+      const approvedPaidLeaves = allLeaves
+        .filter((l) => l.status === "approved" && l.isPaidLeave === true && (l.fromDate || "").startsWith(selectedMonth))
+        .reduce((sum, l) => sum + (Number(l.days) || 0), 0);
+
+      const unpaidLeaves = allLeaves
+        .filter((l) => l.status === "approved" && l.isPaidLeave === false && (l.fromDate || "").startsWith(selectedMonth))
+        .reduce((sum, l) => sum + (Number(l.days) || 0), 0);
+
+      const approvedClaims = allClaims
+        .filter((c) => c.status === "approved" && (c.expenseDate || "").startsWith(selectedMonth))
+        .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+
+      const payroll = calculateStaffPayroll({
+        baseSalary: Number(staffProfile.baseSalary) || 0,
+        presentDays,
+        approvedPaidLeaves,
+        unpaidLeaves,
+        approvedReimbursements: approvedClaims,
+        workingDaysInMonth: 30
+      });
+
+      document.getElementById("slipMonthTitle").textContent = `Pay Period: ${selectedMonth}`;
+      document.getElementById("slipEmpName").textContent = staffProfile.name || "-";
+      document.getElementById("slipEmpRole").textContent = staffProfile.designation || "Pharmacy Executive";
+      document.getElementById("slipEmpEmail").textContent = staffProfile.email || "-";
+      document.getElementById("slipJoinDate").textContent = joinFormatted;
+      document.getElementById("slipShiftTime").textContent = staffProfile.shiftTiming || "9:00 AM – 6:00 PM";
+      document.getElementById("slipPayableDays").textContent = `${payroll.payableDays} / 30 Days`;
+
+      document.getElementById("slipBaseSalary").textContent = formatINR(payroll.baseSalary);
+      document.getElementById("slipEarnedBase").textContent = formatINR(payroll.earnedBase);
+      document.getElementById("slipReimbursements").textContent = `+ ${formatINR(payroll.approvedReimbursements)}`;
+      document.getElementById("slipPresentDays").textContent = `${presentDays} Day(s)`;
+      document.getElementById("slipPaidLeaves").textContent = `${approvedPaidLeaves} Day(s)`;
+      document.getElementById("slipLeaveDeduction").textContent = `- ${formatINR(payroll.leaveDeduction)}`;
+      document.getElementById("slipNetPayable").textContent = formatINR(payroll.netPayable);
+    }
+
+    monthInput.addEventListener("change", renderDocuments);
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+      if (roleInfo.role === "admin") {
+        window.location.href = "../admin/index.html";
+        return;
+      }
+
+      staffProfile = roleInfo;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      const initials = (roleInfo.name || "ST")
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById("staffAvatarInitials").textContent = initials;
+      document.getElementById("staffDisplayName").textContent = roleInfo.name || "Staff";
+      document.getElementById("staffRoleChip").textContent = roleInfo.designation || "Pharmacy Staff";
+
+      listenCollection("attendance", (items) => {
+        allAttendance = items;
+        renderDocuments();
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+
+      listenCollection("leaves", (items) => {
+        allLeaves = items;
+        renderDocuments();
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+
+      listenCollection("reimbursements", (items) => {
+        allClaims = items;
+        renderDocuments();
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+    });
+  </script>
+</body>
+</html>
