@@ -339,4 +339,135 @@
     let sortBy = "featured";
 
     watchAuth((user) => {
-      if (
+      if (user) {
+        document.getElementById("headerCxBtn").textContent = "My CX Account";
+      }
+    });
+
+    function buildProductCardHTML(p) {
+      const off = calcDiscountPercent(p.mrp, p.price);
+      const outOfStock = p.inStock === false;
+      return `
+        <div class="product-card">
+          <div>
+            <div class="product-thumb-wrap">
+              ${off > 0 ? `<span class="product-discount-tag">${off}% OFF</span>` : ""}
+              ${p.isNew ? `<span class="product-new-tag">NEW</span>` : ""}
+              <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80"}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="product-brand">${p.brand || "MedForest Verified"} • ${p.category || "Wellness"}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-price-row">
+              <span class="price-selling">${formatINR(p.price)}</span>
+              ${Number(p.mrp) > Number(p.price) ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
+            </div>
+          </div>
+          <div class="product-actions-row">
+            <button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}" ${outOfStock ? "disabled" : ""}>
+              ${outOfStock ? "Out of Stock" : "+ Add to Cart"}
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" data-wa-item="${p.id}" title="Inquire on WhatsApp">
+              💬
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const source = allProducts.length > 0 ? allProducts : FALLBACK_PRODUCTS;
+
+      let filtered = source.filter((p) => {
+        const matchCat = selectedCategory === "ALL" || p.category === selectedCategory;
+        const matchNew = !newOnly || p.isNew === true;
+        const matchStock = !inStockOnly || p.inStock !== false;
+        const q = searchTerm.toLowerCase();
+        const matchQuery =
+          !q ||
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.brand || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q);
+        return matchCat && matchNew && matchStock && matchQuery;
+      });
+
+      if (sortBy === "discount") {
+        filtered.sort((a, b) => calcDiscountPercent(b.mrp, b.price) - calcDiscountPercent(a.mrp, a.price));
+      } else if (sortBy === "price_asc") {
+        filtered.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+      } else if (sortBy === "price_desc") {
+        filtered.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+      } else {
+        filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      }
+
+      document.getElementById("catalogResultCount").textContent = `Showing ${filtered.length} product(s)`;
+      const grid = document.getElementById("fullCatalogGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">
+          <p class="font-bold">No products matched your current filter.</p>
+          <p class="text-muted mt-1" style="font-size:0.84rem;">Try clearing filters or upload the product photo & MRP in the Nanded Customer Portal.</p>
+          <a href="cx/dashboard.html#unlisted" class="btn btn-primary btn-sm mt-2">Request Unlisted Product</a>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(buildProductCardHTML).join("");
+
+      grid.querySelectorAll("[data-add-cart]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = source.find((x) => x.id === btn.dataset.addCart);
+          if (item) addToCart(item, 1);
+        });
+      });
+
+      grid.querySelectorAll("[data-wa-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = source.find((x) => x.id === btn.dataset.waItem);
+          if (item) inquireProductOnWhatsApp(item);
+        });
+      });
+    }
+
+    listenCollection("products", (items) => {
+      allProducts = items;
+      renderCatalog();
+    });
+
+    // Category Pills
+    document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((el) => el.classList.remove("active"));
+        pill.classList.add("active");
+        selectedCategory = pill.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    // Search, Toggles & Sort Listeners
+    document.getElementById("catalogSearchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderCatalog();
+    });
+
+    document.getElementById("filterNewOnly").addEventListener("change", (e) => {
+      newOnly = e.target.checked;
+      renderCatalog();
+    });
+
+    document.getElementById("filterInStockOnly").addEventListener("change", (e) => {
+      inStockOnly = e.target.checked;
+      renderCatalog();
+    });
+
+    document.getElementById("catalogSortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("catalogWaRxBtn").addEventListener("click", () => openWhatsAppChat());
+    document.getElementById("bottomWaInquireBtn").addEventListener("click", () => openWhatsAppChat());
+    document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+  </script>
+</body>
+</html>
