@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff HR, Leaves, Claims & Payroll ERP | MedForest Owner Admin</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .hr-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .hr-tab-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .hr-tab-btn.active,
+    .hr-tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .doc-preview-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 0.85rem;
+    }
+    .doc-preview-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Owner Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Owner ERP</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Owner Authentication Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Sign in with the Founder account to manage staff HR, leave approvals, expense claims, and payroll.
+      </p>
+      <a href="index.html" class="btn btn-primary btn-lg btn-block mt-3">Go to Admin Login →</a>
+    </div>
+  </div>
+
+  <!-- Authenticated Owner ERP Shell -->
+  <div id="adminPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
+
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link active">
+            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+            <span class="sidebar-badge" id="navHrPendingBadge">0</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Staff HR, Claims & Monthly Payroll</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <input type="month" id="hrMonthPicker" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;" />
+          <div class="user-chip">
+            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- 4-Tab HR Switcher -->
+        <div class="hr-tabs-bar no-print" id="hrTabsBar">
+          <button type="button" class="hr-tab-btn active" data-hrtab="payroll">💵 Monthly Payroll & Docs</button>
+          <button type="button" class="hr-tab-btn" data-hrtab="claims">🧾 Expense Claims (<span id="tabClaimsBadge">0</span>)</button>
+          <button type="button" class="hr-tab-btn" data-hrtab="leaves">📅 Leave Approvals (<span id="tabLeavesBadge">0</span>)</button>
+          <button type="button" class="hr-tab-btn" data-hrtab="staff">👥 Staff Directory & Onboarding</button>
+        </div>
+
+        <!-- TAB 1: MONTHLY PAYROLL & PRINTABLE DOCS -->
+        <section class="hr-panel" id="hrPanel-payroll">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Staff Count</div>
+              <div class="kpi-value" id="kpiActiveStaff">0</div>
+              <div class="kpi-sub">Registered Nanded team</div>
+            </div>
+            <div class="kpi-card slate">
+              <div class="kpi-label">Total Base Payroll</div>
+              <div class="kpi-value" id="kpiTotalBasePay">₹0</div>
+              <div class="kpi-sub">Before attendance/claims</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">Approved Claims Bucket</div>
+              <div class="kpi-value" id="kpiTotalClaimsBucket">₹0</div>
+              <div class="kpi-sub">Travel, food & delivery claims</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Net Monthly Payable</div>
+              <div class="kpi-value" id="kpiTotalNetPayroll">₹0</div>
+              <div class="kpi-sub">Earned Base + Claims - LWP</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Automated Monthly Salary Sheet</h2>
+                <p class="text-muted" style="font-size:0.79rem;">
+                  Formula: <strong>Earned Base (Present + Paid Leaves) + Approved Claims Bucket − Unpaid Leave Deductions</strong>
+                </p>
+              </div>
+              <span class="badge badge-emerald" id="payrollSelectedMonthBadge">Month: --</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Base Salary</th>
+                    <th>Present / Paid L. / LWP</th>
+                    <th>Earned Base</th>
+                    <th>Claims Bucket (+)</th>
+                    <th>Net Payable</th>
+                    <th>Documents</th>
+                  </tr>
+                </thead>
+                <tbody id="payrollSheetBody">
+                  <tr><td colspan="7" class="text-muted" style="text-align:center;">Loading payroll calculation...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: EXPENSE CLAIMS VERIFICATION -->
+        <section class="hr-panel hidden" id="hrPanel-claims">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Staff Expense Reimbursement Claims</h2>
+                <p class="text-muted" style="font-size:0.79rem;">
+                  Approving a claim automatically adds the amount to the employee's monthly salary bucket.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Staff & Date</th>
+                    <th>Category & Description</th>
+                    <th>Amount</th>
+                    <th>Bill Photo</th>
+                    <th>Status & Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminClaimsTableBody">
+                  <tr><td colspan="5" class="text-muted" style="text-align:center;">No expense claims submitted yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LEAVE APPROVALS & PL BALANCE -->
+        <section class="hr-panel hidden" id="hrPanel-leaves">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Employee Leave Applications</h2>
+                <p class="text-muted" style="font-size:0.79rem;">
+                  Approving a Paid Leave (PL) automatically deducts days from the staff member's Paid Leave quota while keeping salary intact.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Dates & Days</th>
+                    <th>Type & Reason</th>
+                    <th>Status & Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeavesTableBody">
+                  <tr><td colspan="4" class="text-muted" style="text-align:center;">No leave applications yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: STAFF DIRECTORY & ONBOARDING -->
+        <section class="hr-panel hidden" id="hrPanel-staff">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-emerald">Employee Onboarding</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Register Staff Member in HR ERP</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Add employee record with official email (must match their Firebase Auth login email), monthly salary, and Paid Leave (PL) quota.
+              </p>
+
+              <form id="addStaffForm">
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfName">Full Name</label>
+                    <input type="text" id="stfName" class="form-control" required placeholder="e.g., Omkar Kulkarni" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfEmail">Official Login Email</label>
+                    <input type="email" id="stfEmail" class="form-control" required placeholder="omkar@medforestchemist.in" />
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfRole">Designation / Role</label>
+                    <select id="stfRole" class="form-control">
+                      <option value="Registered Pharmacist">Registered Pharmacist</option>
+                      <option value="Senior Counter Executive">Senior Counter Executive</option>
+                      <option value="Delivery & Logistics Associate">Delivery & Logistics Associate</option>
+                      <option value="Inventory & Billing Associate">Inventory & Billing Associate</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfPhone">Mobile Number</label>
+                    <input type="tel" id="stfPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
+                  </div>
+                </div>
+
+                <div class="grid-3" style="gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfSalary">Base Salary (₹)</label>
+                    <input type="number" id="stfSalary" class="form-control" min="1000" required placeholder="15000" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfPlQuota">Paid Leave (PL) Days</label>
+                    <input type="number" id="stfPlQuota" class="form-control" min="0" value="12" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfJoinDate">Joining Date</label>
+                    <input type="date" id="stfJoinDate" class="form-control" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="stfShift">Duty Shift Window</label>
+                  <input type="text" id="stfShift" class="form-control" value="9:00 AM – 6:00 PM" required />
+                </div>
+
+                <button type="submit" id="saveStaffBtn" class="btn btn-primary btn-block">
+                  Add Staff to HR & Payroll →
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">MedForest Nanded Team Directory</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Employee & Role</th>
+                      <th>Salary & PL</th>
+                      <th>Status</th>
+                      <th>Manage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffDirectoryBody">
+                    <tr><td colspan="4" class="text-muted" style="text-align:center;">No staff members registered yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Printable Salary Slip / Offer Letter Modal -->
+  <div class="modal-backdrop" id="hrDocPrintModal">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-header no-print">
+        <h3 class="modal-title" id="hrModalDocHeading">Official HR Document</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="hrModalPrintBtn" class="btn btn-primary btn-sm">🖨️ Print / Save PDF</button>
+          <button type="button" id="closeHrDocModal" class="btn btn-outline btn-sm">✕ Close</button>
+        </div>
+      </div>
+      <div id="hrModalDocContent"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      deleteRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      updateRecord,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      calculateStaffPayroll,
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let allStaff = [];
+    let allAttendance = [];
+    let allLeaves = [];
+    let allClaims = [];
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+    const monthPicker = document.getElementById("hrMonthPicker");
+    monthPicker.value = currentMonthKey();
+    document.getElementById("stfJoinDate").value = todayISO();
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+    document.getElementById("hrModalPrintBtn").addEventListener("click", () => window.print());
+
+    // HR Tab Switcher
+    document.querySelectorAll("#hrTabsBar .hr-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#hrTabsBar .hr-tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".hr-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(`hrPanel-${btn.dataset.hrtab}`)?.classList.remove("hidden");
+      });
+    });
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo || roleInfo.role !== "admin") {
+        window.location.href = roleInfo?.role === "staff" ? "../staff/dashboard.html" : "index.html";
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      listenCollection("staff", (items) => {
+        allStaff = items.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        renderAllHrViews();
+      });
+
+      listenCollection("attendance", (items) => {
+        allAttendance = items;
+        renderPayrollSheet();
+      });
+
+      listenCollection("leaves", (items) => {
+        allLeaves = items.sort((a, b) => (b.fromDate || "").localeCompare(a.fromDate || ""));
+        renderAllHrViews();
+      });
+
+      listenCollection("reimbursements", (items) => {
+        allClaims = items.sort((a, b) => (b.expenseDate || "").localeCompare(a.expenseDate || ""));
+        renderAllHrViews();
+      });
+    });
+
+    monthPicker.addEventListener("change", renderPayrollSheet);
+
+    function renderAllHrViews() {
+      const pendingClaims = allClaims.filter((c) => (c.status || "pending") === "pending").length;
+      const pendingLeaves = allLeaves.filter((l) => (l.status || "pending") === "pending").length;
+
+      document.getElementById("navHrPendingBadge").textContent = pendingClaims + pendingLeaves;
+      document.getElementById("tabClaimsBadge").textContent = pendingClaims;
+      document.getElementById("tabLeavesBadge").textContent = pendingLeaves;
+
+      renderPayrollSheet();
+      renderClaimsTable();
+      renderLeavesTable();
+      renderStaffDirectory();
+    }
+
+    // 1. RENDER MONTHLY PAYROLL SHEET
+    function renderPayrollSheet() {
+      const month = monthPicker.value || currentMonthKey();
+      document.getElementById("payrollSelectedMonthBadge").textContent = `Pay Period: ${month}`;
+
+      const activeStaff = allStaff.filter((s) => s.status !== "inactive");
+      document.getElementById("kpiActiveStaff").textContent = activeStaff.length;
+
+      let sumBase = 0;
+      let sumClaims = 0;
+      let sumNet = 0;
+
+      const tbody = document.getElementById("payrollSheetBody");
+      if (activeStaff.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-muted" style="text-align:center;">Add staff members in the Staff Directory tab to generate monthly payroll.</td></tr>`;
+        document.getElementById("kpiTotalBasePay").textContent = "₹0";
+        document.getElementById("kpiTotalClaimsBucket").textContent = "₹0";
+        document.getElementById("kpiTotalNetPayroll").textContent = "₹0";
+        return;
+      }
+
+      tbody.innerHTML = activeStaff.map((st) => {
+        const presentDays = allAttendance.filter(
+          (a) => a.staffId === st.id && (a.date || "").startsWith(month) && a.punchIn
+        ).length;
+
+        const paidLeaves = allLeaves
+          .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === true && (l.fromDate || "").startsWith(month))
+          .reduce((s, l) => s + (Number(l.days) || 0), 0);
+
+        const unpaidLeaves = allLeaves
+          .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === false && (l.fromDate || "").startsWith(month))
+          .reduce((s, l) => s + (Number(l.days) || 0), 0);
+
+        const approvedClaims = allClaims
+          .filter((c) => c.staffId === st.id && c.status === "approved" && (c.expenseDate || "").startsWith(month))
+          .reduce((s, c) => s + (Number(c.amount) || 0), 0);
+
+        const pay = calculateStaffPayroll({
+          baseSalary: Number(st.baseSalary) || 0,
+          presentDays,
+          approvedPaidLeaves: paidLeaves,
+          unpaidLeaves,
+          approvedReimbursements: approvedClaims,
+          workingDaysInMonth: 30
+        });
+
+        sumBase += pay.baseSalary;
+        sumClaims += pay.approvedReimbursements;
+        sumNet += pay.netPayable;
+
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${st.name}</div>
+              <div class="text-muted" style="font-size:0.74rem;">${st.designation}</div>
+            </td>
+            <td class="font-bold">${formatINR(pay.baseSalary)}</td>
+            <td>
+              <span class="badge badge-emerald">${presentDays}P</span>
+              <span class="badge badge-slate">${paidLeaves}PL</span>
+              ${unpaidLeaves > 0 ? `<span class="badge badge-rose">${unpaidLeaves}LWP</span>` : ""}
+            </td>
+            <td>${formatINR(pay.earnedBase)}</td>
+            <td class="text-primary font-bold">+ ${formatINR(pay.approvedReimbursements)}</td>
+            <td class="font-extrabold" style="font-size:0.95rem; color:var(--primary);">${formatINR(pay.netPayable)}</td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-gen-slip="${st.id}">Salary Slip</button>
+                <button type="button" class="btn btn-outline btn-sm" data-gen-offer="${st.id}">Offer Letter</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("kpiTotalBasePay").textContent = formatINR(sumBase);
+      document.getElementById("kpiTotalClaimsBucket").textContent = formatINR(sumClaims);
+      document.getElementById("kpiTotalNetPayroll").textContent = formatINR(sumNet);
+
+      // Open Printable Salary Slip Modal
+      tbody.querySelectorAll("[data-gen-slip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const st = allStaff.find((x) => x.id === btn.dataset.genSlip);
+          if (!st) return;
+          openPrintableSalarySlip(st, month);
+        });
+      });
+
+      // Open Printable Offer Letter Modal
+      tbody.querySelectorAll("[data-gen-offer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const st = allStaff.find((x) => x.id === btn.dataset.genOffer);
+          if (!st) return;
+          openPrintableOfferLetter(st);
+        });
+      });
+    }
+
+    function openPrintableSalarySlip(st, month) {
+      const presentDays = allAttendance.filter((a) => a.staffId === st.id && (a.date || "").startsWith(month) && a.punchIn).length;
+      const paidLeaves = allLeaves
+        .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === true && (l.fromDate || "").startsWith(month))
+        .reduce((s, l) => s + (Number(l.days) || 0), 0);
+      const unpaidLeaves = allLeaves
+        .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === false && (l.fromDate || "").startsWith(month))
+        .reduce((s, l) => s + (Number(l.days) || 0), 0);
+      const approvedClaims = allClaims
+        .filter((c) => c.staffId === st.id && c.status === "approved" && (c.expenseDate || "").startsWith(month))
+        .reduce((s, c) => s + (Number(c.amount) || 0), 0);
+
+      const pay = calculateStaffPayroll({
+        baseSalary: Number(st.baseSalary) || 0,
+        presentDays,
+        approvedPaidLeaves: paidLeaves,
+        unpaidLeaves,
+        approvedReimbursements: approvedClaims,
+        workingDaysInMonth: 30
+      });
+
+      document.getElementById("hrModalDocHeading").textContent = `Salary Slip — ${st.name} (${month})`;
+      document.getElementById("hrModalDocContent").innerHTML = `
+        <div class="doc-sheet" style="box-shadow:none; padding:24px;">
+          <div class="doc-sheet-header">
+            <div>
+              <h2 style="font-size:1.15rem; font-weight:800;">MedForest Chemist & Lifestyle</h2>
+              <p class="text-muted" style="font-size:0.75rem;">Nanded, Maharashtra • +91 77670 43135</p>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-emerald">OFFICIAL PAYSLIP</span>
+              <div class="font-bold mt-1" style="font-size:0.84rem;">Month: ${month}</div>
+            </div>
+          </div>
+          <div class="doc-preview-row"><span>Employee Name:</span><strong>${st.name}</strong></div>
+          <div class="doc-preview-row"><span>Designation:</span><strong>${st.designation}</strong></div>
+          <div class="doc-preview-row"><span>Present Days / Paid Leaves / LWP:</span><strong>${presentDays}P / ${paidLeaves}PL / ${unpaidLeaves}LWP</strong></div>
+          <div class="doc-preview-row"><span>Fixed Monthly Base Salary:</span><strong>${formatINR(pay.baseSalary)}</strong></div>
+          <div class="doc-preview-row"><span>Earned Base Salary:</span><strong>${formatINR(pay.earnedBase)}</strong></div>
+          <div class="doc-preview-row text-primary"><span>Approved Expense Reimbursements (+):</span><strong>+ ${formatINR(pay.approvedReimbursements)}</strong></div>
+          <div class="doc-preview-row" style="color:var(--danger);"><span>Unpaid Leave Deduction (−):</span><strong>− ${formatINR(pay.leaveDeduction)}</strong></div>
+          <div style="background:var(--bg-emerald-tint); padding:14px 16px; border-radius:10px; margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+            <strong>NET PAYABLE SALARY</strong>
+            <strong style="font-size:1.35rem; color:var(--primary);">${formatINR(pay.netPayable)}</strong>
+          </div>
+          <div style="text-align:right; margin-top:28px; font-size:0.8rem;">
+            <strong>SAINATH GAIKWAD</strong><br />
+            <span class="text-muted">Proprietor, MedForest Chemist & Lifestyle</span>
+          </div>
+        </div>
+      `;
+      document.getElementById("hrDocPrintModal").classList.add("active");
+    }
+
+    function openPrintableOfferLetter(st) {
+      const joinDate = formatReadableDate(st.joiningDate || st.createdAt);
+      document.getElementById("hrModalDocHeading").textContent = `Offer Letter — ${st.name}`;
+      document.getElementById("hrModalDocContent").innerHTML = `
+        <div class="doc-sheet" style="box-shadow:none; padding:24px; font-size:0.86rem; line-height:1.7;">
+          <div class="doc-sheet-header">
+            <div>
+              <h2 style="font-size:1.15rem; font-weight:800;">MedForest Chemist & Lifestyle</h2>
+              <p class="text-muted" style="font-size:0.75rem;">Nanded, Maharashtra • +91 77670 43135</p>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-slate">OFFER LETTER</span>
+              <div class="text-muted mt-1" style="font-size:0.75rem;">Date: ${joinDate}</div>
+            </div>
+          </div>
+          <p><strong>To, ${st.name}</strong> (${st.email})</p>
+          <p class="mt-2 font-bold">Subject: Appointment as ${st.designation} at MedForest Chemist & Lifestyle, Nanded</p>
+          <p class="mt-2">
+            We are pleased to appoint you as <strong>${st.designation}</strong> effective <strong>${joinDate}</strong> at a fixed monthly compensation of <strong>${formatINR(st.baseSalary)}</strong>, shift window <strong>${st.shiftTiming || "9:00 AM – 6:00 PM"}</strong>, and an annual Paid Leave (PL) entitlement of <strong>${st.plBalance ?? 12} days</strong>. Approved travel, fuel, and duty delivery expenses will be reimbursed alongside your monthly salary.
+          </p>
+          <div style="display:flex; justify-content:space-between; margin-top:34px; padding-top:14px; border-top:1px solid var(--border-color);">
+            <div>Accepted By: <strong>${st.name}</strong></div>
+            <div style="text-align:right;">
+              <strong>SAINATH GAIKWAD</strong><br />
+              <span class="text-muted">Proprietor, MedForest Chemist & Lifestyle</span>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("hrDocPrintModal").classList.add("active");
+    }
+
+    // 2. RENDER EXPENSE CLAIMS TABLE
+    function renderClaimsTable() {
+      const tbody = document.getElementById("adminClaimsTableBody");
+      if (allClaims.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-muted" style="text-align:center;">No expense claims submitted yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allClaims.map((c) => {
+        const st = c.status || "pending";
+        const badge = st === "approved" ? "badge-emerald" : st === "rejected" ? "badge-rose" : "badge-amber";
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${c.staffName}</div>
+              <div class="text-muted" style="font-size:0.74rem;">${formatReadableDate(c.expenseDate)}</div>
+            </td>
+            <td>
+              <div class="font-bold" style="font-size:0.82rem;">${c.category}</div>
+              <div class="text-muted" style="font-size:0.75rem;">${c.description || ""}</div>
+            </td>
+            <td class="font-extrabold">${formatINR(c.amount)}</td>
+            <td>
+              ${
+                c.receiptUrl
+                  ? `<a href="${c.receiptUrl}" target="_blank" class="btn btn-outline btn-sm">Inspect Bill ↗</a>`
+                  : `<span class="text-muted" style="font-size:0.74rem;">No Photo</span>`
+              }
+            </td>
+            <td>
+              <span class="badge ${badge}">${st.toUpperCase()}</span>
+              ${
+                st === "pending"
+                  ? `<div style="display:flex; gap:6px; margin-top:6px;">
+                      <button type="button" class="btn btn-primary btn-sm" data-approve-claim="${c.id}">✓ Approve</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-reject-claim="${c.id}">✕ Decline</button>
+                    </div>`
+                  : ""
+              }
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-approve-claim]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateRecord("reimbursements", btn.dataset.approveClaim, {
+            status: "approved",
+            adminNote: "Approved & added to monthly salary bucket."
+          });
+          showToast("Claim approved & added to staff salary bucket!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-reject-claim]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateRecord("reimbursements", btn.dataset.rejectClaim, {
+            status: "rejected",
+            adminNote: "Declined by Owner Admin."
+          });
+          showToast("Claim declined.", "success");
+        });
+      });
+    }
+
+    // 3. RENDER LEAVE APPROVALS TABLE
+    function renderLeavesTable() {
+      const tbody = document.getElementById("adminLeavesTableBody");
+      if (allLeaves.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No leave applications submitted yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allLeaves.map((l) => {
+        const st = l.status || "pending";
+        const badge = st === "approved" ? "badge-emerald" : st === "rejected" ? "badge-rose" : "badge-amber";
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${l.staffName}</div>
+              <div class="text-muted" style="font-size:0.74rem;">${l.designation || "Staff"}</div>
+            </td>
+            <td>
+              <div class="font-bold">${formatReadableDate(l.fromDate)} → ${formatReadableDate(l.toDate)}</div>
+              <span class="badge badge-slate mt-1">${l.days} Day(s)</span>
+            </td>
+            <td>
+              <div class="font-bold" style="font-size:0.82rem;">${l.leaveType}</div>
+              <div class="text-muted" style="font-size:0.75rem;">${l.reason || "-"}</div>
+            </td>
+            <td>
+              <span class="badge ${badge}">${st.toUpperCase()}</span>
+              ${
+                st === "pending"
+                  ? `<div style="display:flex; gap:6px; margin-top:6px;">
+                      <button type="button" class="btn btn-primary btn-sm" data-approve-leave="${l.id}">✓ Approve</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-reject-leave="${l.id}">✕ Reject</button>
+                    </div>`
+                  : ""
+              }
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-approve-leave]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const leave = allLeaves.find((x) => x.id === btn.dataset.approveLeave);
+          if (!leave) return;
+
+          await updateRecord("leaves", leave.id, {
+            status: "approved",
+            adminNote: "Approved by Owner Admin."
+          });
+
+          // Deduct from Staff PL Balance if Paid Leave
+          if (leave.isPaidLeave && leave.staffId) {
+            const stf = allStaff.find((s) => s.id === leave.staffId);
+            if (stf) {
+              const newPl = Math.max(0, (Number(stf.plBalance) ?? 12) - (Number(leave.days) || 0));
+              await updateRecord("staff", stf.id, { plBalance: newPl });
+            }
+          }
+
+          showToast("Leave approved & PL balance updated!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-reject-leave]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateRecord("leaves", btn.dataset.rejectLeave, {
+            status: "rejected",
+            adminNote: "Declined due to store shift requirements."
+          });
+          showToast("Leave request rejected.", "success");
+        });
+      });
+    }
+
+    // 4. RENDER STAFF DIRECTORY & ONBOARDING FORM
+    function renderStaffDirectory() {
+      const tbody = document.getElementById("staffDirectoryBody");
+      if (allStaff.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No staff registered yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allStaff.map((s) => `
+        <tr>
+          <td>
+            <div class="font-bold">${s.name}</div>
+            <div class="text-muted" style="font-size:0.74rem;">${s.designation} • ${s.email}</div>
+          </td>
+          <td>
+            <div class="font-bold text-primary">${formatINR(s.baseSalary)}/mo</div>
+            <div class="text-muted" style="font-size:0.74rem;">PL Left: ${s.plBalance ?? 12}d • ${s.shiftTiming || ""}</div>
+          </td>
+          <td>
+            <span class="badge ${s.status !== "inactive" ? "badge-emerald" : "badge-rose"}">
+              ${s.status !== "inactive" ? "Active" : "Inactive"}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-staff="${s.id}">
+                ${s.status !== "inactive" ? "Deactivate" : "Activate"}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-staff="${s.id}">✕</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-toggle-staff]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const stf = allStaff.find((x) => x.id === btn.dataset.toggleStaff);
+          if (!stf) return;
+          await updateRecord("staff", stf.id, { status: stf.status === "inactive" ? "active" : "inactive" });
+          showToast("Staff status updated!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-staff]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("staff", btn.dataset.delStaff);
+          showToast("Staff record removed.", "success");
+        });
+      });
+    }
+
+    document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveStaffBtn");
+      btn.disabled = true;
+
+      try {
+        await addRecord("staff", {
+          name: document.getElementById("stfName").value.trim(),
+          email: document.getElementById("stfEmail").value.trim().toLowerCase(),
+          designation: document.getElementById("stfRole").value,
+          phone: document.getElementById("stfPhone").value.trim(),
+          baseSalary: Number(document.getElementById("stfSalary").value),
+          plBalance: Number(document.getElementById("stfPlQuota").value) || 12,
+          joiningDate: document.getElementById("stfJoinDate").value,
+          shiftTiming: document.getElementById("stfShift").value.trim(),
+          status: "active"
+        });
+        showToast("Staff member registered in HR & Payroll!", "success");
+        e.target.reset();
+        document.getElementById("stfJoinDate").value = todayISO();
+        document.getElementById("stfPlQuota").value = 12;
+        document.getElementById("stfShift").value = "9:00 AM – 6:00 PM";
+      } catch (err) {
+        showToast(err.message || "Could not add staff.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    const docModal = document.getElementById("hrDocPrintModal");
+    document.getElementById("closeHrDocModal").addEventListener("click", () => docModal.classList.remove("active"));
+    docModal.addEventListener("click", (e) => {
+      if (e.target === docModal) docModal.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
