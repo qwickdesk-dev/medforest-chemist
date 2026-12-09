@@ -3,66 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wellness, OTC & Newly Launched Catalog | MedForest Chemist Nanded</title>
-  <meta name="description" content="Browse authentic derma care, vitamins, diabetic nutrition, baby care, and home healthcare devices at MedForest Chemist & Lifestyle, Nanded." />
+  <title>Wellness & Store Catalog | MedForest Chemist & Lifestyle Nanded</title>
+  <meta name="description" content="Shop genuine skincare, diabetic care, vitamins, nutrition, baby care, and medical devices in Nanded at MedForest Chemist & Lifestyle." />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/storefront.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .catalog-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .new-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .new-filter-chip.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+  </style>
 </head>
-<body>
+<body class="has-bottom-nav">
 
-  <!-- Top Store Status & Regulatory Bar -->
+  <!-- 1. Top 24/7 Running Ticker & Staff/Owner Login Bar -->
   <div class="top-utility-bar">
     <div class="container top-utility-inner">
-      <div class="live-status-pill">
-        <span class="pulse-dot"></span>
-        <span id="storeLiveStatusText">Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra</span>
+      <div class="running-ticker-wrap">
+        <div class="running-ticker-track" id="storeLiveStatusText">
+          <span><span class="pulse-dot"></span> STORE OPEN 24 HOURS • Nanded City Delivery (431601–431606) • 24/7 WhatsApp Rx Desk: +91 77670 43135</span>
+        </div>
       </div>
       <div class="top-utility-links">
-        <span class="hide-mobile">100% Genuine Batch-Verified Products</span>
-        <a href="admin/index.html" class="font-bold">Staff & Owner Login →</a>
+        <a href="admin/index.html">Staff & Owner Login →</a>
       </div>
     </div>
   </div>
 
-  <!-- Corporate Storefront Header -->
+  <!-- 2. Corporate Storefront Header (Centered Blue Brand Logo) -->
   <header class="site-header">
-    <div class="container header-main-row">
-      <a href="index.html" class="brand-logo">
-        <div class="brand-mark">M</div>
-        <div class="brand-text-wrap">
-          <span class="brand-name">MedForest</span>
-          <span class="brand-tagline">Chemist & Lifestyle</span>
+    <div class="container">
+      <div class="header-main-row">
+        <!-- Left: Nanded Delivery Zone Badge -->
+        <div class="header-left-group">
+          <div class="location-pill">
+            <span>📍</span>
+            <div>
+              <div class="location-pill-title">Delivering in Nanded</div>
+              <div class="location-pill-sub">431601 – 431606</div>
+            </div>
+          </div>
         </div>
-      </a>
 
-      <div class="location-pill">
-        <span>📍</span>
-        <div>
-          <div class="location-pill-title">Nanded City (431601–06)</div>
-          <div class="location-pill-sub">Local Delivery & Store Pickup</div>
+        <!-- Center: Highlighted Blue MedForest Logo -->
+        <div class="header-center-brand">
+          <a href="index.html" class="brand-logo">
+            <div class="brand-mark">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">MedForest</span>
+              <span class="brand-tagline">Chemist & Lifestyle</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right: Cart & Customer Login / Profile Logout Dropdown -->
+        <div class="header-actions">
+          <a href="cx/cart-checkout.html" class="cart-btn-wrap" title="View Cart">
+            <span>🛒</span>
+            <span class="hide-mobile">Cart</span>
+            <span class="cart-count-badge" data-cart-count>0</span>
+          </a>
+
+          <!-- Logged Out State -->
+          <a href="cx/dashboard.html" id="headerCustomerLoginBtn" class="btn btn-blue btn-sm">
+            Customer Login
+          </a>
+
+          <!-- Logged In State (Click Profile for My Account + Logout Dropdown) -->
+          <div class="sf-profile-wrap hidden" id="headerProfileMenuWrap">
+            <button type="button" id="headerProfileTriggerBtn" class="btn btn-outline btn-sm" style="border-color:#93c5fd; color:#1d4ed8;">
+              👤 <span id="headerCustomerShortName">My Account</span> ▾
+            </button>
+            <div class="sf-profile-dropdown" id="headerProfileDropdown">
+              <a href="cx/dashboard.html" class="sf-dropdown-item">🏠 My Dashboard & Orders</a>
+              <a href="cx/regular-meds.html" class="sf-dropdown-item">🔄 Regular Route Meds</a>
+              <button type="button" id="headerCustomerLogoutBtn" class="sf-dropdown-item danger">
+                ⏻ Logout
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="header-search">
-        <input
-          type="text"
-          id="catalogSearchInput"
-          placeholder="Search product name, brand, or health need..."
-          autocomplete="off"
-        />
-        <button type="button" id="catalogSearchBtn" class="header-search-btn" aria-label="Search">🔍</button>
-      </div>
-
-      <div class="header-actions">
-        <a href="cx/cart-checkout.html" class="cart-btn-wrap">
-          <span>🛒</span>
-          <span class="hide-mobile">Cart</span>
-          <span class="cart-count-badge" data-cart-count>0</span>
-        </a>
-        <a href="cx/dashboard.html" class="btn btn-primary btn-sm" id="headerCxBtn">
-          Nanded CX Login
-        </a>
+      <!-- Search Bar Row -->
+      <div class="header-search-row">
+        <form class="header-search" id="catalogSearchForm">
+          <input
+            type="text"
+            id="catalogSearchInput"
+            placeholder="Search by product name, brand, skin concern, or device..."
+            autocomplete="off"
+          />
+          <button type="submit" class="header-search-btn" aria-label="Search">🔍</button>
+        </form>
       </div>
     </div>
 
@@ -74,37 +141,31 @@
           <a href="products.html" class="nav-link-item active">Wellness & Store <span class="nav-new-tag">New</span></a>
           <a href="promotions.html" class="nav-link-item">Promotions & Coupons</a>
           <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
+          <a href="cx/refer-earn.html" class="nav-link-item">Refer & Earn</a>
+          <a href="about.html" class="nav-link-item">About & Store Locator</a>
           <a href="opportunities.html" class="nav-link-item">Franchise & Opportunities</a>
-          <a href="about.html" class="nav-link-item">About Us</a>
-          <a href="blog-legal.html" class="nav-link-item">Health Blog & Legal</a>
+          <a href="blog-legal.html" class="nav-link-item">Health Guides & Policies</a>
         </div>
       </div>
     </nav>
   </header>
 
-  <!-- Catalog Page Hero Banner -->
-  <section style="background:#ffffff; border-bottom:1px solid var(--border-color); padding:28px 0;">
+  <!-- 3. Wellness & Lifestyle Catalog Section -->
+  <main class="section-block" style="padding-top:26px;">
     <div class="container">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+      <div class="section-head">
         <div>
-          <span class="section-kicker">MedForest Nanded Catalog</span>
-          <h1 class="section-title">Wellness, Lifestyle & Healthcare Store</h1>
-          <p class="section-subtitle">
-            Browse verified wellness products with instant Nanded cart checkout or direct WhatsApp inquiry.
-          </p>
+          <span class="badge badge-blue">100% Batch-Verified Inventory</span>
+          <h1 class="section-title mt-1">MedForest Wellness & Lifestyle Store</h1>
+          <p class="section-subtitle">Order daily healthcare, derma skincare, nutrition, and orthopedic devices across Nanded.</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <a href="cx/dashboard.html#unlisted" class="btn btn-outline btn-sm">
-            📸 Upload Unlisted Item Photo & MRP
-          </a>
-          <button type="button" id="catalogWaRxBtn" class="btn btn-whatsapp btn-sm">
-            Send Prescription on WhatsApp
-          </button>
-        </div>
+        <a href="cx/dashboard.html#unlisted" class="btn btn-outline btn-sm">
+          📸 Can't Find an Item? Request via Photo + MRP
+        </a>
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="category-pills-bar mt-3" id="catalogCategoryPills">
+      <div class="category-pills-bar" id="catalogCategoryPills">
         <button type="button" class="cat-pill active" data-cat="ALL">All Categories</button>
         <button type="button" class="cat-pill" data-cat="Derma & Skin">Derma & Skin</button>
         <button type="button" class="cat-pill" data-cat="Vitamins & Nutrition">Vitamins & Nutrition</button>
@@ -114,120 +175,120 @@
         <button type="button" class="cat-pill" data-cat="Ayurvedic & Herbal">Ayurvedic & Herbal</button>
       </div>
 
-      <!-- Filter Toggles & Sort Controls Bar -->
-      <div class="card-flat mt-2" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-page);">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:0.83rem; font-weight:700;">
-          <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
-            <input type="checkbox" id="filterNewOnly" style="width:16px; height:16px; accent-color:var(--primary);" />
-            <span>Newly Launched Only</span>
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
-            <input type="checkbox" id="filterInStockOnly" style="width:16px; height:16px; accent-color:var(--primary);" />
-            <span>In Stock Only</span>
-          </label>
-          <span class="text-muted" id="catalogResultCount">Showing 0 items</span>
+      <!-- Toolbar: Result Count, Newly Launched Filter & Sort -->
+      <div class="catalog-toolbar">
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">
+          Showing <span id="catalogCountLabel" class="text-blue">0</span> verified products
         </div>
 
-        <div style="display:flex; align-items:center; gap:8px;">
-          <label for="catalogSortSelect" class="text-muted" style="font-size:0.78rem; font-weight:700;">Sort by:</label>
-          <select id="catalogSortSelect" class="form-control" style="width:auto; padding:7px 12px; font-size:0.82rem;">
-            <option value="featured">Featured & New</option>
-            <option value="discount">Highest Discount (%)</option>
+        <div class="catalog-controls-right">
+          <button type="button" id="onlyNewToggleBtn" class="new-filter-chip">
+            ✨ Newly Launched Only
+          </button>
+
+          <select id="catalogSortSelect" class="form-control" style="width:auto; padding:7px 12px; font-size:0.8rem;">
+            <option value="featured">Sort: Featured</option>
             <option value="price_asc">Price: Low to High</option>
             <option value="price_desc">Price: High to Low</option>
+            <option value="discount">Highest Discount %</option>
           </select>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Main Catalog Products Grid -->
-  <section class="section-pad">
-    <div class="container">
-      <div class="products-grid" id="fullCatalogGrid">
-        <!-- Populated dynamically from Firestore -->
+      <!-- Product Cards Grid -->
+      <div class="products-grid" id="catalogProductsGrid">
+        <!-- Rendered dynamically from Firestore + curated pharmacy essentials -->
       </div>
 
-      <!-- Unlisted Product Upload Callout Banner -->
-      <div class="card mt-4" style="border-color:var(--primary-border); background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
-        <div>
-          <span class="badge badge-emerald">Custom Nanded Request</span>
-          <h3 class="section-title mt-1" style="font-size:1.25rem;">Can't Find a Specific Wellness Item or Prescription Medicine?</h3>
-          <p class="section-subtitle">
-            Log in with Google, upload the product photo with MRP, or share your doctor's prescription directly with our Nanded pharmacist desk.
-          </p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <a href="cx/dashboard.html#unlisted" class="btn btn-primary">Upload Photo & MRP in CX Portal</a>
-          <button type="button" id="bottomWaInquireBtn" class="btn btn-whatsapp">Ask on WhatsApp</button>
+      <!-- Prescription & Unlisted Assistance Banner -->
+      <div class="card mt-4" style="background:linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color:#93c5fd;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="badge badge-emerald">Pharmacist Dispensing Desk</span>
+            <h2 style="font-size:1.12rem; font-weight:800; margin-top:6px;">
+              Need Schedule-H Prescription Medicines or an Unlisted Product?
+            </h2>
+            <p class="text-muted mt-1" style="font-size:0.83rem;">
+              Upload your valid doctor's prescription or snap a photo of any product pack with MRP — our Nanded pharmacist verifies and arranges fast delivery.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="cx/cart-checkout.html" class="btn btn-blue btn-sm">📎 Upload Prescription (Rx)</a>
+            <button type="button" id="catalogWaBtn" class="btn btn-whatsapp btn-sm">💬 Ask on WhatsApp</button>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- Corporate Mega Footer -->
+  <!-- 4. Corporate Mega Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand-logo">
+          <a href="index.html" class="brand-logo">
             <div class="brand-mark">M</div>
             <div class="brand-text-wrap">
               <span class="brand-name">MedForest</span>
               <span class="brand-tagline">Chemist & Lifestyle</span>
             </div>
+          </a>
+          <p class="text-muted mt-2" style="font-size:0.82rem; line-height:1.6;">
+            Nanded's trusted 24-hour retail pharmacy and lifestyle wellness destination. Committed to authentic medicines, cold-chain integrity, and ethical patient guidance.
+          </p>
+          <p class="mt-2" style="font-size:0.8rem; font-weight:700; color:var(--text-main);">
+            Proprietor: SAINATH GAIKWAD<br />
+            <span class="text-muted font-bold">Phone / WhatsApp: +91 77670 43135</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Customer Services</div>
+          <div class="footer-links">
+            <a href="products.html">Wellness & OTC Store</a>
+            <a href="cx/cart-checkout.html">Upload Prescription (Rx)</a>
+            <a href="cx/dashboard.html#unlisted">Request Unlisted Item</a>
+            <a href="cx/regular-meds.html">Monthly Refill Reminders</a>
+            <a href="cx/orders.html">Track My Orders</a>
           </div>
-          <p class="text-muted mt-2" style="font-size:0.83rem; line-height:1.6;">
-            Organized retail pharmacy & wellness store in Nanded, Maharashtra. Managed by <strong>SAINATH GAIKWAD</strong> with strict cold-chain storage and ethical pharmacist verification.
-          </p>
-          <p class="mt-2 font-bold" style="font-size:0.82rem; color:var(--primary);">
-            📞 +91 77670 43135 | ✉️ medforestchemist@gmail.com
-          </p>
         </div>
 
         <div>
-          <h4 class="footer-heading">Store & Services</h4>
-          <ul class="footer-links">
-            <li><a href="products.html">Wellness & OTC Catalog</a></li>
-            <li><a href="promotions.html">Active Offers & Coupons</a></li>
-            <li><a href="cx/dashboard.html">Nanded Customer Login</a></li>
-            <li><a href="cx/regular-meds.html">Regular Route Medicines</a></li>
-            <li><a href="cx/refer-earn.html">Refer & Earn Program</a></li>
-          </ul>
+          <div class="footer-heading">Business & Careers</div>
+          <div class="footer-links">
+            <a href="opportunities.html#franchise">Apply for MedForest Franchise</a>
+            <a href="opportunities.html#vendor">Pharmaceutical Vendor Registration</a>
+            <a href="opportunities.html#landlord">Offer Commercial Shop Space</a>
+            <a href="opportunities.html#careers">Pharmacist & Staff Careers</a>
+            <a href="admin/index.html">Staff & Owner Login</a>
+          </div>
         </div>
 
         <div>
-          <h4 class="footer-heading">Corporate & Portals</h4>
-          <ul class="footer-links">
-            <li><a href="about.html">About MedForest & Leadership</a></li>
-            <li><a href="opportunities.html">Franchise & Vendor Inquiry</a></li>
-            <li><a href="blog-legal.html">Health Awareness Blog</a></li>
-            <li><a href="blog-legal.html#terms">Terms, Conditions & Compliance</a></li>
-            <li><a href="admin/index.html">Staff HR & Owner Admin Portal</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Regulatory & Compliance</h4>
-          <p class="text-muted" style="font-size:0.79rem; line-height:1.6;">
-            In compliance with the Drugs and Cosmetics Act, 1940 & Rules, 1945, prescription medications (Schedule H, H1, and X) are dispensed exclusively against a valid prescription from a Registered Medical Practitioner within Nanded city limits.
-          </p>
+          <div class="footer-heading">Compliance & Policies</div>
+          <div class="footer-links">
+            <a href="about.html">About MedForest Nanded</a>
+            <a href="blog-legal.html#guides">Health & Wellness Guides</a>
+            <a href="blog-legal.html#privacy">Privacy & Data Policy</a>
+            <a href="blog-legal.html#terms">Terms of Service & Rx Rules</a>
+            <a href="blog-legal.html#refund">Return & Cold-Chain Policy</a>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 MedForest Chemist & Lifestyle, Nanded. Proprietor: SAINATH GAIKWAD.</span>
-        <span>Designed & Engineered by <strong>QwickDesk Solutions</strong></span>
+        <span>© 2026 MedForest Chemist & Lifestyle, Nanded (Maharashtra). All Rights Reserved.</span>
+        <span>Serving Nanded Pincodes: 431601, 431602, 431603, 431604, 431605, 431606</span>
       </div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Order or Send Prescription on WhatsApp">
+  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Chat with MedForest Pharmacist on WhatsApp">
     💬
   </button>
 
-  <!-- Mobile Bottom App Navigation Bar -->
+  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav storefront-only">
     <a href="index.html" class="mobile-bottom-link">
       <span class="mobile-bottom-icon">🏠</span>
@@ -243,8 +304,8 @@
     </a>
     <a href="cx/cart-checkout.html" class="mobile-bottom-link">
       <span class="mobile-bottom-icon">🛒</span>
-      <span>Cart</span>
       <span class="mobile-bottom-badge" data-cart-count>0</span>
+      <span>Cart</span>
     </a>
     <a href="cx/dashboard.html" class="mobile-bottom-link">
       <span class="mobile-bottom-icon">👤</span>
@@ -253,7 +314,7 @@
   </nav>
 
   <script type="module">
-    import { listenCollection, watchAuth } from "./js/firebase-core.js";
+    import { listenCollection, logoutUser, watchAuth } from "./js/firebase-core.js";
     import {
       addToCart,
       calcDiscountPercent,
@@ -262,212 +323,271 @@
       openWhatsAppChat
     } from "./js/app-utils.js";
 
-    const FALLBACK_PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
-        id: "demo-1",
-        name: "Digital Automatic Blood Pressure Monitor",
-        brand: "Omron / CareTech",
-        category: "Devices & Ortho",
-        mrp: 2150,
-        price: 1799,
-        isNew: false,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: "demo-2",
-        name: "Matte Gel Sunscreen SPF 50+ PA++++",
-        brand: "DermaShield",
+        id: "seed-1",
+        name: "Cetaphil Gentle Skin Cleanser 250ml",
+        brand: "Galderma",
         category: "Derma & Skin",
-        mrp: 699,
+        mrp: 685,
         price: 589,
         isNew: true,
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80"
       },
       {
-        id: "demo-3",
-        name: "Diabetic Care Sugar-Free Protein Nutrition 400g",
-        brand: "NutriForest",
+        id: "seed-2",
+        name: "Accu-Chek Active Blood Glucose Strips (50s)",
+        brand: "Roche Diabetes",
         category: "Diabetic & Cardiac Care",
-        mrp: 780,
-        price: 660,
-        isNew: true,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: "demo-4",
-        name: "Daily Multivitamin & Omega-3 Softgels (60 Caps)",
-        brand: "VitalCore",
-        category: "Vitamins & Nutrition",
-        mrp: 650,
-        price: 520,
+        mrp: 1149,
+        price: 965,
         isNew: false,
         inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=500&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80"
       },
       {
-        id: "demo-5",
-        name: "Gentle Baby Moisturizing Lotion & Wash Combo",
-        brand: "PureInfant",
+        id: "seed-3",
+        name: "Ensure Diabetes Care Vanilla Jar 400g",
+        brand: "Abbott Nutrition",
+        category: "Vitamins & Nutrition",
+        mrp: 845,
+        price: 735,
+        isNew: true,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "seed-4",
+        name: "Omron HEM-7120 Automatic BP Monitor",
+        brand: "Omron Healthcare",
+        category: "Devices & Ortho",
+        mrp: 2340,
+        price: 1890,
+        isNew: false,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "seed-5",
+        name: "Sebamed Baby Gentle Wash 400ml",
+        brand: "Sebapharma",
         category: "Baby & Mother Care",
-        mrp: 540,
-        price: 459,
+        mrp: 980,
+        price: 849,
         isNew: true,
         inStock: true,
         imageUrl: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=500&q=80"
       },
       {
-        id: "demo-6",
-        name: "Ashwagandha & Giloy Immunity Tablets (60 Tabs)",
-        brand: "VedaForest",
-        category: "Ayurvedic & Herbal",
-        mrp: 390,
-        price: 325,
+        id: "seed-6",
+        name: "Shelcal 500 Calcium & Vitamin D3 (15 Tabs)",
+        brand: "Torrent Pharma",
+        category: "Vitamins & Nutrition",
+        mrp: 144,
+        price: 126,
         isNew: false,
         inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1611073615830-9f76902c10fe?auto=format&fit=crop&w=500&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"
       }
     ];
 
-    let allProducts = [];
-    let selectedCategory = "ALL";
+    let allProducts = [...DEFAULT_PRODUCTS];
+    let activeCategory = "ALL";
     let searchTerm = "";
-    let newOnly = false;
-    let inStockOnly = false;
+    let onlyNewlyLaunched = false;
     let sortBy = "featured";
 
-    watchAuth((user) => {
-      if (user) {
-        document.getElementById("headerCxBtn").textContent = "My CX Account";
-      }
-    });
-
-    function buildProductCardHTML(p) {
-      const off = calcDiscountPercent(p.mrp, p.price);
-      const outOfStock = p.inStock === false;
-      return `
-        <div class="product-card">
-          <div>
-            <div class="product-thumb-wrap">
-              ${off > 0 ? `<span class="product-discount-tag">${off}% OFF</span>` : ""}
-              ${p.isNew ? `<span class="product-new-tag">NEW</span>` : ""}
-              <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80"}" alt="${p.name}" loading="lazy" />
-            </div>
-            <div class="product-brand">${p.brand || "MedForest Verified"} • ${p.category || "Wellness"}</div>
-            <h3 class="product-title">${p.name}</h3>
-            <div class="product-price-row">
-              <span class="price-selling">${formatINR(p.price)}</span>
-              ${Number(p.mrp) > Number(p.price) ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
-            </div>
-          </div>
-          <div class="product-actions-row">
-            <button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}" ${outOfStock ? "disabled" : ""}>
-              ${outOfStock ? "Out of Stock" : "+ Add to Cart"}
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" data-wa-item="${p.id}" title="Inquire on WhatsApp">
-              💬
-            </button>
-          </div>
-        </div>
-      `;
+    // Parse URL parameters (?cat=... or ?q=...)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("cat")) {
+      activeCategory = params.get("cat");
+      document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.cat === activeCategory);
+      });
+    }
+    if (params.get("q")) {
+      searchTerm = params.get("q");
+      document.getElementById("catalogSearchInput").value = searchTerm;
     }
 
     function renderCatalog() {
-      const source = allProducts.length > 0 ? allProducts : FALLBACK_PRODUCTS;
+      const grid = document.getElementById("catalogProductsGrid");
+      const q = searchTerm.toLowerCase();
 
-      let filtered = source.filter((p) => {
-        const matchCat = selectedCategory === "ALL" || p.category === selectedCategory;
-        const matchNew = !newOnly || p.isNew === true;
-        const matchStock = !inStockOnly || p.inStock !== false;
-        const q = searchTerm.toLowerCase();
-        const matchQuery =
-          !q ||
-          (p.name || "").toLowerCase().includes(q) ||
-          (p.brand || "").toLowerCase().includes(q) ||
-          (p.category || "").toLowerCase().includes(q);
-        return matchCat && matchNew && matchStock && matchQuery;
+      let list = allProducts.filter((p) => {
+        if (p.inStock === false) return false;
+        if (activeCategory !== "ALL" && p.category !== activeCategory) return false;
+        if (onlyNewlyLaunched && !p.isNew) return false;
+        if (q) {
+          const hay = `${p.name || ""} ${p.brand || ""} ${p.category || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      if (sortBy === "discount") {
-        filtered.sort((a, b) => calcDiscountPercent(b.mrp, b.price) - calcDiscountPercent(a.mrp, a.price));
-      } else if (sortBy === "price_asc") {
-        filtered.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+      if (sortBy === "price_asc") {
+        list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
       } else if (sortBy === "price_desc") {
-        filtered.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
-      } else {
-        filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+        list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+      } else if (sortBy === "discount") {
+        list.sort((a, b) => calcDiscountPercent(b.mrp, b.price) - calcDiscountPercent(a.mrp, a.price));
       }
 
-      document.getElementById("catalogResultCount").textContent = `Showing ${filtered.length} product(s)`;
-      const grid = document.getElementById("fullCatalogGrid");
+      document.getElementById("catalogCountLabel").textContent = list.length;
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">
-          <p class="font-bold">No products matched your current filter.</p>
-          <p class="text-muted mt-1" style="font-size:0.84rem;">Try clearing filters or upload the product photo & MRP in the Nanded Customer Portal.</p>
-          <a href="cx/dashboard.html#unlisted" class="btn btn-primary btn-sm mt-2">Request Unlisted Product</a>
-        </div>`;
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1/-1; text-align:center; padding:34px 18px;">
+            <p class="font-bold" style="font-size:1rem;">No matching products found in catalog.</p>
+            <p class="text-muted mt-1" style="font-size:0.84rem;">
+              You can upload a photo of the product pack with MRP and our Nanded store will source it for you.
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="button" id="resetCatalogFiltersBtn" class="btn btn-outline btn-sm">Reset Filters</button>
+              <a href="cx/dashboard.html#unlisted" class="btn btn-blue btn-sm">📸 Request Unlisted Item</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("resetCatalogFiltersBtn")?.addEventListener("click", () => {
+          activeCategory = "ALL";
+          searchTerm = "";
+          onlyNewlyLaunched = false;
+          document.getElementById("catalogSearchInput").value = "";
+          document.getElementById("onlyNewToggleBtn").classList.remove("active");
+          document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((p) => {
+            p.classList.toggle("active", p.dataset.cat === "ALL");
+          });
+          renderCatalog();
+        });
         return;
       }
 
-      grid.innerHTML = filtered.map(buildProductCardHTML).join("");
+      grid.innerHTML = list
+        .map((p) => {
+          const disc = calcDiscountPercent(p.mrp, p.price);
+          return `
+            <div class="product-card">
+              <div>
+                <div class="product-thumb-wrap">
+                  ${disc > 0 ? `<span class="product-discount-tag">${disc}% OFF</span>` : ""}
+                  ${p.isNew ? `<span class="product-new-tag">NEW</span>` : ""}
+                  <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"}" alt="${p.name}" loading="lazy" />
+                </div>
+                <div class="product-brand">${p.brand || "MedForest Verified"}</div>
+                <h3 class="product-title">${p.name}</h3>
+              </div>
+              <div>
+                <div class="product-price-row">
+                  <span class="price-selling">${formatINR(p.price)}</span>
+                  ${p.mrp > p.price ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
+                </div>
+                <div class="product-actions-row">
+                  <button type="button" class="btn btn-blue btn-sm" data-add-id="${p.id}">+ Add to Cart</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-wa-id="${p.id}" title="Inquire on WhatsApp">💬</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
 
-      grid.querySelectorAll("[data-add-cart]").forEach((btn) => {
+      grid.querySelectorAll("[data-add-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const item = source.find((x) => x.id === btn.dataset.addCart);
+          const item = allProducts.find((x) => x.id === btn.dataset.addId);
           if (item) addToCart(item, 1);
         });
       });
 
-      grid.querySelectorAll("[data-wa-item]").forEach((btn) => {
+      grid.querySelectorAll("[data-wa-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const item = source.find((x) => x.id === btn.dataset.waItem);
+          const item = allProducts.find((x) => x.id === btn.dataset.waId);
           if (item) inquireProductOnWhatsApp(item);
         });
       });
     }
 
-    listenCollection("products", (items) => {
-      allProducts = items;
-      renderCatalog();
-    });
-
     // Category Pills
     document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
-        document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll("#catalogCategoryPills .cat-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
-        selectedCategory = pill.dataset.cat;
+        activeCategory = pill.dataset.cat;
         renderCatalog();
       });
     });
 
-    // Search, Toggles & Sort Listeners
-    document.getElementById("catalogSearchInput").addEventListener("input", (e) => {
+    // Search Input & Form
+    const searchInput = document.getElementById("catalogSearchInput");
+    searchInput.addEventListener("input", (e) => {
       searchTerm = e.target.value.trim();
       renderCatalog();
     });
-
-    document.getElementById("filterNewOnly").addEventListener("change", (e) => {
-      newOnly = e.target.checked;
+    document.getElementById("catalogSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchTerm = searchInput.value.trim();
       renderCatalog();
     });
 
-    document.getElementById("filterInStockOnly").addEventListener("change", (e) => {
-      inStockOnly = e.target.checked;
+    // Newly Launched Toggle
+    const newToggleBtn = document.getElementById("onlyNewToggleBtn");
+    newToggleBtn.addEventListener("click", () => {
+      onlyNewlyLaunched = !onlyNewlyLaunched;
+      newToggleBtn.classList.toggle("active", onlyNewlyLaunched);
       renderCatalog();
     });
 
+    // Sort Selector
     document.getElementById("catalogSortSelect").addEventListener("change", (e) => {
       sortBy = e.target.value;
       renderCatalog();
     });
 
-    document.getElementById("catalogWaRxBtn").addEventListener("click", () => openWhatsAppChat());
-    document.getElementById("bottomWaInquireBtn").addEventListener("click", () => openWhatsAppChat());
+    // WhatsApp Buttons
+    document.getElementById("catalogWaBtn").addEventListener("click", () => openWhatsAppChat());
     document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+
+    // Header Login vs Profile Dropdown Toggle
+    const loginBtn = document.getElementById("headerCustomerLoginBtn");
+    const profileWrap = document.getElementById("headerProfileMenuWrap");
+    const profileTrigger = document.getElementById("headerProfileTriggerBtn");
+    const profileDropdown = document.getElementById("headerProfileDropdown");
+
+    profileTrigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (profileWrap && !profileWrap.contains(e.target)) {
+        profileDropdown?.classList.remove("open");
+      }
+    });
+
+    document.getElementById("headerCustomerLogoutBtn")?.addEventListener("click", () => {
+      logoutUser("products.html");
+    });
+
+    watchAuth((user) => {
+      if (user) {
+        loginBtn.classList.add("hidden");
+        profileWrap.classList.remove("hidden");
+        const firstName = (user.displayName || "My Account").split(" ")[0];
+        document.getElementById("headerCustomerShortName").textContent = firstName;
+      } else {
+        loginBtn.classList.remove("hidden");
+        profileWrap.classList.add("hidden");
+      }
+    });
+
+    // Initial render + Live Firestore Sync
+    renderCatalog();
+    listenCollection("products", (items) => {
+      if (items.length > 0) {
+        allProducts = items;
+        renderCatalog();
+      }
+    });
   </script>
 </body>
 </html>
