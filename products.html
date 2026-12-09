@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellness, OTC & Newly Launched Catalog | MedForest Chemist Nanded</title>
+  <meta name="description" content="Browse authentic derma care, vitamins, diabetic nutrition, baby care, and home healthcare devices at MedForest Chemist & Lifestyle, Nanded." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/storefront.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Store Status & Regulatory Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="live-status-pill">
+        <span class="pulse-dot"></span>
+        <span id="storeLiveStatusText">Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra</span>
+      </div>
+      <div class="top-utility-links">
+        <span class="hide-mobile">100% Genuine Batch-Verified Products</span>
+        <a href="admin/index.html" class="font-bold">Staff & Owner Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Storefront Header -->
+  <header class="site-header">
+    <div class="container header-main-row">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">MedForest</span>
+          <span class="brand-tagline">Chemist & Lifestyle</span>
+        </div>
+      </a>
+
+      <div class="location-pill">
+        <span>📍</span>
+        <div>
+          <div class="location-pill-title">Nanded City (431601–06)</div>
+          <div class="location-pill-sub">Local Delivery & Store Pickup</div>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <input
+          type="text"
+          id="catalogSearchInput"
+          placeholder="Search product name, brand, or health need..."
+          autocomplete="off"
+        />
+        <button type="button" id="catalogSearchBtn" class="header-search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="cx/cart-checkout.html" class="cart-btn-wrap">
+          <span>🛒</span>
+          <span class="hide-mobile">Cart</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </a>
+        <a href="cx/dashboard.html" class="btn btn-primary btn-sm" id="headerCxBtn">
+          Nanded CX Login
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Strip -->
+    <nav class="header-nav-strip">
+      <div class="container">
+        <div class="nav-links-list">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item active">Wellness & Store <span class="nav-new-tag">New</span></a>
+          <a href="promotions.html" class="nav-link-item">Promotions & Coupons</a>
+          <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
+          <a href="opportunities.html" class="nav-link-item">Franchise & Opportunities</a>
+          <a href="about.html" class="nav-link-item">About Us</a>
+          <a href="blog-legal.html" class="nav-link-item">Health Blog & Legal</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Catalog Page Hero Banner -->
+  <section style="background:#ffffff; border-bottom:1px solid var(--border-color); padding:28px 0;">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+        <div>
+          <span class="section-kicker">MedForest Nanded Catalog</span>
+          <h1 class="section-title">Wellness, Lifestyle & Healthcare Store</h1>
+          <p class="section-subtitle">
+            Browse verified wellness products with instant Nanded cart checkout or direct WhatsApp inquiry.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="cx/dashboard.html#unlisted" class="btn btn-outline btn-sm">
+            📸 Upload Unlisted Item Photo & MRP
+          </a>
+          <button type="button" id="catalogWaRxBtn" class="btn btn-whatsapp btn-sm">
+            Send Prescription on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills-bar mt-3" id="catalogCategoryPills">
+        <button type="button" class="cat-pill active" data-cat="ALL">All Categories</button>
+        <button type="button" class="cat-pill" data-cat="Derma & Skin">Derma & Skin</button>
+        <button type="button" class="cat-pill" data-cat="Vitamins & Nutrition">Vitamins & Nutrition</button>
+        <button type="button" class="cat-pill" data-cat="Diabetic & Cardiac Care">Diabetic & Cardiac Care</button>
+        <button type="button" class="cat-pill" data-cat="Baby & Mother Care">Baby & Mother Care</button>
+        <button type="button" class="cat-pill" data-cat="Devices & Ortho">Devices & Ortho</button>
+        <button type="button" class="cat-pill" data-cat="Ayurvedic & Herbal">Ayurvedic & Herbal</button>
+      </div>
+
+      <!-- Filter Toggles & Sort Controls Bar -->
+      <div class="card-flat mt-2" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; background:var(--bg-page);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:0.83rem; font-weight:700;">
+          <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="filterNewOnly" style="width:16px; height:16px; accent-color:var(--primary);" />
+            <span>Newly Launched Only</span>
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="filterInStockOnly" style="width:16px; height:16px; accent-color:var(--primary);" />
+            <span>In Stock Only</span>
+          </label>
+          <span class="text-muted" id="catalogResultCount">Showing 0 items</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label for="catalogSortSelect" class="text-muted" style="font-size:0.78rem; font-weight:700;">Sort by:</label>
+          <select id="catalogSortSelect" class="form-control" style="width:auto; padding:7px 12px; font-size:0.82rem;">
+            <option value="featured">Featured & New</option>
+            <option value="discount">Highest Discount (%)</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Products Grid -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="products-grid" id="fullCatalogGrid">
+        <!-- Populated dynamically from Firestore -->
+      </div>
+
+      <!-- Unlisted Product Upload Callout Banner -->
+      <div class="card mt-4" style="border-color:var(--primary-border); background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+        <div>
+          <span class="badge badge-emerald">Custom Nanded Request</span>
+          <h3 class="section-title mt-1" style="font-size:1.25rem;">Can't Find a Specific Wellness Item or Prescription Medicine?</h3>
+          <p class="section-subtitle">
+            Log in with Google, upload the product photo with MRP, or share your doctor's prescription directly with our Nanded pharmacist desk.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="cx/dashboard.html#unlisted" class="btn btn-primary">Upload Photo & MRP in CX Portal</a>
+          <button type="button" id="bottomWaInquireBtn" class="btn btn-whatsapp">Ask on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Mega Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo">
+            <div class="brand-mark">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">MedForest</span>
+              <span class="brand-tagline">Chemist & Lifestyle</span>
+            </div>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.83rem; line-height:1.6;">
+            Organized retail pharmacy & wellness store in Nanded, Maharashtra. Managed by <strong>SAINATH GAIKWAD</strong> with strict cold-chain storage and ethical pharmacist verification.
+          </p>
+          <p class="mt-2 font-bold" style="font-size:0.82rem; color:var(--primary);">
+            📞 +91 77670 43135 | ✉️ medforestchemist@gmail.com
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store & Services</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Wellness & OTC Catalog</a></li>
+            <li><a href="promotions.html">Active Offers & Coupons</a></li>
+            <li><a href="cx/dashboard.html">Nanded Customer Login</a></li>
+            <li><a href="cx/regular-meds.html">Regular Route Medicines</a></li>
+            <li><a href="cx/refer-earn.html">Refer & Earn Program</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Corporate & Portals</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About MedForest & Leadership</a></li>
+            <li><a href="opportunities.html">Franchise & Vendor Inquiry</a></li>
+            <li><a href="blog-legal.html">Health Awareness Blog</a></li>
+            <li><a href="blog-legal.html#terms">Terms, Conditions & Compliance</a></li>
+            <li><a href="admin/index.html">Staff HR & Owner Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Regulatory & Compliance</h4>
+          <p class="text-muted" style="font-size:0.79rem; line-height:1.6;">
+            In compliance with the Drugs and Cosmetics Act, 1940 & Rules, 1945, prescription medications (Schedule H, H1, and X) are dispensed exclusively against a valid prescription from a Registered Medical Practitioner within Nanded city limits.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MedForest Chemist & Lifestyle, Nanded. Proprietor: SAINATH GAIKWAD.</span>
+        <span>Designed & Engineered by <strong>QwickDesk Solutions</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Order or Send Prescription on WhatsApp">
+    💬
+  </button>
+
+  <!-- Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav storefront-only">
+    <a href="index.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="products.html" class="mobile-bottom-link active">
+      <span class="mobile-bottom-icon">💊</span>
+      <span>Store</span>
+    </a>
+    <a href="promotions.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏷️</span>
+      <span>Offers</span>
+    </a>
+    <a href="cx/cart-checkout.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🛒</span>
+      <span>Cart</span>
+      <span class="mobile-bottom-badge" data-cart-count>0</span>
+    </a>
+    <a href="cx/dashboard.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">👤</span>
+      <span>Account</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    import { listenCollection, watchAuth } from "./js/firebase-core.js";
+    import {
+      addToCart,
+      calcDiscountPercent,
+      formatINR,
+      inquireProductOnWhatsApp,
+      openWhatsAppChat
+    } from "./js/app-utils.js";
+
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "demo-1",
+        name: "Digital Automatic Blood Pressure Monitor",
+        brand: "Omron / CareTech",
+        category: "Devices & Ortho",
+        mrp: 2150,
+        price: 1799,
+        isNew: false,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "demo-2",
+        name: "Matte Gel Sunscreen SPF 50+ PA++++",
+        brand: "DermaShield",
+        category: "Derma & Skin",
+        mrp: 699,
+        price: 589,
+        isNew: true,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "demo-3",
+        name: "Diabetic Care Sugar-Free Protein Nutrition 400g",
+        brand: "NutriForest",
+        category: "Diabetic & Cardiac Care",
+        mrp: 780,
+        price: 660,
+        isNew: true,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "demo-4",
+        name: "Daily Multivitamin & Omega-3 Softgels (60 Caps)",
+        brand: "VitalCore",
+        category: "Vitamins & Nutrition",
+        mrp: 650,
+        price: 520,
+        isNew: false,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "demo-5",
+        name: "Gentle Baby Moisturizing Lotion & Wash Combo",
+        brand: "PureInfant",
+        category: "Baby & Mother Care",
+        mrp: 540,
+        price: 459,
+        isNew: true,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: "demo-6",
+        name: "Ashwagandha & Giloy Immunity Tablets (60 Tabs)",
+        brand: "VedaForest",
+        category: "Ayurvedic & Herbal",
+        mrp: 390,
+        price: 325,
+        isNew: false,
+        inStock: true,
+        imageUrl: "https://images.unsplash.com/photo-1611073615830-9f76902c10fe?auto=format&fit=crop&w=500&q=80"
+      }
+    ];
+
+    let allProducts = [];
+    let selectedCategory = "ALL";
+    let searchTerm = "";
+    let newOnly = false;
+    let inStockOnly = false;
+    let sortBy = "featured";
+
+    watchAuth((user) => {
+      if (
