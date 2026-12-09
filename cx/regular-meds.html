@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regular Route Medicines & Monthly Refill Alerts | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .refill-med-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: var(--transition);
+    }
+    .refill-med-card.due-highlight {
+      border-color: #f59e0b;
+      background: #fffdf7;
+    }
+    .refill-med-card.overdue-highlight {
+      border-color: #fda4af;
+      background: #fff8f8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Login Gate -->
+  <div id="cxLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded Chronic Care Club</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px;">Sign In for Monthly Refill Alerts</h1>
+      <p class="text-muted mt-1" style="font-size:0.84rem;">
+        Continue with Google to save your regular monthly medicines and receive timely refill reminders from MedForest Nanded.
+      </p>
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+      <div class="mt-3">
+        <a href="../index.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Regular Route Medicines & Refill Alerts</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <button type="button" id="bulkRefillOrderBtn" class="btn btn-primary btn-sm">
+            🔄 Request All Due Refills
+          </button>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Due Refill Intimation Banner (Shown automatically when meds are due/overdue) -->
+        <div id="dueRefillAlertBanner" class="card hidden" style="border-color:#f59e0b; background:var(--bg-amber-tint); margin-bottom:22px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="badge badge-amber">⏰ Monthly Refill Intimation</span>
+              <h2 style="font-size:1.08rem; font-weight:800; color:#92400e; margin-top:6px;" id="dueAlertHeadline">
+                You have medicines due for monthly refill!
+              </h2>
+              <p style="font-size:0.82rem; color:#78350f; margin-top:2px;">
+                Send a 1-click refill request to our Nanded pharmacist desk so your course continues without interruption.
+              </p>
+            </div>
+            <button type="button" id="bannerRefillNowBtn" class="btn btn-primary btn-sm">
+              Confirm & Order Due Meds →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start; gap:24px;">
+          <!-- Left: Add New Regular Route Medicine Form -->
+          <div class="card">
+            <span class="badge badge-emerald">Auto Monthly Reminder</span>
+            <h2 style="font-size:1.12rem; font-weight:800; margin-top:8px;">Add Regular / Monthly Medicine</h2>
+            <p class="text-muted mt-1" style="font-size:0.8rem; margin-bottom:14px;">
+              Add daily cardiac, diabetes, thyroid, blood pressure, or supplement courses. We will automatically alert you 3 days before your refill date.
+            </p>
+
+            <form id="addRegularMedForm">
+              <div class="form-group">
+                <label class="form-label" for="regMedName">Medicine / Supplement Name & Strength</label>
+                <input type="text" id="regMedName" class="form-control" required placeholder="e.g., Telma 40mg / Glycomet-GP 2" />
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="regCondition">Health Category</label>
+                  <select id="regCondition" class="form-control">
+                    <option value="Blood Pressure / Cardiac">Blood Pressure / Cardiac</option>
+                    <option value="Diabetes Care">Diabetes Care</option>
+                    <option value="Thyroid / Hormonal">Thyroid / Hormonal</option>
+                    <option value="Vitamins / Wellness">Vitamins / Wellness</option>
+                    <option value="Other Regular Course">Other Regular Course</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regPackQty">Monthly Strip / Pack Qty</label>
+                  <input type="text" id="regPackQty" class="form-control" required placeholder="e.g., 3 Strips (30 Tabs)" />
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="regCycleDays">Refill Cycle</label>
+                  <select id="regCycleDays" class="form-control">
+                    <option value="30">Every 30 Days (Monthly)</option>
+                    <option value="15">Every 15 Days (Bi-Weekly)</option>
+                    <option value="60">Every 60 Days (2 Months)</option>
+                    <option value="90">Every 90 Days (Quarterly)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regNextDate">Next Refill Due Date</label>
+                  <input type="date" id="regNextDate" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regRxFile">Attach Doctor Prescription Photo (Recommended for Rx Meds)</label>
+                <input type="file" id="regRxFile" class="form-control" accept="image/*" />
+              </div>
+
+              <button type="submit" id="saveRegMedBtn" class="btn btn-primary btn-block">
+                Save to My Regular Schedule
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Customer's Saved Regular Medicine Schedule -->
+          <div>
+            <div class="section-head" style="margin-bottom:14px;">
+              <div>
+                <h2 class="section-title" style="font-size:1.25rem;">My Regular Medicine Schedule</h2>
+                <p class="section-subtitle">Click "Refill Now" to submit a verified refill request to MedForest Nanded.</p>
+              </div>
+              <span class="badge badge-slate" id="regTotalBadge">0 Active</span>
+            </div>
+
+            <div id="regularMedsListContainer">
+              <div class="card" style="text-align:center;">
+                <p class="text-muted" style="font-size:0.84rem;">No regular medicines added yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      deleteRecord,
+      fetchRecord,
+      listenCollection,
+      loginCustomerWithGoogle,
+      logoutUser,
+      updateRecord,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      checkRefillStatus,
+      formatReadableDate,
+      initPortalSidebar,
+      isNandedPincode,
+      openWhatsAppChat,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let currentUser = null;
+    let cxProfile = null;
+    let regularMeds = [];
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    // Default Next Refill Date to 30 days from today
+    const defaultDate = new Date();
+    defaultDate.setDate(defaultDate.getDate() + 30);
+    document.getElementById("regNextDate").value = defaultDate.toISOString().split("T")[0];
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+      } catch (err) {
+        showToast(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Customer";
+      document.getElementById("cxAvatarImg").src =
+        user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      cxProfile = await fetchRecord("customers", user.uid);
+
+      listenCollection("regular_meds", (items) => {
+        regularMeds = items.sort((a, b) => (a.nextRefillDate || "").localeCompare(b.nextRefillDate || ""));
+        renderRegularMeds();
+        triggerAutoRefillNotifications(regularMeds);
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+    });
+
+    // Generate daily in-app refill alert once per day if any medicine is due soon or overdue
+    async function triggerAutoRefillNotifications(meds) {
+      if (!currentUser || meds.length === 0) return;
+      const dueList = meds.filter((m) => {
+        const st = checkRefillStatus(m.nextRefillDate).status;
+        return st === "due_soon" || st === "overdue";
+      });
+
+      const banner = document.getElementById("dueRefillAlertBanner");
+      if (dueList.length > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("dueAlertHeadline").textContent =
+          `${dueList.length} Regular Medicine(s) Due for Refill: ${dueList.map((d) => d.medName).join(", ")}`;
+
+        const alertLockKey = `mf_refill_notified_${currentUser.uid}_${todayISO()}`;
+        if (!localStorage.getItem(alertLockKey)) {
+          localStorage.setItem(alertLockKey, "1");
+          await addRecord("notifications", {
+            customerUid: currentUser.uid,
+            type: "refill",
+            title: "Monthly Medicine Refill Reminder",
+            message: `Your regular course (${dueList.map((d) => d.medName).join(", ")}) is due for refill at MedForest Nanded.`,
+            read: false
+          });
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function advanceDateByDays(isoDate, days) {
+      const base = isoDate ? new Date(isoDate) : new Date();
+      if (isNaN(base.getTime())) return todayISO();
+      base.setDate(base.getDate() + (Number(days) || 30));
+      return base.toISOString().split("T")[0];
+    }
+
+    async function submitRefillOrder(medList) {
+      if (!currentUser || medList.length === 0) return;
+      const pin = cxProfile?.pincode || "431601";
+      if (!isNandedPincode(pin)) {
+        showToast("Please save a valid Nanded pincode in Dashboard first.", "error");
+        return;
+      }
+
+      const orderNumber = "MFR-" + Date.now().toString().slice(-6);
+      const summaryLines = medList.map((m) => `${m.medName} (${m.packQty})`).join("; ");
+      const firstRx = medList.find((m) => m.rxImageUrl)?.rxImageUrl || "";
+
+      await addRecord("orders", {
+        orderNumber,
+        customerUid: currentUser.uid,
+        customerName: cxProfile?.name || currentUser.displayName || "Nanded Customer",
+        customerEmail: currentUser.email,
+        customerPhone: cxProfile?.phone || "",
+        pincode: pin,
+        address: cxProfile?.address || "Nanded City (Confirm on call)",
+        fulfillmentMode: "Monthly Refill Delivery (Nanded)",
+        paymentMode: "UPI / Cash on Delivery (After Pharmacist Approval)",
+        items: [],
+        rxImageUrl: firstRx,
+        notes: `MONTHLY REFILL REQUEST: ${summaryLines}`,
+        couponCode: "",
+        couponDiscount: 0,
+        estimatedTotal: 0,
+        approvedFinalAmount: null,
+        status: "pending",
+        adminRemark: ""
+      });
+
+      // Advance next refill dates for requested meds
+      for (const m of medList) {
+        const nextDate = advanceDateByDays(todayISO(), m.cycleDays || 30);
+        await updateRecord("regular_meds", m.id, {
+          nextRefillDate: nextDate,
+          lastRefillRequestedAt: todayISO()
+        });
+      }
+
+      showToast(`Refill Order #${orderNumber} sent to MedForest Pharmacist!`, "success");
+    }
+
+    function renderRegularMeds() {
+      document.getElementById("regTotalBadge").textContent = `${regularMeds.length} Active`;
+      const container = document.getElementById("regularMedsListContainer");
+
+      if (regularMeds.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <p class="font-bold">No regular route medicines saved yet.</p>
+            <p class="text-muted mt-1" style="font-size:0.82rem;">Use the form on the left to add monthly BP, diabetic, or wellness medicines.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = regularMeds.map((m) => {
+        const refillInfo = checkRefillStatus(m.nextRefillDate);
+        const cardExtraClass =
+          refillInfo.status === "overdue"
+            ? "overdue-highlight"
+            : refillInfo.status === "due_soon"
+            ? "due-highlight"
+            : "";
+        const badgeClass =
+          refillInfo.status === "overdue"
+            ? "badge-rose"
+            : refillInfo.status === "due_soon"
+            ? "badge-amber"
+            : "badge-emerald";
+
+        return `
+          <div class="refill-med-card ${cardExtraClass}">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:0.98rem;">${m.medName}</strong>
+                <span class="badge ${badgeClass}">${refillInfo.label}</span>
+              </div>
+              <p class="text-muted mt-1" style="font-size:0.8rem;">
+                ${m.condition || "Regular Care"} • Qty: <strong>${m.packQty}</strong> • Cycle: Every ${m.cycleDays || 30} days
+              </p>
+              <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+                Next Due Date: <strong>${formatReadableDate(m.nextRefillDate)}</strong>
+                ${m.rxImageUrl ? ` • <a href="${m.rxImageUrl}" target="_blank" class="text-primary font-bold">View Saved Rx ↗</a>` : ""}
+              </p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" data-refill-one="${m.id}">
+                🔄 Refill Now
+              </button>
+              <button type="button" class="btn btn-whatsapp btn-sm" data-wa-refill="${m.id}">
+                💬 WhatsApp
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-med="${m.id}" title="Remove">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-refill-one]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const med = regularMeds.find((x) => x.id === btn.dataset.refillOne);
+          if (!med) return;
+          btn.disabled = true;
+          btn.textContent = "Requesting...";
+          try {
+            await submitRefillOrder([med]);
+          } catch (err) {
+            showToast(err.message || "Refill request failed.", "error");
+            btn.disabled = false;
+            btn.textContent = "🔄 Refill Now";
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-wa-refill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const med = regularMeds.find((x) => x.id === btn.dataset.waRefill);
+          if (!med) return;
+          openWhatsAppChat(
+            `*MedForest Monthly Refill Request*\n*Customer:* ${cxProfile?.name || currentUser.displayName}\n*Medicine:* ${med.medName}\n*Quantity:* ${med.packQty}\n*Pincode:* ${cxProfile?.pincode || "Nanded"}`
+          );
+        });
+      });
+
+      container.querySelectorAll("[data-del-med]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("regular_meds", btn.dataset.delMed);
+          showToast("Removed from regular schedule.", "success");
+        });
+      });
+    }
+
+    // Add Regular Medicine Form
+    document.getElementById("addRegularMedForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const btn = document.getElementById("saveRegMedBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        let rxImageUrl = "";
+        const file = document.getElementById("regRxFile").files[0];
+        if (file) {
+          btn.textContent = "Uploading Rx Photo...";
+          rxImageUrl = await uploadToCloudinary(file, "regular_rx");
+        }
+
+        await addRecord("regular_meds", {
+          customerUid: currentUser.uid,
+          customerName: cxProfile?.name || currentUser.displayName || "",
+          customerPhone: cxProfile?.phone || "",
+          pincode: cxProfile?.pincode || "",
+          medName: document.getElementById("regMedName").value.trim(),
+          condition: document.getElementById("regCondition").value,
+          packQty: document.getElementById("regPackQty").value.trim(),
+          cycleDays: Number(document.getElementById("regCycleDays").value) || 30,
+          nextRefillDate: document.getElementById("regNextDate").value,
+          rxImageUrl
+        });
+
+        showToast("Regular medicine saved with auto-refill reminder!", "success");
+        e.target.reset();
+        document.getElementById("regNextDate").value = defaultDate.toISOString().split("T")[0];
+      } catch (err) {
+        showToast(err.message || "Could not save regular medicine.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save to My Regular Schedule";
+      }
+    });
+
+    // Bulk Refill Due Meds Buttons
+    async function handleBulkDueRefill() {
+      const dueList = regularMeds.filter((m) => {
+        const st = checkRefillStatus(m.nextRefillDate).status;
+        return st === "due_soon" || st === "overdue";
+      });
+      const targetList = dueList.length > 0 ? dueList : regularMeds;
+      if (targetList.length === 0) {
+        showToast("No regular medicines added yet.", "error");
+        return;
+      }
+      await submitRefillOrder(targetList);
+    }
+
+    document.getElementById("bulkRefillOrderBtn").addEventListener("click", handleBulkDueRefill);
+    document.getElementById("bannerRefillNowBtn").addEventListener("click", handleBulkDueRefill);
+  </script>
+</body>
+</html>
