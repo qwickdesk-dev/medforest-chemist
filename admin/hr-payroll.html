@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff HR, Leaves, Claims & Payroll ERP | MedForest Owner Admin</title>
+  <title>Staff HR, ID Creation & Payroll ERP | MedForest Owner Admin</title>
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/portals.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
@@ -26,8 +26,8 @@
     }
     .hr-tab-btn.active,
     .hr-tab-btn:hover {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: #1d4ed8;
+      border-color: #1d4ed8;
       color: #ffffff;
     }
     .doc-preview-row {
@@ -51,9 +51,9 @@
       <span class="badge badge-slate">MedForest Owner ERP</span>
       <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Owner Authentication Required</h1>
       <p class="text-muted mt-1" style="font-size:0.83rem;">
-        Sign in with the Founder account to manage staff HR, leave approvals, expense claims, and payroll.
+        Sign in with the Founder account to create Staff IDs, manage leaves, expense claims, and payroll.
       </p>
-      <a href="index.html" class="btn btn-primary btn-lg btn-block mt-3">Go to Admin Login →</a>
+      <a href="index.html" class="btn btn-blue btn-lg btn-block mt-3">Go to Admin Login →</a>
     </div>
   </div>
 
@@ -65,8 +65,8 @@
     <aside class="portal-sidebar" id="portalSidebar">
       <div>
         <div class="sidebar-brand-box">
-          <a href="../index.html" class="brand-logo">
-            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+          <a href="../index.html" class="brand-logo" style="padding:4px 10px;">
+            <div class="brand-mark" style="width:34px; height:34px; font-size:1rem;">M</div>
             <div class="brand-text-wrap">
               <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
               <span class="brand-tagline">Owner Super-Admin</span>
@@ -94,7 +94,7 @@
 
           <div class="sidebar-section-label">HR, Expenses & Expansion</div>
           <a href="hr-payroll.html" class="sidebar-link active">
-            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+            <span class="sidebar-link-left">👥 Staff IDs, Leaves & Payroll</span>
             <span class="sidebar-badge" id="navHrPendingBadge">0</span>
           </a>
           <a href="expenses-franchises.html" class="sidebar-link">
@@ -109,7 +109,9 @@
       </div>
 
       <div class="sidebar-footer">
-        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">
+          Sign Out
+        </button>
       </div>
     </aside>
 
@@ -118,13 +120,13 @@
       <header class="portal-topbar">
         <div class="portal-topbar-left">
           <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
-          <h1 class="portal-page-title">Staff HR, Claims & Monthly Payroll</h1>
+          <h1 class="portal-page-title">Staff IDs, Claims & Payroll</h1>
         </div>
 
         <div class="portal-topbar-right">
-          <input type="month" id="hrMonthPicker" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;" />
-          <div class="user-chip">
-            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+          <input type="month" id="hrMonthPicker" class="form-control hide-mobile" style="width:auto; padding:6px 10px; font-size:0.82rem;" />
+          <div class="user-chip" title="Click profile for Logout">
+            <div class="user-avatar" style="background:#0f172a;">SG</div>
             <span class="user-chip-name">SAINATH GAIKWAD</span>
           </div>
         </div>
@@ -133,19 +135,116 @@
       <main class="portal-content">
         <!-- 4-Tab HR Switcher -->
         <div class="hr-tabs-bar no-print" id="hrTabsBar">
-          <button type="button" class="hr-tab-btn active" data-hrtab="payroll">💵 Monthly Payroll & Docs</button>
+          <button type="button" class="hr-tab-btn active" data-hrtab="staff">🔑 Create & Activate Staff IDs</button>
+          <button type="button" class="hr-tab-btn" data-hrtab="payroll">💵 Monthly Payroll & Docs</button>
           <button type="button" class="hr-tab-btn" data-hrtab="claims">🧾 Expense Claims (<span id="tabClaimsBadge">0</span>)</button>
           <button type="button" class="hr-tab-btn" data-hrtab="leaves">📅 Leave Approvals (<span id="tabLeavesBadge">0</span>)</button>
-          <button type="button" class="hr-tab-btn" data-hrtab="staff">👥 Staff Directory & Onboarding</button>
         </div>
 
-        <!-- TAB 1: MONTHLY PAYROLL & PRINTABLE DOCS -->
-        <section class="hr-panel" id="hrPanel-payroll">
+        <!-- TAB 1: DIRECT STAFF ID CREATION & ACTIVATION -->
+        <section class="hr-panel" id="hrPanel-staff">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <div class="card" style="border-color:#93c5fd;">
+              <span class="badge badge-blue">Direct Staff Portal Provisioning</span>
+              <h2 style="font-size:1.12rem; font-weight:800; margin-top:8px;">Create & Activate New Staff Login ID</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Creates a live Staff Email + Password login immediately and activates their access to the Staff HR Portal (<strong>/staff/dashboard.html</strong>).
+              </p>
+
+              <form id="addStaffForm">
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfName">Staff Full Name</label>
+                    <input type="text" id="stfName" class="form-control" required placeholder="e.g., Omkar Kulkarni" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfPhone">Mobile Number</label>
+                    <input type="tel" id="stfPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfEmail">Staff Login Email ID</label>
+                    <input type="email" id="stfEmail" class="form-control" required placeholder="omkar@medforest.in" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfPassword">Create Login Password (Min 6 chars)</label>
+                    <input type="text" id="stfPassword" class="form-control" minlength="6" required placeholder="e.g., MedForest@123" />
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfRole">Designation / Role</label>
+                    <select id="stfRole" class="form-control">
+                      <option value="Registered Pharmacist">Registered Pharmacist</option>
+                      <option value="Senior Counter Executive">Senior Counter Executive</option>
+                      <option value="Delivery & Logistics Associate">Delivery & Logistics Associate</option>
+                      <option value="Inventory & Billing Associate">Inventory & Billing Associate</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfShift">Duty Shift Window</label>
+                    <input type="text" id="stfShift" class="form-control" value="9:00 AM – 6:00 PM" required />
+                  </div>
+                </div>
+
+                <div class="grid-3" style="gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="stfSalary">Base Salary (₹)</label>
+                    <input type="number" id="stfSalary" class="form-control" min="1000" required placeholder="15000" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfPlQuota">Paid Leave (PL)</label>
+                    <input type="number" id="stfPlQuota" class="form-control" min="0" value="12" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stfJoinDate">Joining Date</label>
+                    <input type="date" id="stfJoinDate" class="form-control" required />
+                  </div>
+                </div>
+
+                <button type="submit" id="saveStaffBtn" class="btn btn-blue btn-block">
+                  Create & Activate Staff ID →
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div>
+                  <h2 style="font-size:1.08rem; font-weight:800;">Staff IDs & Portal Access Control</h2>
+                  <p class="text-muted" style="font-size:0.78rem;">Only <strong>ACTIVE</strong> Staff IDs can log into the Staff Portal.</p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Staff & Login ID</th>
+                      <th>Salary & PL</th>
+                      <th>Portal Access</th>
+                      <th>Activate / Manage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffDirectoryBody">
+                    <tr><td colspan="4" class="text-muted" style="text-align:center;">No staff IDs created yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: MONTHLY PAYROLL & PRINTABLE DOCS -->
+        <section class="hr-panel hidden" id="hrPanel-payroll">
           <div class="kpi-grid">
             <div class="kpi-card">
               <div class="kpi-label">Active Staff Count</div>
               <div class="kpi-value" id="kpiActiveStaff">0</div>
-              <div class="kpi-sub">Registered Nanded team</div>
+              <div class="kpi-sub">Active Nanded team</div>
             </div>
             <div class="kpi-card slate">
               <div class="kpi-label">Total Base Payroll</div>
@@ -172,7 +271,7 @@
                   Formula: <strong>Earned Base (Present + Paid Leaves) + Approved Claims Bucket − Unpaid Leave Deductions</strong>
                 </p>
               </div>
-              <span class="badge badge-emerald" id="payrollSelectedMonthBadge">Month: --</span>
+              <span class="badge badge-blue" id="payrollSelectedMonthBadge">Month: --</span>
             </div>
 
             <div class="table-wrap">
@@ -196,7 +295,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: EXPENSE CLAIMS VERIFICATION -->
+        <!-- TAB 3: EXPENSE CLAIMS VERIFICATION -->
         <section class="hr-panel hidden" id="hrPanel-claims">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -227,7 +326,7 @@
           </div>
         </section>
 
-        <!-- TAB 3: LEAVE APPROVALS & PL BALANCE -->
+        <!-- TAB 4: LEAVE APPROVALS & PL BALANCE -->
         <section class="hr-panel hidden" id="hrPanel-leaves">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -256,91 +355,6 @@
             </div>
           </div>
         </section>
-
-        <!-- TAB 4: STAFF DIRECTORY & ONBOARDING -->
-        <section class="hr-panel hidden" id="hrPanel-staff">
-          <div class="grid-2" style="align-items:start; gap:24px;">
-            <div class="card" style="border-color:var(--primary-border);">
-              <span class="badge badge-emerald">Employee Onboarding</span>
-              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Register Staff Member in HR ERP</h2>
-              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
-                Add employee record with official email (must match their Firebase Auth login email), monthly salary, and Paid Leave (PL) quota.
-              </p>
-
-              <form id="addStaffForm">
-                <div class="grid-2" style="gap:12px;">
-                  <div class="form-group">
-                    <label class="form-label" for="stfName">Full Name</label>
-                    <input type="text" id="stfName" class="form-control" required placeholder="e.g., Omkar Kulkarni" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="stfEmail">Official Login Email</label>
-                    <input type="email" id="stfEmail" class="form-control" required placeholder="omkar@medforestchemist.in" />
-                  </div>
-                </div>
-
-                <div class="grid-2" style="gap:12px;">
-                  <div class="form-group">
-                    <label class="form-label" for="stfRole">Designation / Role</label>
-                    <select id="stfRole" class="form-control">
-                      <option value="Registered Pharmacist">Registered Pharmacist</option>
-                      <option value="Senior Counter Executive">Senior Counter Executive</option>
-                      <option value="Delivery & Logistics Associate">Delivery & Logistics Associate</option>
-                      <option value="Inventory & Billing Associate">Inventory & Billing Associate</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="stfPhone">Mobile Number</label>
-                    <input type="tel" id="stfPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
-                  </div>
-                </div>
-
-                <div class="grid-3" style="gap:10px;">
-                  <div class="form-group">
-                    <label class="form-label" for="stfSalary">Base Salary (₹)</label>
-                    <input type="number" id="stfSalary" class="form-control" min="1000" required placeholder="15000" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="stfPlQuota">Paid Leave (PL) Days</label>
-                    <input type="number" id="stfPlQuota" class="form-control" min="0" value="12" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="stfJoinDate">Joining Date</label>
-                    <input type="date" id="stfJoinDate" class="form-control" required />
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="stfShift">Duty Shift Window</label>
-                  <input type="text" id="stfShift" class="form-control" value="9:00 AM – 6:00 PM" required />
-                </div>
-
-                <button type="submit" id="saveStaffBtn" class="btn btn-primary btn-block">
-                  Add Staff to HR & Payroll →
-                </button>
-              </form>
-            </div>
-
-            <div class="card">
-              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">MedForest Nanded Team Directory</h2>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Employee & Role</th>
-                      <th>Salary & PL</th>
-                      <th>Status</th>
-                      <th>Manage</th>
-                    </tr>
-                  </thead>
-                  <tbody id="staffDirectoryBody">
-                    <tr><td colspan="4" class="text-muted" style="text-align:center;">No staff members registered yet.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   </div>
@@ -351,7 +365,7 @@
       <div class="modal-header no-print">
         <h3 class="modal-title" id="hrModalDocHeading">Official HR Document</h3>
         <div style="display:flex; gap:8px;">
-          <button type="button" id="hrModalPrintBtn" class="btn btn-primary btn-sm">🖨️ Print / Save PDF</button>
+          <button type="button" id="hrModalPrintBtn" class="btn btn-blue btn-sm">🖨️ Print / Save PDF</button>
           <button type="button" id="closeHrDocModal" class="btn btn-outline btn-sm">✕ Close</button>
         </div>
       </div>
@@ -361,7 +375,7 @@
 
   <script type="module">
     import {
-      addRecord,
+      createStaffAccountFromAdmin,
       deleteRecord,
       listenCollection,
       logoutUser,
@@ -452,18 +466,111 @@
       document.getElementById("tabClaimsBadge").textContent = pendingClaims;
       document.getElementById("tabLeavesBadge").textContent = pendingLeaves;
 
+      renderStaffDirectory();
       renderPayrollSheet();
       renderClaimsTable();
       renderLeavesTable();
-      renderStaffDirectory();
     }
 
-    // 1. RENDER MONTHLY PAYROLL SHEET
+    // 1. RENDER STAFF DIRECTORY & DIRECT ACTIVATION CONTROLS
+    function renderStaffDirectory() {
+      const tbody = document.getElementById("staffDirectoryBody");
+      if (allStaff.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No staff IDs created yet. Use the form on the left.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allStaff.map((s) => {
+        const isActive = s.status === "active";
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${s.name}</div>
+              <div style="font-size:0.75rem; color:#1d4ed8; font-weight:700;">ID: ${s.email}</div>
+              ${s.tempPasswordHint ? `<div class="text-muted" style="font-size:0.72rem;">Pass: <code>${s.tempPasswordHint}</code></div>` : ""}
+            </td>
+            <td>
+              <div class="font-bold">${formatINR(s.baseSalary)}/mo</div>
+              <div class="text-muted" style="font-size:0.73rem;">${s.designation} • PL: ${s.plBalance ?? 12}d</div>
+            </td>
+            <td>
+              <span class="badge ${isActive ? "badge-emerald" : "badge-rose"}">
+                ${isActive ? "✓ ACTIVE ID" : "✕ INACTIVE"}
+              </span>
+            </td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn ${isActive ? "btn-outline" : "btn-blue"} btn-sm" data-toggle-staff="${s.id}">
+                  ${isActive ? "Deactivate" : "Activate ID"}
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-staff="${s.id}" title="Delete">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-toggle-staff]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const stf = allStaff.find((x) => x.id === btn.dataset.toggleStaff);
+          if (!stf) return;
+          const nextState = stf.status === "active" ? "inactive" : "active";
+          await updateRecord("staff", stf.id, { status: nextState });
+          showToast(`Staff ID ${stf.email} is now ${nextState.toUpperCase()}!`, "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-staff]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("staff", btn.dataset.delStaff);
+          showToast("Staff record removed.", "success");
+        });
+      });
+    }
+
+    // Create & Activate New Staff ID Directly from Admin
+    document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveStaffBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating & Activating Staff ID...";
+
+      const password = document.getElementById("stfPassword").value.trim();
+
+      try {
+        await createStaffAccountFromAdmin(
+          {
+            name: document.getElementById("stfName").value.trim(),
+            email: document.getElementById("stfEmail").value.trim().toLowerCase(),
+            designation: document.getElementById("stfRole").value,
+            phone: document.getElementById("stfPhone").value.trim(),
+            baseSalary: Number(document.getElementById("stfSalary").value),
+            plBalance: Number(document.getElementById("stfPlQuota").value) || 12,
+            joiningDate: document.getElementById("stfJoinDate").value,
+            shiftTiming: document.getElementById("stfShift").value.trim()
+          },
+          password
+        );
+
+        showToast("Staff Login ID created & activated! They can sign in immediately.", "success");
+        e.target.reset();
+        document.getElementById("stfJoinDate").value = todayISO();
+        document.getElementById("stfPlQuota").value = 12;
+        document.getElementById("stfShift").value = "9:00 AM – 6:00 PM";
+      } catch (err) {
+        showToast(err.message || "Could not create Staff ID.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create & Activate Staff ID →";
+      }
+    });
+
+    // 2. RENDER MONTHLY PAYROLL SHEET
     function renderPayrollSheet() {
       const month = monthPicker.value || currentMonthKey();
       document.getElementById("payrollSelectedMonthBadge").textContent = `Pay Period: ${month}`;
 
-      const activeStaff = allStaff.filter((s) => s.status !== "inactive");
+      const activeStaff = allStaff.filter((s) => s.status === "active");
       document.getElementById("kpiActiveStaff").textContent = activeStaff.length;
 
       let sumBase = 0;
@@ -472,7 +579,7 @@
 
       const tbody = document.getElementById("payrollSheetBody");
       if (activeStaff.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-muted" style="text-align:center;">Add staff members in the Staff Directory tab to generate monthly payroll.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-muted" style="text-align:center;">No active staff IDs found.</td></tr>`;
         document.getElementById("kpiTotalBasePay").textContent = "₹0";
         document.getElementById("kpiTotalClaimsBucket").textContent = "₹0";
         document.getElementById("kpiTotalNetPayroll").textContent = "₹0";
@@ -523,10 +630,10 @@
             </td>
             <td>${formatINR(pay.earnedBase)}</td>
             <td class="text-primary font-bold">+ ${formatINR(pay.approvedReimbursements)}</td>
-            <td class="font-extrabold" style="font-size:0.95rem; color:var(--primary);">${formatINR(pay.netPayable)}</td>
+            <td class="font-extrabold" style="font-size:0.95rem; color:#1d4ed8;">${formatINR(pay.netPayable)}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" data-gen-slip="${st.id}">Salary Slip</button>
+                <button type="button" class="btn btn-blue btn-sm" data-gen-slip="${st.id}">Salary Slip</button>
                 <button type="button" class="btn btn-outline btn-sm" data-gen-offer="${st.id}">Offer Letter</button>
               </div>
             </td>
@@ -538,21 +645,17 @@
       document.getElementById("kpiTotalClaimsBucket").textContent = formatINR(sumClaims);
       document.getElementById("kpiTotalNetPayroll").textContent = formatINR(sumNet);
 
-      // Open Printable Salary Slip Modal
       tbody.querySelectorAll("[data-gen-slip]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const st = allStaff.find((x) => x.id === btn.dataset.genSlip);
-          if (!st) return;
-          openPrintableSalarySlip(st, month);
+          if (st) openPrintableSalarySlip(st, month);
         });
       });
 
-      // Open Printable Offer Letter Modal
       tbody.querySelectorAll("[data-gen-offer]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const st = allStaff.find((x) => x.id === btn.dataset.genOffer);
-          if (!st) return;
-          openPrintableOfferLetter(st);
+          if (st) openPrintableOfferLetter(st);
         });
       });
     }
@@ -583,11 +686,11 @@
         <div class="doc-sheet" style="box-shadow:none; padding:24px;">
           <div class="doc-sheet-header">
             <div>
-              <h2 style="font-size:1.15rem; font-weight:800;">MedForest Chemist & Lifestyle</h2>
+              <h2 style="font-size:1.15rem; font-weight:800; color:#1d4ed8;">MedForest Chemist & Lifestyle</h2>
               <p class="text-muted" style="font-size:0.75rem;">Nanded, Maharashtra • +91 77670 43135</p>
             </div>
             <div style="text-align:right;">
-              <span class="badge badge-emerald">OFFICIAL PAYSLIP</span>
+              <span class="badge badge-blue">OFFICIAL PAYSLIP</span>
               <div class="font-bold mt-1" style="font-size:0.84rem;">Month: ${month}</div>
             </div>
           </div>
@@ -598,9 +701,9 @@
           <div class="doc-preview-row"><span>Earned Base Salary:</span><strong>${formatINR(pay.earnedBase)}</strong></div>
           <div class="doc-preview-row text-primary"><span>Approved Expense Reimbursements (+):</span><strong>+ ${formatINR(pay.approvedReimbursements)}</strong></div>
           <div class="doc-preview-row" style="color:var(--danger);"><span>Unpaid Leave Deduction (−):</span><strong>− ${formatINR(pay.leaveDeduction)}</strong></div>
-          <div style="background:var(--bg-emerald-tint); padding:14px 16px; border-radius:10px; margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="background:#eff6ff; padding:14px 16px; border-radius:10px; margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
             <strong>NET PAYABLE SALARY</strong>
-            <strong style="font-size:1.35rem; color:var(--primary);">${formatINR(pay.netPayable)}</strong>
+            <strong style="font-size:1.35rem; color:#1d4ed8;">${formatINR(pay.netPayable)}</strong>
           </div>
           <div style="text-align:right; margin-top:28px; font-size:0.8rem;">
             <strong>SAINATH GAIKWAD</strong><br />
@@ -618,7 +721,7 @@
         <div class="doc-sheet" style="box-shadow:none; padding:24px; font-size:0.86rem; line-height:1.7;">
           <div class="doc-sheet-header">
             <div>
-              <h2 style="font-size:1.15rem; font-weight:800;">MedForest Chemist & Lifestyle</h2>
+              <h2 style="font-size:1.15rem; font-weight:800; color:#1d4ed8;">MedForest Chemist & Lifestyle</h2>
               <p class="text-muted" style="font-size:0.75rem;">Nanded, Maharashtra • +91 77670 43135</p>
             </div>
             <div style="text-align:right;">
@@ -643,7 +746,7 @@
       document.getElementById("hrDocPrintModal").classList.add("active");
     }
 
-    // 2. RENDER EXPENSE CLAIMS TABLE
+    // 3. RENDER EXPENSE CLAIMS TABLE
     function renderClaimsTable() {
       const tbody = document.getElementById("adminClaimsTableBody");
       if (allClaims.length === 0) {
@@ -708,7 +811,7 @@
       });
     }
 
-    // 3. RENDER LEAVE APPROVALS TABLE
+    // 4. RENDER LEAVE APPROVALS TABLE
     function renderLeavesTable() {
       const tbody = document.getElementById("adminLeavesTableBody");
       if (allLeaves.length === 0) {
@@ -758,7 +861,6 @@
             adminNote: "Approved by Owner Admin."
           });
 
-          // Deduct from Staff PL Balance if Paid Leave
           if (leave.isPaidLeave && leave.staffId) {
             const stf = allStaff.find((s) => s.id === leave.staffId);
             if (stf) {
@@ -781,86 +883,6 @@
         });
       });
     }
-
-    // 4. RENDER STAFF DIRECTORY & ONBOARDING FORM
-    function renderStaffDirectory() {
-      const tbody = document.getElementById("staffDirectoryBody");
-      if (allStaff.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No staff registered yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = allStaff.map((s) => `
-        <tr>
-          <td>
-            <div class="font-bold">${s.name}</div>
-            <div class="text-muted" style="font-size:0.74rem;">${s.designation} • ${s.email}</div>
-          </td>
-          <td>
-            <div class="font-bold text-primary">${formatINR(s.baseSalary)}/mo</div>
-            <div class="text-muted" style="font-size:0.74rem;">PL Left: ${s.plBalance ?? 12}d • ${s.shiftTiming || ""}</div>
-          </td>
-          <td>
-            <span class="badge ${s.status !== "inactive" ? "badge-emerald" : "badge-rose"}">
-              ${s.status !== "inactive" ? "Active" : "Inactive"}
-            </span>
-          </td>
-          <td>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-staff="${s.id}">
-                ${s.status !== "inactive" ? "Deactivate" : "Activate"}
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" data-del-staff="${s.id}">✕</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-
-      tbody.querySelectorAll("[data-toggle-staff]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const stf = allStaff.find((x) => x.id === btn.dataset.toggleStaff);
-          if (!stf) return;
-          await updateRecord("staff", stf.id, { status: stf.status === "inactive" ? "active" : "inactive" });
-          showToast("Staff status updated!", "success");
-        });
-      });
-
-      tbody.querySelectorAll("[data-del-staff]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await deleteRecord("staff", btn.dataset.delStaff);
-          showToast("Staff record removed.", "success");
-        });
-      });
-    }
-
-    document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("saveStaffBtn");
-      btn.disabled = true;
-
-      try {
-        await addRecord("staff", {
-          name: document.getElementById("stfName").value.trim(),
-          email: document.getElementById("stfEmail").value.trim().toLowerCase(),
-          designation: document.getElementById("stfRole").value,
-          phone: document.getElementById("stfPhone").value.trim(),
-          baseSalary: Number(document.getElementById("stfSalary").value),
-          plBalance: Number(document.getElementById("stfPlQuota").value) || 12,
-          joiningDate: document.getElementById("stfJoinDate").value,
-          shiftTiming: document.getElementById("stfShift").value.trim(),
-          status: "active"
-        });
-        showToast("Staff member registered in HR & Payroll!", "success");
-        e.target.reset();
-        document.getElementById("stfJoinDate").value = todayISO();
-        document.getElementById("stfPlQuota").value = 12;
-        document.getElementById("stfShift").value = "9:00 AM – 6:00 PM";
-      } catch (err) {
-        showToast(err.message || "Could not add staff.", "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
 
     const docModal = document.getElementById("hrDocPrintModal");
     document.getElementById("closeHrDocModal").addEventListener("click", () => docModal.classList.remove("active"));
