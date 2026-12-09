@@ -1,15 +1,17 @@
 /* ==========================================================================
    MedForest Chemist & Lifestyle - Public Storefront Styles (css/storefront.css)
-   Corporate Pharmacy & Wellness E-Commerce UI (Crisp White Theme)
+   Centered Blue Brand Identity + 24/7 Running Ticker + Profile Logout Dropdown
    ========================================================================== */
 
-/* Top Store Status & Regulatory Strip */
+/* 1. Top 24/7 Running Marquee Bar */
 .top-utility-bar {
-  background: var(--secondary);
-  color: #e2e8f0;
+  background: #0f172a;
+  color: #f8fafc;
   font-size: 0.76rem;
   padding: 7px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #1e293b;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .top-utility-inner {
@@ -17,134 +19,199 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
-.live-status-pill {
+.running-ticker-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.running-ticker-track {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-weight: 600;
+  gap: 36px;
+  padding-left: 100%;
+  animation: mfTickerScroll 24s linear infinite;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.running-ticker-wrap:hover .running-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes mfTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 .pulse-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  display: inline-block;
+  margin-right: 6px;
 }
 
 .top-utility-links {
   display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.top-utility-links a:hover {
-  color: #34d399;
-}
-
-/* Main Corporate Header (MedPlus-Inspired Clean White Bar) */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 900;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-xs);
-}
-
-.header-main-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 13px 0;
-}
-
-/* Brand Identity */
-.brand-logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary) 0%, #065f46 100%);
+.top-utility-links a {
+  color: #e2e8f0;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.top-utility-links a:hover {
   color: #ffffff;
-  font-weight: 800;
-  font-size: 1.25rem;
+  background: #1d4ed8;
+}
+
+/* 2. Corporate Storefront Header (Centered Blue Brand Logo) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  max-width: 100%;
+}
+
+.header-main-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  min-width: 0;
+}
+
+.header-left-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.header-center-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Centered & Highlighted Blue Brand Logo */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+  padding: 6px 15px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1.5px solid #60a5fa;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.14);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(4, 120, 87, 0.25);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+  flex-shrink: 0;
 }
 
 .brand-text-wrap {
   display: flex;
   flex-direction: column;
-}
-
-.brand-name {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
-.brand-tagline {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--primary);
-  margin-top: 2px;
+.brand-name {
+  font-size: 1.26rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  letter-spacing: -0.02em;
 }
 
-/* Location Badge */
+.brand-tagline {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #1e40af;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 .location-pill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  flex-shrink: 0;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  max-width: 100%;
 }
 
 .location-pill-title {
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-main);
-  line-height: 1.15;
+  font-size: 0.77rem;
 }
 
 .location-pill-sub {
-  font-size: 0.68rem;
-  color: var(--primary);
-  font-weight: 600;
+  font-size: 0.67rem;
+  color: var(--text-muted);
 }
 
-/* Enterprise Search Box */
+.header-search-row {
+  padding-bottom: 10px;
+}
+
 .header-search {
-  flex: 1;
-  max-width: 480px;
+  max-width: 680px;
+  margin: 0 auto;
   position: relative;
 }
 
 .header-search input {
   width: 100%;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
+  padding: 10px 46px 10px 16px;
   border-radius: var(--radius-pill);
-  padding: 10px 46px 10px 18px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
   font-size: 0.85rem;
   color: var(--text-main);
   transition: var(--transition);
@@ -153,8 +220,8 @@
 .header-search input:focus {
   outline: none;
   background: #ffffff;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .header-search-btn {
@@ -162,23 +229,23 @@
   right: 5px;
   top: 50%;
   transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--primary);
+  background: #1d4ed8;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
-/* Header Action Buttons */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
 }
 
 .cart-btn-wrap {
@@ -186,55 +253,116 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 14px;
+  padding: 8px 11px;
   border-radius: var(--radius-md);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-main);
+  transition: var(--transition);
+  flex-shrink: 0;
 }
 
 .cart-btn-wrap:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: #1d4ed8;
+  background: #eff6ff;
 }
 
 .cart-count-badge {
-  background: var(--primary);
+  background: #1d4ed8;
   color: #ffffff;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
+  min-width: 19px;
+  height: 19px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* Storefront Profile Dropdown (Shows My Account + Logout on Click) */
+.sf-profile-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.sf-profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 195px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 950;
+  display: none;
+}
+
+.sf-profile-dropdown.open {
+  display: block;
+}
+
+.sf-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: left;
+  transition: var(--transition);
+}
+
+.sf-dropdown-item:hover {
+  background: var(--bg-subtle);
+}
+
+.sf-dropdown-item.danger {
+  color: var(--danger);
+  border-top: 1px solid var(--border-color);
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+.sf-dropdown-item.danger:hover {
+  background: var(--bg-rose-tint);
 }
 
 /* Secondary Navigation Bar */
 .header-nav-strip {
-  border-top: 1px solid var(--border-color);
   background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.header-nav-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-links-list {
   display: flex;
   align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 4px;
   padding: 6px 0;
-}
-
-.nav-links-list::-webkit-scrollbar {
-  display: none;
+  white-space: nowrap;
 }
 
 .nav-link-item {
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: var(--radius-sm);
-  font-size: 0.83rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  white-space: nowrap;
+  transition: var(--transition);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -242,64 +370,66 @@
 
 .nav-link-item:hover,
 .nav-link-item.active {
-  background: var(--bg-emerald-tint);
-  color: var(--primary);
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
 }
 
 .nav-new-tag {
+  background: #fef3c7;
+  color: #b45309;
   font-size: 0.62rem;
   font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
   text-transform: uppercase;
-  background: #dcfce7;
-  color: var(--primary);
-  padding: 2px 6px;
-  border-radius: 4px;
 }
 
-/* Hero Banner & Quick Rx Inquiry Section */
+/* 3. Hero Banner & Quick Rx Card */
 .store-hero {
-  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 60%, #f0fdf4 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #ecfdf5 100%);
   border-bottom: 1px solid var(--border-color);
-  padding: 36px 0 48px;
+  padding: 36px 0 42px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
+  grid-template-columns: 1.25fr 0.95fr;
   gap: 28px;
   align-items: center;
 }
 
 .hero-title {
-  font-size: 2.35rem;
+  font-size: 2.2rem;
   font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: -0.03em;
   line-height: 1.18;
-  margin: 10px 0 14px;
+  color: var(--text-main);
+  margin: 12px 0 14px;
+  letter-spacing: -0.025em;
 }
 
 .hero-title span {
-  color: var(--primary);
+  color: #1d4ed8;
 }
 
 .hero-desc {
   font-size: 0.96rem;
   color: var(--text-secondary);
-  max-width: 580px;
-  margin-bottom: 22px;
+  line-height: 1.65;
+  max-width: 560px;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 22px;
 }
 
 .hero-trust-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
   margin-top: 26px;
   padding-top: 20px;
   border-top: 1px solid var(--border-color);
@@ -307,31 +437,27 @@
 
 .metric-item strong {
   display: block;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 800;
-  color: var(--primary);
+  color: #1d4ed8;
 }
 
 .metric-item span {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
-  font-weight: 600;
 }
 
-/* Quick Prescription Card */
 .quick-rx-card {
   background: #ffffff;
-  border: 1px solid var(--border-strong);
+  border: 1px solid #bfdbfe;
   border-radius: var(--radius-xl);
   padding: 24px;
   box-shadow: var(--shadow-md);
 }
 
-/* 3-Card Promotional Slider Strip */
+/* 4. 3-Card Promotional Banners */
 .promo-strip-section {
-  margin-top: -26px;
-  position: relative;
-  z-index: 20;
+  padding: 28px 0 10px;
 }
 
 .promo-cards-grid {
@@ -341,32 +467,32 @@
 }
 
 .promo-banner-card {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: var(--transition);
 }
 
 .promo-banner-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary-border);
+  border-color: #2563eb;
 }
 
 .promo-banner-img {
   width: 100%;
-  height: 155px;
+  height: 145px;
   object-fit: cover;
   background: var(--bg-subtle);
 }
 
 .promo-banner-body {
-  padding: 16px 18px;
+  padding: 16px;
 }
 
 .promo-banner-title {
@@ -379,15 +505,16 @@
 .promo-banner-desc {
   font-size: 0.8rem;
   color: var(--text-muted);
+  line-height: 1.45;
 }
 
-/* Category Filter Pills (MedPlus Promotions Style) */
+/* 5. Category Pills & Product Grid */
 .category-pills-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
-  padding: 6px 0 14px;
+  padding: 6px 0 12px;
   scrollbar-width: none;
 }
 
@@ -396,32 +523,24 @@
 }
 
 .cat-pill {
-  padding: 8px 18px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: #ffffff;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  color: var(--text-secondary);
   white-space: nowrap;
   transition: var(--transition);
 }
 
-.cat-pill:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
+.cat-pill:hover,
 .cat-pill.active {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
 }
 
-/* Product Cards (Crisp White E-Commerce Grid) */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -438,32 +557,31 @@
   justify-content: space-between;
   transition: var(--transition);
   position: relative;
+  min-width: 0;
 }
 
 .product-card:hover {
-  border-color: var(--primary);
+  border-color: #2563eb;
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
 .product-thumb-wrap {
-  position: relative;
   width: 100%;
-  height: 165px;
-  background: #ffffff;
-  border: 1px solid var(--bg-subtle);
+  height: 155px;
   border-radius: var(--radius-md);
+  background: var(--bg-page);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   margin-bottom: 12px;
-  padding: 10px;
+  position: relative;
 }
 
 .product-thumb-wrap img {
-  max-height: 100%;
-  max-width: 100%;
+  max-height: 138px;
+  width: auto;
   object-fit: contain;
 }
 
@@ -475,20 +593,20 @@
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
 }
 
 .product-new-tag {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: var(--accent-gold);
+  background: #f59e0b;
   color: #ffffff;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
 }
 
 .product-brand {
@@ -505,10 +623,6 @@
   color: var(--text-main);
   margin: 4px 0 8px;
   line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .product-price-row {
@@ -525,8 +639,8 @@
 }
 
 .price-mrp {
-  font-size: 0.8rem;
-  color: var(--text-light);
+  font-size: 0.78rem;
+  color: var(--text-muted);
   text-decoration: line-through;
 }
 
@@ -536,102 +650,78 @@
   gap: 8px;
 }
 
-/* Coupon Cards */
+/* 6. Coupons & Opportunities Cards */
 .coupon-card {
   background: #ffffff;
-  border: 1.5px dashed var(--primary);
+  border: 1.5px dashed #93c5fd;
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .coupon-code-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bg-emerald-tint);
-  border: 1px solid var(--primary-border);
+  background: #eff6ff;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  margin-top: 14px;
+  border: 1px solid #bfdbfe;
 }
 
 .coupon-code-text {
   font-family: monospace;
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--primary);
+  color: #1d4ed8;
   letter-spacing: 0.06em;
 }
 
-/* Opportunities Cards (Franchise, Vendor, Landlord, Careers) */
 .opp-card {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 22px;
-  text-align: left;
   transition: var(--transition);
+  text-align: left;
+  cursor: pointer;
 }
 
 .opp-card:hover {
-  border-color: var(--primary);
+  border-color: #2563eb;
   box-shadow: var(--shadow-md);
 }
 
 .opp-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--bg-emerald-tint);
-  color: var(--primary);
-  font-size: 1.35rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-/* Floating WhatsApp Button */
-.floating-wa-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--whatsapp);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.55rem;
-  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.38);
-  z-index: 850;
-  transition: var(--transition);
-}
-
-.floating-wa-btn:hover {
-  background: var(--whatsapp-hover);
-  transform: scale(1.06);
-}
-
-/* Corporate Mega Footer */
+/* 7. Corporate Mega Footer & Floating WhatsApp */
 .site-footer {
   background: #ffffff;
   border-top: 1px solid var(--border-color);
-  padding: 48px 0 24px;
-  margin-top: 40px;
+  padding: 48px 0 28px;
+  margin-top: 44px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
-  gap: 32px;
-  padding-bottom: 32px;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 28px;
+  padding-bottom: 30px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -641,29 +731,51 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-main);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .footer-links {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 0.84rem;
+  gap: 8px;
+  font-size: 0.83rem;
   color: var(--text-muted);
 }
 
 .footer-links a:hover {
-  color: var(--primary);
+  color: #1d4ed8;
 }
 
 .footer-bottom {
-  padding-top: 20px;
+  padding-top: 18px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.78rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.77rem;
   color: var(--text-muted);
+}
+
+.floating-wa-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 850;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+  font-size: 1.45rem;
+  transition: var(--transition);
+}
+
+.floating-wa-btn:hover {
+  transform: scale(1.07);
+  background: #15803d;
 }
