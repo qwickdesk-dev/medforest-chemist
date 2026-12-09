@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Blog, Contact Us & Legal Compliance | MedForest Chemist Nanded</title>
+  <meta name="description" content="Read pharmacist health awareness guides, contact MedForest Chemist & Lifestyle in Nanded, and review our Terms, Conditions & Drugs and Cosmetics Act compliance policies." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/storefront.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .blog-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .blog-cover {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+    }
+    .blog-body {
+      padding: 20px;
+    }
+    .legal-block {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .legal-block h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .legal-block p,
+    .legal-block li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .legal-block ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Store Status & Regulatory Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="live-status-pill">
+        <span class="pulse-dot"></span>
+        <span id="storeLiveStatusText">Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra</span>
+      </div>
+      <div class="top-utility-links">
+        <span class="hide-mobile">Licensed Retail Pharmacy • Patient Safety First</span>
+        <a href="admin/index.html" class="font-bold">Staff & Owner Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Storefront Header -->
+  <header class="site-header">
+    <div class="container header-main-row">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">MedForest</span>
+          <span class="brand-tagline">Chemist & Lifestyle</span>
+        </div>
+      </a>
+
+      <div class="location-pill">
+        <span>📍</span>
+        <div>
+          <div class="location-pill-title">Nanded City (431601–06)</div>
+          <div class="location-pill-sub">Local Delivery & Store Pickup</div>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <input
+          type="text"
+          id="blogSearchInput"
+          placeholder="Search wellness, derma, diabetic care, baby needs..."
+          autocomplete="off"
+        />
+        <button type="button" id="blogSearchBtn" class="header-search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="cx/cart-checkout.html" class="cart-btn-wrap">
+          <span>🛒</span>
+          <span class="hide-mobile">Cart</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </a>
+        <a href="cx/dashboard.html" class="btn btn-primary btn-sm" id="headerCxBtn">
+          Nanded CX Login
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Strip -->
+    <nav class="header-nav-strip">
+      <div class="container">
+        <div class="nav-links-list">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item">Wellness & Store <span class="nav-new-tag">New</span></a>
+          <a href="promotions.html" class="nav-link-item">Promotions & Coupons</a>
+          <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
+          <a href="opportunities.html" class="nav-link-item">Franchise & Opportunities</a>
+          <a href="about.html" class="nav-link-item">About Us</a>
+          <a href="blog-legal.html" class="nav-link-item active">Health Blog & Legal</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Top Banner -->
+  <section style="background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-bottom:1px solid var(--border-color); padding:32px 0;">
+    <div class="container">
+      <span class="section-kicker">Patient Education & Governance</span>
+      <h1 class="section-title">Health Awareness Blog, Nanded Contact & Legal Compliance</h1>
+      <p class="section-subtitle">
+        Verified pharmacist guidance for safe medication use, direct store contact, and statutory pharmacy terms.
+      </p>
+      <div class="hero-cta-row mt-3">
+        <a href="#health-blog" class="btn btn-primary btn-sm">Health Articles</a>
+        <a href="#contact-us" class="btn btn-outline btn-sm">Contact Nanded Store</a>
+        <a href="#terms" class="btn btn-outline btn-sm">Terms & Conditions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PHARMACIST HEALTH & WELLNESS BLOG -->
+  <section class="section-pad" id="health-blog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Pharmacist Desk</span>
+          <h2 class="section-title">Health & Medication Awareness Guides</h2>
+          <p class="section-subtitle">Practical healthcare advice curated for Nanded families.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="blogArticlesGrid">
+        <!-- Populated via script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CONTACT US & NANDED STORE DESK -->
+  <section class="section-pad" id="contact-us" style="background:#ffffff; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div class="container grid-2" style="align-items:start; gap:28px;">
+      <div>
+        <span class="section-kicker">Reach Out</span>
+        <h2 class="section-title">Contact MedForest Chemist & Lifestyle</h2>
+        <p class="section-subtitle mt-1">
+          Have a question about medicine availability, cold-chain storage, chronic refill reminders, or store timings in Nanded? Connect with us directly.
+        </p>
+
+        <div class="card mt-3" style="background:var(--bg-page);">
+          <h3 style="font-size:1rem; font-weight:800;">Nanded Flagship Store Details</h3>
+          <ul class="footer-links mt-2" style="font-size:0.86rem; color:var(--text-secondary);">
+            <li><strong>Proprietor:</strong> SAINATH GAIKWAD</li>
+            <li><strong>Service Jurisdiction:</strong> Nanded City Limits (Pincodes 431601 – 431606), Maharashtra</li>
+            <li><strong>Store Hours:</strong> 8:30 AM – 11:00 PM (Open All 7 Days)</li>
+            <li><strong>Phone & WhatsApp Rx Desk:</strong> +91 77670 43135</li>
+            <li><strong>Official Email:</strong> medforestchemist@gmail.com</li>
+          </ul>
+          <div class="hero-cta-row mt-3">
+            <button type="button" id="contactWaDirectBtn" class="btn btn-whatsapp btn-sm">
+              💬 Chat on WhatsApp
+            </button>
+            <a href="tel:+917767043135" class="btn btn-outline btn-sm">
+              📞 Call +91 77670 43135
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Message / Feedback Form -->
+      <div class="card">
+        <h3 style="font-size:1.1rem; font-weight:800;">Send a Message or Feedback</h3>
+        <p class="text-muted mt-1" style="font-size:0.8rem; margin-bottom:14px;">
+          Your message goes directly to our Nanded admin desk.
+        </p>
+
+        <form id="contactMessageForm">
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="msgSenderName">Your Name</label>
+              <input type="text" id="msgSenderName" class="form-control" required placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="msgSenderPhone">Mobile Number</label>
+              <input type="tel" id="msgSenderPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="msgSubject">Topic</label>
+            <select id="msgSubject" class="form-control">
+              <option value="Medicine / Product Inquiry">Medicine / Product Inquiry</option>
+              <option value="Monthly Refill Support">Monthly Refill Support</option>
+              <option value="Order / Delivery Assistance">Order / Delivery Assistance</option>
+              <option value="Customer Feedback">Customer Feedback</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="msgContent">Message</label>
+            <textarea id="msgContent" class="form-control" rows="3" required placeholder="Write your query or feedback..."></textarea>
+          </div>
+
+          <button type="submit" id="msgSubmitBtn" class="btn btn-primary btn-block">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TERMS, CONDITIONS & PHARMACY COMPLIANCE -->
+  <section class="section-pad" id="terms">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Statutory Policy</span>
+          <h2 class="section-title">Terms, Conditions & Regulatory Compliance</h2>
+          <p class="section-subtitle">Last Updated: 2026 • Applicable to MedForest Chemist & Lifestyle Website and Nanded Customer Portal.</p>
+        </div>
+      </div>
+
+      <div class="legal-block">
+        <h3>1. Drugs & Cosmetics Act Compliance (Prescription Medicines)</h3>
+        <p>
+          MedForest Chemist & Lifestyle operates as a licensed retail pharmacy in Nanded, Maharashtra. In strict compliance with the <strong>Drugs and Cosmetics Act, 1940</strong> and <strong>Drugs and Cosmetics Rules, 1945</strong>:
+        </p>
+        <ul>
+          <li>Schedule H, Schedule H1, and Schedule X prescription drugs are strictly dispensed only after physical or digital verification of a valid, dated prescription issued by a Registered Medical Practitioner (RMP).</li>
+          <li>Uploading a prescription on our Customer Portal or WhatsApp constitutes an inquiry for availability and pharmacist review—not an automatic sale. Our dispensing pharmacist reserves the right to <strong>Decline</strong> any order if the prescription is incomplete, expired, illegible, or lacks doctor registration details.</li>
+          <li>No habit-forming or restricted psychotropic medications are sold without original physical prescription verification at the counter.</li>
+        </ul>
+      </div>
+
+      <div class="legal-block">
+        <h3>2. Nanded Service Area & Doorstep Fulfillment</h3>
+        <p>
+          Online order fulfillment and local delivery via the MedForest Customer Portal are restricted exclusively to valid residential and commercial addresses within <strong>Nanded city limits (Pincodes 431601, 431602, 431603, 431604, 431605, and 431606)</strong>. Orders placed with pincodes outside Nanded are automatically blocked or declined.
+        </p>
+      </div>
+
+      <div class="legal-block">
+        <h3>3. Cold-Chain, Returns & Refund Policy</h3>
+        <ul>
+          <li><strong>Non-Returnable Items:</strong> For patient safety and hygiene, temperature-sensitive items (insulin, vaccines, biologics, eye/ear drops), opened medicine strips, surgical consumables, and infant nutrition packs cannot be returned or exchanged once dispensed.</li>
+          <li><strong>Eligible Returns:</strong> Unopened, intact OTC/wellness items in original packaging may be exchanged within 48 hours of purchase against the original computerized GST bill.</li>
+        </ul>
+      </div>
+
+      <div class="legal-block">
+        <h3>4. Customer Data, Google Login & Prescription Privacy</h3>
+        <p>
+          Customer account details obtained via Google Sign-In (name, email, Nanded delivery address) and uploaded prescription images are used solely for pharmacist verification, computerized GST billing, and requested monthly refill alerts. MedForest Chemist & Lifestyle never sells or shares patient medical records with third-party advertisers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleReaderModal">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-emerald" id="modalArticleTag">Health Guide</span>
+          <h3 class="modal-title mt-1" id="modalArticleTitle">Article Title</h3>
+        </div>
+        <button type="button" id="closeArticleModalBtn" class="btn btn-outline btn-sm">✕ Close</button>
+      </div>
+      <div id="modalArticleBody" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.75;"></div>
+      <div class="mt-4" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:14px;">
+        <span class="text-muted" style="font-size:0.76rem;">Reviewed by MedForest Pharmacist Desk, Nanded</span>
+        <button type="button" id="modalAskPharmacistBtn" class="btn btn-whatsapp btn-sm">Ask Pharmacist on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Mega Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo">
+            <div class="brand-mark">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">MedForest</span>
+              <span class="brand-tagline">Chemist & Lifestyle</span>
+            </div>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.83rem; line-height:1.6;">
+            Organized retail pharmacy & wellness store in Nanded, Maharashtra. Managed by <strong>SAINATH GAIKWAD</strong> with strict cold-chain storage and ethical pharmacist verification.
+          </p>
+          <p class="mt-2 font-bold" style="font-size:0.82rem; color:var(--primary);">
+            📞 +91 77670 43135 | ✉️ medforestchemist@gmail.com
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store & Services</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Wellness & OTC Catalog</a></li>
+            <li><a href="promotions.html">Active Offers & Coupons</a></li>
+            <li><a href="cx/dashboard.html">Nanded Customer Login</a></li>
+            <li><a href="cx/regular-meds.html">Regular Route Medicines</a></li>
+            <li><a href="cx/refer-earn.html">Refer & Earn Program</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Corporate & Portals</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About MedForest & Leadership</a></li>
+            <li><a href="opportunities.html">Franchise & Vendor Inquiry</a></li>
+            <li><a href="blog-legal.html">Health Awareness Blog</a></li>
+            <li><a href="blog-legal.html#terms">Terms, Conditions & Compliance</a></li>
+            <li><a href="admin/index.html">Staff HR & Owner Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Regulatory & Compliance</h4>
+          <p class="text-muted" style="font-size:0.79rem; line-height:1.6;">
+            In compliance with the Drugs and Cosmetics Act, 1940 & Rules, 1945, prescription medications (Schedule H, H1, and X) are dispensed exclusively against a valid prescription from a Registered Medical Practitioner within Nanded city limits.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MedForest Chemist & Lifestyle, Nanded. Proprietor: SAINATH GAIKWAD.</span>
+        <span>Designed & Engineered by <strong>QwickDesk Solutions</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Order or Send Prescription on WhatsApp">
+    💬
+  </button>
+
+  <!-- Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav storefront-only">
+    <a href="index.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="products.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">💊</span>
+      <span>Store</span>
+    </a>
+    <a href="promotions.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏷️</span>
+      <span>Offers</span>
+    </a>
+    <a href="cx/cart-checkout.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🛒</span>
+      <span>Cart</span>
+      <span class="mobile-bottom-badge" data-cart-count>0</span>
+    </a>
+    <a href="cx/dashboard.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">👤</span>
+      <span>Account</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    import { addRecord, watchAuth } from "./js/firebase-core.js";
+    import { openWhatsAppChat, showToast } from "./js/app-utils.js";
+
+    const HEALTH_ARTICLES = [
+      {
+        id: "art-1",
+        tag: "Medication Safety",
+        title: "Why Completing Your Full Prescribed Antibiotic Course Is Essential",
+        summary: "Stopping antibiotics as soon as fever subsides can trigger antibiotic resistance and relapse.",
+        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80",
+        content: `
+          <p>When a doctor prescribes an antibiotic for 5 or 7 days, symptoms often improve within the first 48 hours. However, stopping the medicine early leaves stronger bacteria alive in the body.</p>
+          <p class="mt-2"><strong>Key Pharmacist Guidelines:</strong></p>
+          <ul style="padding-left:18px; margin-top:8px;">
+            <li>Always complete the exact number of days written on your prescription.</li>
+            <li>Maintain consistent intervals (e.g., every 8 or 12 hours) to keep steady blood levels.</li>
+            <li>Never reuse leftover antibiotics or share them with family members without medical consultation.</li>
+          </ul>
+        `
+      },
+      {
+        id: "art-2",
+        tag: "Cold-Chain Care",
+        title: "Proper Home Storage for Insulin & Eye Drops in Nanded Summers",
+        summary: "High daytime temperatures in Marathwada can reduce potency if temperature-sensitive medicines are left outside.",
+        image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80",
+        content: `
+          <p>Biologics, insulin vials/pens, and certain reconstituted suspensions lose effectiveness if exposed to temperatures above 25°C–30°C.</p>
+          <p class="mt-2"><strong>Best Practices at Home:</strong></p>
+          <ul style="padding-left:18px; margin-top:8px;">
+            <li>Store unopened insulin pens/vials in the refrigerator door compartment between <strong>2°C and 8°C</strong>—never inside the freezer.</li>
+            <li>Discard opened eye drops after 28 days unless specified otherwise on the pack.</li>
+            <li>Always carry insulin in an insulated cool pouch during travel.</li>
+          </ul>
+        `
+      },
+      {
+        id: "art-3",
+        tag: "Home Diagnostics",
+        title: "5 Rules for Accurate Digital Blood Pressure Readings at Home",
+        summary: "Avoid false high readings by following standardized posture and resting rules before checking BP.",
+        image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=700&q=80",
+        content: `
+          <p>Home blood pressure monitoring is one of the best habits for cardiac wellness, provided the cuff and posture are positioned properly.</p>
+          <p class="mt-2"><strong>Checklist Before Pressing Start:</strong></p>
+          <ul style="padding-left:18px; margin-top:8px;">
+            <li>Sit quietly with back supported and feet flat on the floor for at least 5 minutes.</li>
+            <li>Rest your arm on a table so the cuff stays aligned with heart level.</li>
+            <li>Avoid tea, coffee, or brisk walking for 30 minutes prior to measurement.</li>
+          </ul>
+        `
+      }
+    ];
+
+    watchAuth((user) => {
+      if (user) {
+        document.getElementById("headerCxBtn").textContent = "My CX Account";
+      }
+    });
+
+    // Render Health Blog Cards
+    const blogGrid = document.getElementById("blogArticlesGrid");
+    blogGrid.innerHTML = HEALTH_ARTICLES.map((art) => `
+      <article class="blog-card">
+        <div>
+          <img src="${art.image}" alt="${art.title}" class="blog-cover" loading="lazy" />
+          <div class="blog-body">
+            <span class="badge badge-emerald">${art.tag}</span>
+            <h3 style="font-size:1.05rem; font-weight:800; margin-top:10px; line-height:1.35;">${art.title}</h3>
+            <p class="text-muted mt-1" style="font-size:0.82rem; line-height:1.55;">${art.summary}</p>
+          </div>
+        </div>
+        <div style="padding:0 20px 20px;">
+          <button type="button" class="btn btn-outline btn-sm" data-read-article="${art.id}">
+            Read Full Guide →
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+    const modal = document.getElementById("articleReaderModal");
+    blogGrid.querySelectorAll("[data-read-article]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const art = HEALTH_ARTICLES.find((a) => a.id === btn.dataset.readArticle);
+        if (!art) return;
+        document.getElementById("modalArticleTag").textContent = art.tag;
+        document.getElementById("modalArticleTitle").textContent = art.title;
+        document.getElementById("modalArticleBody").innerHTML = art.content;
+        modal.classList.add("active");
+      });
+    });
+
+    document.getElementById("closeArticleModalBtn").addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+
+    document.getElementById("modalAskPharmacistBtn").addEventListener("click", () => {
+      openWhatsAppChat("Hello MedForest Pharmacist Nanded, I have a question regarding medication usage.");
+    });
+
+    // Contact Message Submit to Firestore
+    document.getElementById("contactMessageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("msgSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      const payload = {
+        type: "Customer Contact - " + document.getElementById("msgSubject").value,
+        name: document.getElementById("msgSenderName").value.trim(),
+        phone: document.getElementById("msgSenderPhone").value.trim(),
+        area: "Nanded",
+        details: document.getElementById("msgContent").value.trim(),
+        status: "new"
+      };
+
+      try {
+        await addRecord("opportunities", payload);
+        showToast("Message sent to MedForest Nanded desk!", "success");
+        e.target.reset();
+      } catch (err) {
+        showToast("Could not save message. Opening WhatsApp...", "error");
+        openWhatsAppChat(`*Contact Inquiry*\nName: ${payload.name}\nPhone: ${payload.phone}\nMessage: ${payload.details}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+      }
+    });
+
+    document.getElementById("contactWaDirectBtn").addEventListener("click", () => openWhatsAppChat());
+    document.getElementById("blogSearchBtn").addEventListener("click", () => {
+      window.location.href = "products.html";
+    });
+    document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+  </script>
+</body>
+</html>
