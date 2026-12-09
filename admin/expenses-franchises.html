@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Expenses, Franchises & Leads ERP | MedForest Owner Admin</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .ops-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .ops-tab-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .ops-tab-btn.active,
+    .ops-tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Owner Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Owner ERP</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Owner Authentication Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Sign in with the Founder account to manage shop expenses, upcoming franchises, and partnership leads.
+      </p>
+      <a href="index.html" class="btn btn-primary btn-lg btn-block mt-3">Go to Admin Login →</a>
+    </div>
+  </div>
+
+  <!-- Authenticated Owner ERP Shell -->
+  <div id="adminPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
+
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link">
+            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link active">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+            <span class="sidebar-badge" id="navNewLeadsBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Shop Expenses, Franchises & Inbound Leads</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <input type="month" id="expMonthPicker" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;" />
+          <div class="user-chip">
+            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- 3-Tab Operations Switcher -->
+        <div class="ops-tabs-bar" id="opsTabsBar">
+          <button type="button" class="ops-tab-btn active" data-opstab="expenses">💰 Shop Overhead Expenses</button>
+          <button type="button" class="ops-tab-btn" data-opstab="franchises">🏪 Upcoming Franchise Locations</button>
+          <button type="button" class="ops-tab-btn" data-opstab="leads">📩 Partnership & Job Leads (<span id="tabLeadsCount">0</span>)</button>
+        </div>
+
+        <!-- TAB 1: SHOP OVERHEAD EXPENSES LEDGER -->
+        <section class="ops-panel" id="opsPanel-expenses">
+          <div class="kpi-grid">
+            <div class="kpi-card danger">
+              <div class="kpi-label">Selected Month Shop Expenses</div>
+              <div class="kpi-value" id="kpiMonthShopExp">₹0</div>
+              <div class="kpi-sub" id="kpiMonthExpCount">0 bill(s) recorded</div>
+            </div>
+            <div class="kpi-card slate">
+              <div class="kpi-label">Wholesale Stock & Distributor Bills</div>
+              <div class="kpi-value" id="kpiStockBillsTotal">₹0</div>
+              <div class="kpi-sub">Inventory purchase invoices</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">Rent, Cold-Chain Power & Ops</div>
+              <div class="kpi-value" id="kpiFixedOpsTotal">₹0</div>
+              <div class="kpi-sub">Store overhead & utilities</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">All-Time Recorded Expenses</div>
+              <div class="kpi-value" id="kpiAllTimeExp">₹0</div>
+              <div class="kpi-sub">Synced with Command Center</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <!-- Log New Shop Expense Card -->
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-emerald">Accounting & GST Ledger</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Record Shop Overhead / Stock Expense</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Log distributor purchase bills, shop rent, cold-chain electricity, packaging, or license renewals.
+              </p>
+
+              <form id="addShopExpenseForm">
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="expCategory">Expense Category</label>
+                    <select id="expCategory" class="form-control" required>
+                      <option value="Wholesale Stock & Distributor Invoice">Wholesale Stock & Distributor Invoice</option>
+                      <option value="Shop Rent & Property Maintenance">Shop Rent & Property Maintenance</option>
+                      <option value="Electricity & Cold-Chain Refrigeration">Electricity & Cold-Chain Refrigeration</option>
+                      <option value="Packaging, Carry Bags & Printing">Packaging, Carry Bags & Printing</option>
+                      <option value="Software, Internet & POS">Software, Internet & POS</option>
+                      <option value="Drug License, GST & Compliance Fee">Drug License, GST & Compliance Fee</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="expDate">Billing Date</label>
+                    <input type="date" id="expDate" class="form-control" required />
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="expAmount">Total Amount (₹ INR)</label>
+                    <input type="number" id="expAmount" class="form-control" min="1" step="1" required placeholder="e.g., 18500" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="expVendorName">Vendor / Payee Name</label>
+                    <input type="text" id="expVendorName" class="form-control" required placeholder="e.g., Nanded Pharma Distributors / MSEDCL" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="expNotes">Invoice Number / Payment Mode Note</label>
+                  <input type="text" id="expNotes" class="form-control" placeholder="e.g., Inv #INV-4092 • Paid via UPI / NEFT" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="expReceiptFile">Upload Invoice / Bill Photo (Cloudinary - Optional)</label>
+                  <input type="file" id="expReceiptFile" class="form-control" accept="image/*" />
+                </div>
+
+                <button type="submit" id="saveShopExpBtn" class="btn btn-primary btn-block">
+                  Save Expense to Store Ledger →
+                </button>
+              </form>
+            </div>
+
+            <!-- Recorded Shop Expenses Table -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="font-size:1.08rem; font-weight:800;">Shop Expense Ledger</h2>
+                <span class="badge badge-slate" id="expMonthBadge">Month: --</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date & Payee</th>
+                      <th>Category</th>
+                      <th>Amount</th>
+                      <th>Bill</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="shopExpensesTableBody">
+                    <tr><td colspan="5" class="text-muted" style="text-align:center;">No shop expenses recorded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: UPCOMING MEDFOREST FRANCHISE HUBS CMS -->
+        <section class="ops-panel hidden" id="opsPanel-franchises">
+          <div class="grid-2" style="align-items:start; gap:24px;">
+            <div class="card" style="border-color:var(--primary-border);">
+              <span class="badge badge-emerald">Public Opportunities Sync</span>
+              <h2 style="font-size:1.1rem; font-weight:800; margin-top:8px;">Publish Upcoming Franchise Hub</h2>
+              <p class="text-muted mt-1" style="font-size:0.79rem; margin-bottom:14px;">
+                Locations added here appear live on the public <strong>Franchise & Opportunities</strong> page to attract Nanded partners and landlords.
+              </p>
+
+              <form id="addFranchiseForm">
+                <div class="form-group">
+                  <label class="form-label" for="frLocationName">Proposed Branch / Corridor Name</label>
+                  <input type="text" id="frLocationName" class="form-control" required placeholder="e.g., Taroda Naka Main Road Hub" />
+                </div>
+
+                <div class="grid-2" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="frPincode">Area Pincode</label>
+                    <input type="text" id="frPincode" class="form-control" required placeholder="e.g., 431605" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="frStatus">Expansion Status</label>
+                    <select id="frStatus" class="form-control">
+                      <option value="Franchise Open">Franchise Open</option>
+                      <option value="Inviting Applications">Inviting Applications</option>
+                      <option value="Coming Soon">Coming Soon</option>
+                      <option value="Shop Space Wanted">Shop Space Wanted</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="frNotes">Requirement / Opportunity Highlights</label>
+                  <textarea
+                    id="frNotes"
+                    class="form-control"
+                    rows="2"
+                    required
+                    placeholder="e.g., Looking for 400+ sq.ft. ground floor retail space or D.Pharm/B.Pharm franchise partner..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" id="saveFranchiseBtn" class="btn btn-primary btn-block">
+                  Publish Franchise Location →
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">Active Franchise Expansion Hubs</h2>
+              <div id="adminFranchisesList">
+                <p class="text-muted" style="font-size:0.84rem;">No custom franchise hubs added yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: INBOUND FRANCHISE, VENDOR, LANDLORD & JOB LEADS -->
+        <section class="ops-panel hidden" id="opsPanel-leads">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.1rem; font-weight:800;">Inbound Partnership, Vendor, Property & Career Applications</h2>
+                <p class="text-muted" style="font-size:0.79rem;">
+                  Submitted directly from the public Franchise & Opportunities and Contact pages.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Applicant & Contact</th>
+                    <th>Category & Area</th>
+                    <th>Details / Qualification</th>
+                    <th>Status & Follow-Up</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeadsTableBody">
+                  <tr><td colspan="4" class="text-muted" style="text-align:center;">No inquiries received yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      deleteRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      updateRecord,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let allExpenses = [];
+    let allFranchises = [];
+    let allLeads = [];
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+    const expMonthPicker = document.getElementById("expMonthPicker");
+    expMonthPicker.value = currentMonthKey();
+    document.getElementById("expDate").value = todayISO();
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    // Operations Tab Switcher
+    document.querySelectorAll("#opsTabsBar .ops-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#opsTabsBar .ops-tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".ops-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(`opsPanel-${btn.dataset.opstab}`)?.classList.remove("hidden");
+      });
+    });
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo || roleInfo.role !== "admin") {
+        window.location.href = roleInfo?.role === "staff" ? "../staff/dashboard.html" : "index.html";
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      listenCollection("shop_expenses", (items) => {
+        allExpenses = items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        renderExpensesView();
+      });
+
+      listenCollection("franchises", (items) => {
+        allFranchises = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderFranchisesList();
+      });
+
+      listenCollection("opportunities", (items) => {
+        allLeads = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const newCount = allLeads.filter((l) => (l.status || "new") === "new").length;
+        document.getElementById("navNewLeadsBadge").textContent = newCount;
+        document.getElementById("tabLeadsCount").textContent = newCount;
+        renderLeadsTable();
+      });
+    });
+
+    expMonthPicker.addEventListener("change", renderExpensesView);
+
+    // 1. RENDER SHOP OVERHEAD EXPENSES
+    function renderExpensesView() {
+      const month = expMonthPicker.value || currentMonthKey();
+      document.getElementById("expMonthBadge").textContent = `Filter: ${month}`;
+
+      const monthItems = allExpenses.filter((e) => (e.date || "").startsWith(month));
+      const monthTotal = monthItems.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const stockTotal = monthItems
+        .filter((e) => (e.category || "").includes("Wholesale Stock"))
+        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const fixedOpsTotal = monthTotal - stockTotal;
+      const allTimeTotal = allExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+      document.getElementById("kpiMonthShopExp").textContent = formatINR(monthTotal);
+      document.getElementById("kpiMonthExpCount").textContent = `${monthItems.length} bill(s) in ${month}`;
+      document.getElementById("kpiStockBillsTotal").textContent = formatINR(stockTotal);
+      document.getElementById("kpiFixedOpsTotal").textContent = formatINR(fixedOpsTotal);
+      document.getElementById("kpiAllTimeExp").textContent = formatINR(allTimeTotal);
+
+      const tbody = document.getElementById("shopExpensesTableBody");
+      if (monthItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-muted" style="text-align:center;">No expenses recorded for ${month}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = monthItems.map((e) => `
+        <tr>
+          <td>
+            <div class="font-bold">${e.vendorName || "Store Payee"}</div>
+            <div class="text-muted" style="font-size:0.74rem;">${formatReadableDate(e.date)} ${e.notes ? `• ${e.notes}` : ""}</div>
+          </td>
+          <td><span class="badge badge-slate">${e.category}</span></td>
+          <td class="font-extrabold" style="color:var(--danger);">${formatINR(e.amount)}</td>
+          <td>
+            ${
+              e.receiptUrl
+                ? `<a href="${e.receiptUrl}" target="_blank" class="btn btn-outline btn-sm">Bill ↗</a>`
+                : `<span class="text-muted" style="font-size:0.74rem;">—</span>`
+            }
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger btn-sm" data-del-exp="${e.id}" title="Delete Entry">✕</button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-del-exp]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("shop_expenses", btn.dataset.delExp);
+          showToast("Expense entry deleted.", "success");
+        });
+      });
+    }
+
+    document.getElementById("addShopExpenseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveShopExpBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving Expense...";
+
+      try {
+        let receiptUrl = "";
+        const file = document.getElementById("expReceiptFile").files[0];
+        if (file) {
+          btn.textContent = "Uploading Invoice to Cloudinary...";
+          receiptUrl = await uploadToCloudinary(file, "shop_expenses");
+        }
+
+        const dateVal = document.getElementById("expDate").value;
+        await addRecord("shop_expenses", {
+          category: document.getElementById("expCategory").value,
+          date: dateVal,
+          monthKey: (dateVal || currentMonthKey()).slice(0, 7),
+          amount: Number(document.getElementById("expAmount").value),
+          vendorName: document.getElementById("expVendorName").value.trim(),
+          notes: document.getElementById("expNotes").value.trim(),
+          receiptUrl
+        });
+
+        showToast("Shop expense recorded in ERP ledger!", "success");
+        e.target.reset();
+        document.getElementById("expDate").value = todayISO();
+      } catch (err) {
+        showToast(err.message || "Could not save expense.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Expense to Store Ledger →";
+      }
+    });
+
+    // 2. RENDER UPCOMING FRANCHISE LOCATIONS
+    function renderFranchisesList() {
+      const box = document.getElementById("adminFranchisesList");
+      if (allFranchises.length === 0) {
+        box.innerHTML = `<p class="text-muted" style="font-size:0.84rem;">No custom franchise locations published yet.</p>`;
+        return;
+      }
+
+      box.innerHTML = allFranchises.map((f) => `
+        <div class="card-flat" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.95rem;">📍 ${f.locationName}</strong>
+              <span class="badge badge-emerald">${f.status}</span>
+            </div>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">Pincode: <strong>${f.pincode}</strong> • ${f.notes || ""}</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" data-del-fr="${f.id}">Remove</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-del-fr]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("franchises", btn.dataset.delFr);
+          showToast("Franchise location removed.", "success");
+        });
+      });
+    }
+
+    document.getElementById("addFranchiseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveFranchiseBtn");
+      btn.disabled = true;
+
+      try {
+        await addRecord("franchises", {
+          locationName: document.getElementById("frLocationName").value.trim(),
+          pincode: document.getElementById("frPincode").value.trim(),
+          status: document.getElementById("frStatus").value,
+          notes: document.getElementById("frNotes").value.trim()
+        });
+        showToast("Franchise location published to Opportunities page!", "success");
+        e.target.reset();
+      } catch (err) {
+        showToast(err.message || "Could not publish location.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // 3. RENDER INBOUND PARTNERSHIP & CAREER LEADS
+    function renderLeadsTable() {
+      const tbody = document.getElementById("adminLeadsTableBody");
+      if (allLeads.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No partnership or career inquiries received yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allLeads.map((l) => {
+        const st = l.status || "new";
+        const badge = st === "contacted" ? "badge-emerald" : "badge-amber";
+        return `
+          <tr>
+            <td>
+              <div class="font-bold">${l.name}</div>
+              <div class="text-muted" style="font-size:0.75rem;">📞 ${l.phone} ${l.email ? `• ${l.email}` : ""}</div>
+              <div class="text-muted" style="font-size:0.72rem;">${formatReadableDate(l.createdAt)}</div>
+            </td>
+            <td>
+              <span class="badge badge-slate">${l.type}</span>
+              <div class="font-bold mt-1" style="font-size:0.78rem;">📍 ${l.area || "Nanded"}</div>
+            </td>
+            <td style="font-size:0.8rem; max-width:280px;">${l.details || "-"}</td>
+            <td>
+              <span class="badge ${badge}">${st.toUpperCase()}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                <button type="button" class="btn btn-whatsapp btn-sm" data-wa-lead="${l.id}">💬 WhatsApp</button>
+                ${
+                  st === "new"
+                    ? `<button type="button" class="btn btn-outline btn-sm" data-mark-contacted="${l.id}">Mark Contacted</button>`
+                    : ""
+                }
+                <button type="button" class="btn btn-danger btn-sm" data-del-lead="${l.id}">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-wa-lead]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lead = allLeads.find((x) => x.id === btn.dataset.waLead);
+          if (!lead) return;
+          const clean = String(lead.phone || "").replace(/\D/g, "");
+          const phone = clean.length === 10 ? "91" + clean : clean;
+          const text = encodeURIComponent(
+            `Hello ${lead.name},\nThank you for connecting with *MedForest Chemist & Lifestyle, Nanded* regarding *${lead.type}* (${lead.area}). How may we assist you further?`
+          );
+          window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+        });
+      });
+
+      tbody.querySelectorAll("[data-mark-contacted]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateRecord("opportunities", btn.dataset.markContacted, { status: "contacted" });
+          showToast("Lead marked as contacted!", "success");
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-lead]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteRecord("opportunities", btn.dataset.delLead);
+          showToast("Inquiry deleted.", "success");
+        });
+      });
+    }
+  </script>
+</body>
+</html>
