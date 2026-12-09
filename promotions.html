@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promotions, Wellness Offers & Coupons | MedForest Chemist Nanded</title>
+  <meta name="description" content="Explore active store promotions, wellness discounts, and Nanded coupon codes at MedForest Chemist & Lifestyle." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/storefront.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Store Status & Regulatory Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="live-status-pill">
+        <span class="pulse-dot"></span>
+        <span id="storeLiveStatusText">Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra</span>
+      </div>
+      <div class="top-utility-links">
+        <span class="hide-mobile">Store-Wide Wellness & Care Savings</span>
+        <a href="admin/index.html" class="font-bold">Staff & Owner Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Storefront Header -->
+  <header class="site-header">
+    <div class="container header-main-row">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">MedForest</span>
+          <span class="brand-tagline">Chemist & Lifestyle</span>
+        </div>
+      </a>
+
+      <div class="location-pill">
+        <span>📍</span>
+        <div>
+          <div class="location-pill-title">Nanded City (431601–06)</div>
+          <div class="location-pill-sub">Local Delivery & Store Pickup</div>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <input
+          type="text"
+          id="promoSearchInput"
+          placeholder="Search offers, coupons, or wellness categories..."
+          autocomplete="off"
+        />
+        <button type="button" class="header-search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="cx/cart-checkout.html" class="cart-btn-wrap">
+          <span>🛒</span>
+          <span class="hide-mobile">Cart</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </a>
+        <a href="cx/dashboard.html" class="btn btn-primary btn-sm" id="headerCxBtn">
+          Nanded CX Login
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Strip -->
+    <nav class="header-nav-strip">
+      <div class="container">
+        <div class="nav-links-list">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item">Wellness & Store <span class="nav-new-tag">New</span></a>
+          <a href="promotions.html" class="nav-link-item active">Promotions & Coupons</a>
+          <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
+          <a href="opportunities.html" class="nav-link-item">Franchise & Opportunities</a>
+          <a href="about.html" class="nav-link-item">About Us</a>
+          <a href="blog-legal.html" class="nav-link-item">Health Blog & Legal</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Promotions Page Header -->
+  <section style="background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-bottom:1px solid var(--border-color); padding:32px 0;">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+        <div>
+          <span class="section-kicker">MedForest Nanded Rewards</span>
+          <h1 class="section-title">Active Store Promotions & Discount Coupons</h1>
+          <p class="section-subtitle">
+            Copy any active coupon code below and apply it at checkout in your Nanded Customer Cart.
+          </p>
+        </div>
+        <a href="cx/cart-checkout.html" class="btn btn-primary">
+          Go to Cart & Apply Coupon →
+        </a>
+      </div>
+
+      <!-- Offer Category Pills -->
+      <div class="category-pills-bar mt-3" id="promoCategoryPills">
+        <button type="button" class="cat-pill active" data-tag="ALL">All Offers</button>
+        <button type="button" class="cat-pill" data-tag="Wellness Offer">Wellness & Derma</button>
+        <button type="button" class="cat-pill" data-tag="Nanded Care">Chronic & Refill Care</button>
+        <button type="button" class="cat-pill" data-tag="Baby & Nutrition">Baby & Nutrition</button>
+        <button type="button" class="cat-pill" data-tag="Devices & Ortho">Health Devices</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Promotional Banners Grid (Cloudinary + Firestore) -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Featured Campaigns</span>
+          <h2 class="section-title">Store Promotional Banners</h2>
+          <p class="section-subtitle">Updated live by MedForest Nanded management.</p>
+        </div>
+        <button type="button" id="promoWaInquireBtn" class="btn btn-whatsapp btn-sm">
+          Ask About Today's Store Deals
+        </button>
+      </div>
+
+      <div class="grid-3" id="allPromotionsGrid">
+        <!-- Populated dynamically from Firestore -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Copyable Coupon Codes Section -->
+  <section class="section-pad" style="background:#ffffff; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" style="background:var(--bg-amber-tint); color:#b45309;">Instant Cart Savings</span>
+          <h2 class="section-title">Valid Nanded Coupon Codes</h2>
+          <p class="section-subtitle">Click "Copy Code" and paste during cart checkout in the Customer Portal.</p>
+        </div>
+        <a href="cx/refer-earn.html" class="btn btn-outline btn-sm">Earn Extra Referral Credits →</a>
+      </div>
+
+      <div class="grid-3" id="couponsListGrid">
+        <!-- Populated dynamically from Firestore -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Note Banner -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="card-flat" style="background:var(--bg-page);">
+        <h3 style="font-size:0.95rem; font-weight:800; color:var(--text-main);">Promotional Terms & Statutory Compliance</h3>
+        <p class="text-muted mt-1" style="font-size:0.82rem; line-height:1.6;">
+          1. Promotional discounts and coupon codes apply to eligible OTC, wellness, derma-cosmetic, nutritional, and healthcare device items in accordance with the Drugs and Cosmetics Act, 1940.<br />
+          2. Home delivery and coupon redemptions are valid strictly for Nanded city pincodes (431601 to 431606).<br />
+          3. Only one coupon code may be applied per order.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Mega Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo">
+            <div class="brand-mark">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">MedForest</span>
+              <span class="brand-tagline">Chemist & Lifestyle</span>
+            </div>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.83rem; line-height:1.6;">
+            Organized retail pharmacy & wellness store in Nanded, Maharashtra. Managed by <strong>SAINATH GAIKWAD</strong> with strict cold-chain storage and ethical pharmacist verification.
+          </p>
+          <p class="mt-2 font-bold" style="font-size:0.82rem; color:var(--primary);">
+            📞 +91 77670 43135 | ✉️ medforestchemist@gmail.com
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store & Services</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Wellness & OTC Catalog</a></li>
+            <li><a href="promotions.html">Active Offers & Coupons</a></li>
+            <li><a href="cx/dashboard.html">Nanded Customer Login</a></li>
+            <li><a href="cx/regular-meds.html">Regular Route Medicines</a></li>
+            <li><a href="cx/refer-earn.html">Refer & Earn Program</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Corporate & Portals</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About MedForest & Leadership</a></li>
+            <li><a href="opportunities.html">Franchise & Vendor Inquiry</a></li>
+            <li><a href="blog-legal.html">Health Awareness Blog</a></li>
+            <li><a href="blog-legal.html#terms">Terms, Conditions & Compliance</a></li>
+            <li><a href="admin/index.html">Staff HR & Owner Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Regulatory & Compliance</h4>
+          <p class="text-muted" style="font-size:0.79rem; line-height:1.6;">
+            In compliance with the Drugs and Cosmetics Act, 1940 & Rules, 1945, prescription medications (Schedule H, H1, and X) are dispensed exclusively against a valid prescription from a Registered Medical Practitioner within Nanded city limits.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MedForest Chemist & Lifestyle, Nanded. Proprietor: SAINATH GAIKWAD.</span>
+        <span>Designed & Engineered by <strong>QwickDesk Solutions</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Order or Send Prescription on WhatsApp">
+    💬
+  </button>
+
+  <!-- Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav storefront-only">
+    <a href="index.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="products.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">💊</span>
+      <span>Store</span>
+    </a>
+    <a href="promotions.html" class="mobile-bottom-link active">
+      <span class="mobile-bottom-icon">🏷️</span>
+      <span>Offers</span>
+    </a>
+    <a href="cx/cart-checkout.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🛒</span>
+      <span>Cart</span>
+      <span class="mobile-bottom-badge" data-cart-count>0</span>
+    </a>
+    <a href="cx/dashboard.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">👤</span>
+      <span>Account</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    import { listenCollection, watchAuth } from "./js/firebase-core.js";
+    import { formatINR, openWhatsAppChat, showToast } from "./js/app-utils.js";
+
+    const FALLBACK_PROMOS = [
+      {
+        title: "Flat 15% Off on Derma & Skin Care",
+        description: "Valid on dermatologist-approved sunscreens, face washes & barrier moisturizers at MedForest Nanded.",
+        tag: "Wellness Offer",
+        imageUrl: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
+        linkUrl: "products.html"
+      },
+      {
+        title: "Chronic Care Monthly Refill Savings",
+        description: "Save up to 20% on monthly wellness & diabetic care orders with scheduled refill alerts.",
+        tag: "Nanded Care",
+        imageUrl: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
+        linkUrl: "cx/regular-meds.html"
+      },
+      {
+        title: "Mother & Baby Nutrition Fest",
+        description: "Special value packs on infant care essentials, gentle lotions & nutritional supplements.",
+        tag: "Baby & Nutrition",
+        imageUrl: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80",
+        linkUrl: "products.html"
+      }
+    ];
+
+    const FALLBACK_COUPONS = [
+      {
+        code: "NANDED100",
+        title: "Flat ₹100 Off on First Nanded Order",
+        description: "Applicable on wellness & healthcare cart orders above ₹799.",
+        type: "flat",
+        value: 100,
+        minOrder: 799,
+        active: true
+      },
+      {
+        code: "WELLNESS15",
+        title: "Extra 15% Off on Derma & Nutrition",
+        description: "Save 15% (up to ₹250) on cart orders of ₹999 or more.",
+        type: "percent",
+        value: 15,
+        minOrder: 999,
+        maxDiscount: 250,
+        active: true
+      },
+      {
+        code: "MEDFOREST50",
+        title: "Flat ₹50 Off on Daily Essentials",
+        description: "Valid on all Nanded store pickup & local orders above ₹499.",
+        type: "flat",
+        value: 50,
+        minOrder: 499,
+        active: true
+      }
+    ];
+
+    let allPromos = [];
+    let allCoupons = [];
+    let selectedTag = "ALL";
+    let searchTerm = "";
+
+    watchAuth((user) => {
+      if (user) {
+        document.getElementById("headerCxBtn").textContent = "My CX Account";
+      }
+    });
+
+    function renderPromotions() {
+      const source = allPromos.length > 0 ? allPromos : FALLBACK_PROMOS;
+      const filtered = source.filter((p) => {
+        const matchTag = selectedTag === "ALL" || (p.tag || "") === selectedTag;
+        const q = searchTerm.toLowerCase();
+        const matchQuery =
+          !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q) ||
+          (p.tag || "").toLowerCase().includes(q);
+        return matchTag && matchQuery;
+      });
+
+      const grid = document.getElementById("allPromotionsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">
+          <p class="font-bold">No active promotional banners under this category right now.</p>
+          <p class="text-muted mt-1" style="font-size:0.84rem;">Check our valid coupon codes below or inquire on WhatsApp for daily store offers.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((b) => `
+        <div class="promo-banner-card">
+          ${b.imageUrl ? `<img src="${b.imageUrl}" alt="${b.title}" class="promo-banner-img" loading="lazy" />` : ""}
+          <div class="promo-banner-body">
+            <span class="badge badge-emerald">${b.tag || "Store Offer"}</span>
+            <h3 class="promo-banner-title">${b.title}</h3>
+            <p class="promo-banner-desc">${b.description || ""}</p>
+            <div class="mt-2">
+              <a href="${b.linkUrl && b.linkUrl !== "wa" ? b.linkUrl : "products.html"}" class="btn btn-outline btn-sm">
+                Browse Eligible Items →
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCoupons() {
+      const source = allCoupons.length > 0 ? allCoupons : FALLBACK_COUPONS;
+      const grid = document.getElementById("couponsListGrid");
+
+      grid.innerHTML = source.map((c) => {
+        const savingLabel =
+          c.type === "percent"
+            ? `${c.value}% OFF${c.maxDiscount ? ` (Up to ${formatINR(c.maxDiscount)})` : ""}`
+            : `FLAT ${formatINR(c.value)} OFF`;
+        return `
+          <div class="coupon-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="badge badge-emerald">${savingLabel}</span>
+                <span class="text-muted" style="font-size:0.74rem; font-weight:700;">Min Order: ${formatINR(c.minOrder || 0)}</span>
+              </div>
+              <h3 style="font-size:1rem; font-weight:800; margin-top:10px;">${c.title || c.code}</h3>
+              <p class="text-muted mt-1" style="font-size:0.8rem;">${c.description || "Valid on Nanded online cart orders."}</p>
+            </div>
+            <div class="coupon-code-box">
+              <span class="coupon-code-text">${c.code}</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-code="${c.code}">
+                Copy Code
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-copy-code]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.dataset.copyCode;
+          localStorage.setItem("mf_pending_coupon", code);
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch {}
+          showToast(`Coupon ${code} copied! Ready to apply in Cart.`, "success");
+        });
+      });
+    }
+
+    listenCollection("promotions", (items) => {
+      allPromos = items.filter((i) => i.active !== false);
+      renderPromotions();
+    });
+
+    listenCollection("coupons", (items) => {
+      allCoupons = items.filter((i) => i.active !== false);
+      renderCoupons();
+    });
+
+    document.querySelectorAll("#promoCategoryPills .cat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#promoCategoryPills .cat-pill").forEach((el) => el.classList.remove("active"));
+        pill.classList.add("active");
+        selectedTag = pill.dataset.tag;
+        renderPromotions();
+      });
+    });
+
+    document.getElementById("promoSearchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderPromotions();
+    });
+
+    document.getElementById("promoWaInquireBtn").addEventListener("click", () => {
+      openWhatsAppChat("Hello MedForest Chemist Nanded, please share today's active store offers & wellness discounts.");
+    });
+
+    document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+  </script>
+</body>
+</html>
