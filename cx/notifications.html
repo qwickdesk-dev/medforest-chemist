@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refill & Order Notifications | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .notif-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .notif-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .notif-pill {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .notif-pill.active,
+    .notif-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .notif-item.unread {
+      box-shadow: var(--shadow-sm);
+      border-width: 1px 1px 1px 4px;
+    }
+    .notif-item.read-dim {
+      opacity: 0.78;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Login Gate -->
+  <div id="cxLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded City Exclusive (431601–06)</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px;">Sign In to View Alerts</h1>
+      <p class="text-muted mt-1" style="font-size:0.84rem;">
+        Continue with Google to view your monthly medicine refill reminders, pharmacist Rx verification alerts, and Nanded offers.
+      </p>
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+      <div class="mt-3">
+        <a href="../index.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+            <span class="sidebar-badge" id="sidebarNotifBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Refill Reminders & Store Alerts</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <button type="button" id="markAllReadBtn" class="btn btn-outline btn-sm">✓ Mark All as Read</button>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Filter Tabs -->
+        <div class="notif-filter-row">
+          <div class="notif-pills" id="notifFilterPills">
+            <button type="button" class="notif-pill active" data-type="ALL">All Alerts</button>
+            <button type="button" class="notif-pill" data-type="refill">🔄 Monthly Refill Reminders</button>
+            <button type="button" class="notif-pill" data-type="order">📦 Order & Rx Updates</button>
+            <button type="button" class="notif-pill" data-type="offer">🏷️ Offers & Store</button>
+          </div>
+          <span class="badge badge-slate" id="unreadCountPill">0 Unread</span>
+        </div>
+
+        <!-- Alerts Feed Container -->
+        <div id="notificationsFeedContainer">
+          <div class="card" style="text-align:center;">
+            <p class="text-muted" style="font-size:0.85rem;">Loading your notifications...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      listenCollection,
+      loginCustomerWithGoogle,
+      logoutUser,
+      updateRecord,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      formatReadableDate,
+      initPortalSidebar,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let currentUser = null;
+    let allNotifications = [];
+    let selectedType = "ALL";
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+      } catch (err) {
+        showToast(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth((user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Customer";
+      document.getElementById("cxAvatarImg").src =
+        user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      listenCollection("notifications", (items) => {
+        allNotifications = items.sort((a, b) => {
+          const ta = a.createdAt?.seconds || 0;
+          const tb = b.createdAt?.seconds || 0;
+          return tb - ta;
+        });
+        renderNotifications();
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+    });
+
+    function getActionLinkForType(type) {
+      if (type === "refill") return { href: "regular-meds.html", label: "Order Refill →" };
+      if (type === "order") return { href: "orders.html", label: "View Order →" };
+      if (type === "unlisted") return { href: "dashboard.html#unlisted", label: "Check Status →" };
+      return { href: "../promotions.html", label: "Explore Offers →" };
+    }
+
+    function renderNotifications() {
+      const unreadCount = allNotifications.filter((n) => !n.read).length;
+      document.getElementById("sidebarNotifBadge").textContent = unreadCount;
+      document.getElementById("unreadCountPill").textContent = `${unreadCount} Unread`;
+
+      const filtered = allNotifications.filter(
+        (n) => selectedType === "ALL" || (n.type || "offer") === selectedType
+      );
+
+      const container = document.getElementById("notificationsFeedContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding:36px 20px;">
+            <p class="font-bold" style="font-size:0.98rem;">No alerts in this category yet.</p>
+            <p class="text-muted mt-1" style="font-size:0.83rem;">
+              Automatic monthly refill reminders and pharmacist prescription updates will appear here.
+            </p>
+            <a href="regular-meds.html" class="btn btn-outline btn-sm mt-3">Set Up Regular Medicine Alerts</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((n) => {
+        const isRefill = n.type === "refill";
+        const action = getActionLinkForType(n.type);
+        const typeBadge =
+          n.type === "refill"
+            ? `<span class="badge badge-amber">🔄 Refill Intimation</span>`
+            : n.type === "order"
+            ? `<span class="badge badge-emerald">📦 Order & Rx Update</span>`
+            : `<span class="badge badge-slate">🏷️ Store Update</span>`;
+
+        return `
+          <div class="notif-item ${isRefill ? "refill-alert" : ""} ${n.read ? "read-dim" : "unread"}">
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                ${typeBadge}
+                ${!n.read ? `<span class="badge badge-emerald">NEW</span>` : ""}
+                <span class="text-muted" style="font-size:0.74rem;">${formatReadableDate(n.createdAt)}</span>
+              </div>
+              <h3 style="font-size:0.98rem; font-weight:800; margin-top:7px; color:var(--text-main);">${n.title}</h3>
+              <p class="text-muted mt-1" style="font-size:0.83rem; line-height:1.55;">${n.message}</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:7px; align-items:flex-end;">
+              <a href="${action.href}" class="btn btn-primary btn-sm">${action.label}</a>
+              ${
+                !n.read
+                  ? `<button type="button" class="btn btn-outline btn-sm" data-mark-read="${n.id}">Mark Read</button>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-mark-read]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateRecord("notifications", btn.dataset.markRead, { read: true });
+        });
+      });
+    }
+
+    document.getElementById("markAllReadBtn").addEventListener("click", async () => {
+      const unread = allNotifications.filter((n) => !n.read);
+      if (unread.length === 0) {
+        showToast("All notifications are already read.", "success");
+        return;
+      }
+      for (const item of unread) {
+        await updateRecord("notifications", item.id, { read: true });
+      }
+      showToast("All notifications marked as read!", "success");
+    });
+
+    document.querySelectorAll("#notifFilterPills .notif-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#notifFilterPills .notif-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedType = pill.dataset.type;
+        renderNotifications();
+      });
+    });
+  </script>
+</body>
+</html>
