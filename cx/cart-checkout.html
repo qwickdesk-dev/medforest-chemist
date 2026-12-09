@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart & Prescription Checkout | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+    .cart-item-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--bg-subtle);
+    }
+    .qty-stepper span {
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      padding: 7px 0;
+      color: var(--text-secondary);
+    }
+    .bill-line.total {
+      border-top: 1.5px solid var(--border-strong);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Login Gate -->
+  <div id="cxLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded City Exclusive (431601–06)</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:12px;">Sign In to Complete Order</h1>
+      <p class="text-muted mt-1" style="font-size:0.84rem;">
+        Continue with Google to verify your Nanded delivery address and upload your doctor's prescription.
+      </p>
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+      <div class="mt-3">
+        <a href="../products.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to Store Catalog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Cart & Prescription Checkout</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="../products.html" class="btn btn-outline btn-sm">+ Add More Items</a>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div class="checkout-grid">
+          <!-- Left Column: Cart Items + Prescription Upload + Delivery Address -->
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <!-- 1. Cart Items Card -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 style="font-size:1.08rem; font-weight:800;">Selected Store Items (<span data-cart-count>0</span>)</h2>
+                <button type="button" id="clearCartBtn" class="btn btn-danger btn-sm">Clear Cart</button>
+              </div>
+              <div id="checkoutCartList">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- 2. Doctor Prescription Upload Card (Cloudinary) -->
+            <div class="card" style="border-color:var(--primary-border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h2 style="font-size:1.08rem; font-weight:800;">Upload Doctor Prescription (Rx)</h2>
+                <span class="badge badge-emerald">Pharmacist Verified</span>
+              </div>
+              <p class="text-muted" style="font-size:0.8rem; margin-bottom:14px;">
+                Ordering prescription medicines? Upload a clear photo of your valid doctor's prescription (even if your cart above is empty). Our Nanded pharmacist will verify and send your approved bill.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="rxFileInput">Prescription Photo (JPG / PNG / WebP)</label>
+                <input type="file" id="rxFileInput" class="form-control" accept="image/*" />
+              </div>
+
+              <div id="rxLocalPreviewWrap" class="hidden mt-2" style="display:flex; align-items:center; gap:12px;">
+                <img id="rxLocalPreviewImg" src="" alt="Rx Preview" class="order-rx-preview" />
+                <div>
+                  <span class="badge badge-emerald">Ready to Upload</span>
+                  <p class="text-muted mt-1" style="font-size:0.78rem;" id="rxFileNameLabel"></p>
+                </div>
+              </div>
+
+              <div class="form-group mt-2">
+                <label class="form-label" for="orderMedicineNotes">Prescription / Medicine Instructions (Optional)</label>
+                <textarea
+                  id="orderMedicineNotes"
+                  class="form-control"
+                  rows="2"
+                  placeholder="e.g., Need full 1-month course as written in Rx, or call before dispatch..."
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- 3. Nanded Delivery Address & Pincode Lock -->
+            <div class="card">
+              <h2 style="font-size:1.08rem; font-weight:800; margin-bottom:12px;">Nanded Delivery / Pickup Details</h2>
+
+              <div class="pincode-lock-box" id="pincodeStatusBox">
+                <strong style="font-size:0.84rem; color:var(--primary);" id="pincodeStatusTitle">
+                  📍 Nanded Local Fulfillment Only (Pincodes 431601 – 431606)
+                </strong>
+                <p class="text-muted mt-1" style="font-size:0.76rem;" id="pincodeStatusDesc">
+                  Select your Nanded pincode below to enable order placement.
+                </p>
+              </div>
+
+              <div class="grid-3" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="chkName">Receiver Name</label>
+                  <input type="text" id="chkName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chkPhone">Mobile / WhatsApp</label>
+                  <input type="tel" id="chkPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chkPincode">Nanded Pincode</label>
+                  <select id="chkPincode" class="form-control" required>
+                    <option value="">Select Pincode</option>
+                    <option value="431601">431601 — Vazirabad / Station Rd</option>
+                    <option value="431602">431602 — Shivaji Nagar / Degloor Naka</option>
+                    <option value="431603">431603 — CIDCO / New Nanded</option>
+                    <option value="431604">431604 — Harsh Nagar / Itwara</option>
+                    <option value="431605">431605 — Taroda Naka / Airport Rd</option>
+                    <option value="431606">431606 — Vishnupuri / Kautha</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="chkFulfillmentMode">Fulfillment Mode</label>
+                  <select id="chkFulfillmentMode" class="form-control">
+                    <option value="Home Delivery (Nanded)">Home Delivery (Nanded City)</option>
+                    <option value="Express Store Counter Pickup">Express Store Counter Pickup</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chkPaymentMode">Payment Preference</label>
+                  <select id="chkPaymentMode" class="form-control">
+                    <option value="UPI / Cash on Delivery (After Pharmacist Approval)">UPI / Cash on Delivery (After Approval)</option>
+                    <option value="Pay at Store Counter">Pay at Store Counter</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="chkAddress">Complete Nanded Street / Flat Address</label>
+                <input type="text" id="chkAddress" class="form-control" required placeholder="House/Flat No., Colony, Landmark, Nanded" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Coupon Box & Bill Summary -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">Apply Nanded Coupon</h3>
+              <div style="display:flex; gap:8px;">
+                <input
+                  type="text"
+                  id="couponCodeInput"
+                  class="form-control"
+                  placeholder="Enter code (e.g., NANDED100)"
+                  style="text-transform:uppercase;"
+                />
+                <button type="button" id="applyCouponBtn" class="btn btn-secondary btn-sm">Apply</button>
+              </div>
+              <p class="text-muted mt-1" style="font-size:0.75rem;" id="appliedCouponMsg">
+                View active codes on <a href="../promotions.html" class="text-primary font-bold">Promotions Page</a>.
+              </p>
+            </div>
+
+            <div class="card" style="border-color:var(--primary-border);">
+              <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">Order Bill Estimate</h3>
+
+              <div class="bill-line">
+                <span>Total MRP</span>
+                <span id="billMrpTotal">₹0</span>
+              </div>
+              <div class="bill-line">
+                <span>Store Offer Price</span>
+                <span id="billSubTotal">₹0</span>
+              </div>
+              <div class="bill-line text-primary">
+                <span>Coupon Discount</span>
+                <span id="billCouponDiscount">- ₹0</span>
+              </div>
+              <div class="bill-line">
+                <span>Nanded Local Delivery</span>
+                <span class="badge badge-emerald">FREE</span>
+              </div>
+              <div class="bill-line total">
+                <span>Estimated Payable</span>
+                <span id="billGrandTotal">₹0</span>
+              </div>
+              <p class="text-primary font-bold mt-1" style="font-size:0.76rem;" id="billSavingsNote">
+                Total Savings: ₹0
+              </p>
+
+              <div class="card-flat mt-3" style="background:var(--bg-amber-tint); border-color:#fde68a; font-size:0.75rem; color:#92400e;">
+                <strong>Pharmacist Verification Policy:</strong> Prescription items will be priced & confirmed by our pharmacist before dispatch. Final bill appears in <em>My Orders</em>.
+              </div>
+
+              <button type="button" id="placeOrderBtn" class="btn btn-primary btn-lg btn-block mt-3">
+                Submit Order for Pharmacist Review →
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      fetchAllRecords,
+      fetchRecord,
+      loginCustomerWithGoogle,
+      logoutUser,
+      setRecord,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      clearCart,
+      formatINR,
+      getCart,
+      getCartTotals,
+      initPortalSidebar,
+      isNandedPincode,
+      showToast,
+      syncCartBadges,
+      updateCartQty
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    const FALLBACK_COUPONS = [
+      { code: "NANDED100", type: "flat", value: 100, minOrder: 799, active: true },
+      { code: "WELLNESS15", type: "percent", value: 15, minOrder: 999, maxDiscount: 250, active: true },
+      { code: "MEDFOREST50", type: "flat", value: 50, minOrder: 499, active: true }
+    ];
+
+    let currentUser = null;
+    let activeCoupon = null;
+    let availableCoupons = [...FALLBACK_COUPONS];
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+      } catch (err) {
+        showToast(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    // Load Coupons from Firestore
+    fetchAllRecords("coupons").then((list) => {
+      if (list.length > 0) availableCoupons = list.filter((c) => c.active !== false);
+      const pendingCode = localStorage.getItem("mf_pending_coupon");
+      if (pendingCode) {
+        document.getElementById("couponCodeInput").value = pendingCode;
+        applyCouponCode(pendingCode, true);
+      }
+    }).catch(() => {});
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+      currentUser = user;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Customer";
+      document.getElementById("cxAvatarImg").src =
+        user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      const profile = await fetchRecord("customers", user.uid);
+      if (profile) {
+        document.getElementById("chkName").value = profile.name || user.displayName || "";
+        document.getElementById("chkPhone").value = profile.phone || "";
+        document.getElementById("chkPincode").value = profile.pincode || "";
+        document.getElementById("chkAddress").value = profile.address || "";
+        validatePincodeUI(profile.pincode || "");
+      } else {
+        document.getElementById("chkName").value = user.displayName || "";
+      }
+    });
+
+    function validatePincodeUI(pin) {
+      const box = document.getElementById("pincodeStatusBox");
+      const title = document.getElementById("pincodeStatusTitle");
+      const desc = document.getElementById("pincodeStatusDesc");
+      if (!pin) {
+        box.classList.remove("invalid");
+        title.textContent = "📍 Select Nanded Pincode (431601 – 431606)";
+        desc.textContent = "Online checkout is restricted exclusively to Nanded city limits.";
+        return false;
+      }
+      if (isNandedPincode(pin)) {
+        box.classList.remove("invalid");
+        title.textContent = `✓ Pincode ${pin} Verified — Eligible for Nanded Delivery & Pickup`;
+        desc.textContent = "Same-day local dispatch after pharmacist verification.";
+        return true;
+      }
+      box.classList.add("invalid");
+      title.textContent = `✕ Outside Nanded Delivery Zone`;
+      desc.textContent = "Only Nanded city pincodes (431601–431606) are eligible.";
+      return false;
+    }
+
+    document.getElementById("chkPincode").addEventListener("change", (e) => {
+      validatePincodeUI(e.target.value);
+    });
+
+    function renderCheckoutCart() {
+      const cart = getCart();
+      const listEl = document.getElementById("checkoutCartList");
+      syncCartBadges();
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="card-flat" style="background:var(--bg-page); text-align:center;">
+            <p class="font-bold" style="font-size:0.88rem;">Your wellness cart is currently empty.</p>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">
+              You can still upload a Doctor's Prescription below to place an Rx-only order, or add items from our store.
+            </p>
+            <a href="../products.html" class="btn btn-outline btn-sm mt-2">Browse Store Catalog</a>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map((item) => `
+          <div class="cart-item-row">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+              <img src="${item.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=200&q=80"}" alt="${item.name}" class="cart-item-thumb" />
+              <div style="min-width:0;">
+                <div class="font-bold" style="font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</div>
+                <div class="text-muted" style="font-size:0.76rem;">
+                  ${formatINR(item.price)} each <span style="text-decoration:line-through; margin-left:4px;">${formatINR(item.mrp)}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="qty-stepper">
+                <button type="button" data-qty-minus="${item.id}">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-plus="${item.id}">+</button>
+              </div>
+              <strong style="min-width:62px; text-align:right; font-size:0.9rem;">${formatINR(item.price * item.qty)}</strong>
+            </div>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-qty-minus]").forEach((b) => {
+          b.addEventListener("click", () => {
+            updateCartQty(b.dataset.qtyMinus, -1);
+            renderCheckoutCart();
+          });
+        });
+        listEl.querySelectorAll("[data-qty-plus]").forEach((b) => {
+          b.addEventListener("click", () => {
+            updateCartQty(b.dataset.qtyPlus, 1);
+            renderCheckoutCart();
+          });
+        });
+      }
+
+      const totals = getCartTotals(activeCoupon);
+      document.getElementById("billMrpTotal").textContent = formatINR(totals.mrpTotal);
+      document.getElementById("billSubTotal").textContent = formatINR(totals.subTotal);
+      document.getElementById("billCouponDiscount").textContent = `- ${formatINR(totals.couponDiscount)}`;
+      document.getElementById("billGrandTotal").textContent = formatINR(totals.grandTotal);
+      document.getElementById("billSavingsNote").textContent = `Total Savings: ${formatINR(totals.totalSavings)}`;
+    }
+
+    function applyCouponCode(rawCode, silent = false) {
+      const code = String(rawCode || "").trim().toUpperCase();
+      const found = availableCoupons.find((c) => (c.code || "").toUpperCase() === code);
+      const totals = getCartTotals(null);
+
+      if (!found) {
+        activeCoupon = null;
+        if (!silent) showToast("Invalid or expired coupon code.", "error");
+        renderCheckoutCart();
+        return;
+      }
+      if (totals.subTotal < (Number(found.minOrder) || 0)) {
+        activeCoupon = null;
+        if (!silent) showToast(`Minimum order of ${formatINR(found.minOrder)} required for ${code}.`, "error");
+        renderCheckoutCart();
+        return;
+      }
+      activeCoupon = found;
+      localStorage.removeItem("mf_pending_coupon");
+      document.getElementById("appliedCouponMsg").innerHTML = `<span class="text-primary font-bold">✓ Coupon ${code} applied!</span>`;
+      if (!silent) showToast(`Coupon ${code} applied!`, "success");
+      renderCheckoutCart();
+    }
+
+    document.getElementById("applyCouponBtn").addEventListener("click", () => {
+      applyCouponCode(document.getElementById("couponCodeInput").value, false);
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      clearCart();
+      activeCoupon = null;
+      renderCheckoutCart();
+      showToast("Cart cleared.", "success");
+    });
+
+    // Prescription Image Local Preview
+    document.getElementById("rxFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const wrap = document.getElementById("rxLocalPreviewWrap");
+      if (!file) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      document.getElementById("rxFileNameLabel").textContent = file.name;
+      document.getElementById("rxLocalPreviewImg").src = URL.createObjectURL(file);
+      wrap.classList.remove("hidden");
+    });
+
+    // Place Order Submission
+    document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+
+      const cart = getCart();
+      const rxFile = document.getElementById("rxFileInput").files[0];
+      const name = document.getElementById("chkName").value.trim();
+      const phone = document.getElementById("chkPhone").value.trim();
+      const pincode = document.getElementById("chkPincode").value;
+      const address = document.getElementById("chkAddress").value.trim();
+
+      if (cart.length === 0 && !rxFile) {
+        showToast("Please add store items to cart OR upload a doctor's prescription.", "error");
+        return;
+      }
+      if (!name || !phone || !address) {
+        showToast("Please fill receiver name, mobile number, and Nanded street address.", "error");
+        return;
+      }
+      if (!isNandedPincode(pincode)) {
+        showToast("Order blocked: Please select a valid Nanded pincode (431601–431606).", "error");
+        return;
+      }
+
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = rxFile ? "Uploading Prescription..." : "Submitting Order...";
+
+      try {
+        let rxImageUrl = "";
+        if (rxFile) {
+          rxImageUrl = await uploadToCloudinary(rxFile, "prescriptions");
+        }
+
+        btn.textContent = "Finalizing Nanded Order...";
+        const totals = getCartTotals(activeCoupon);
+        const orderNumber = "MF-" + Date.now().toString().slice(-6);
+
+        await addRecord("orders", {
+          orderNumber,
+          customerUid: currentUser.uid,
+          customerName: name,
+          customerEmail: currentUser.email,
+          customerPhone: phone,
+          pincode,
+          address,
+          fulfillmentMode: document.getElementById("chkFulfillmentMode").value,
+          paymentMode: document.getElementById("chkPaymentMode").value,
+          items: cart,
+          rxImageUrl,
+          notes: document.getElementById("orderMedicineNotes").value.trim(),
+          couponCode: activeCoupon ? activeCoupon.code : "",
+          couponDiscount: totals.couponDiscount,
+          estimatedTotal: totals.grandTotal,
+          approvedFinalAmount: null,
+          status: "pending", // pending | approved | declined | delivered
+          adminRemark: ""
+        });
+
+        // Update customer profile with latest Nanded address
+        await setRecord("customers", currentUser.uid, {
+          name,
+          phone,
+          pincode,
+          address
+        });
+
+        // Create in-app notification
+        await addRecord("notifications", {
+          customerUid: currentUser.uid,
+          type: "order",
+          title: `Order ${orderNumber} Received`,
+          message: rxImageUrl
+            ? "Your prescription & order are under review by our Nanded Pharmacist."
+            : "Your wellness order has been received by MedForest Nanded.",
+          read: false
+        });
+
+        clearCart();
+        showToast(`Order ${orderNumber} submitted! Redirecting to tracker...`, "success");
+        setTimeout(() => {
+          window.location.href = "orders.html";
+        }, 1100);
+      } catch (err) {
+        showToast(err.message || "Order submission failed.", "error");
+        btn.disabled = false;
+        btn.textContent = "Submit Order for Pharmacist Review →";
+      }
+    });
+
+    renderCheckoutCart();
+  </script>
+</body>
+</html>
