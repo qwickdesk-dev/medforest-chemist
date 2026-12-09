@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franchise, Vendor, Landlord & Careers | MedForest Chemist Nanded</title>
+  <meta name="description" content="Partner with MedForest Chemist & Lifestyle in Nanded and Marathwada for Franchise opportunities, Vendor supply, Shop leasing, and Pharmacist careers." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/storefront.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .opp-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .branch-status-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Store Status & Regulatory Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="live-status-pill">
+        <span class="pulse-dot"></span>
+        <span id="storeLiveStatusText">Open Now • 8:30 AM – 11:00 PM | Nanded, Maharashtra</span>
+      </div>
+      <div class="top-utility-links">
+        <span class="hide-mobile">Expanding Across Nanded & Marathwada</span>
+        <a href="admin/index.html" class="font-bold">Staff & Owner Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Storefront Header -->
+  <header class="site-header">
+    <div class="container header-main-row">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">MedForest</span>
+          <span class="brand-tagline">Chemist & Lifestyle</span>
+        </div>
+      </a>
+
+      <div class="location-pill">
+        <span>📍</span>
+        <div>
+          <div class="location-pill-title">Nanded City (431601–06)</div>
+          <div class="location-pill-sub">Local Delivery & Store Pickup</div>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <input
+          type="text"
+          id="oppSearchInput"
+          placeholder="Search wellness, derma, diabetic care, baby needs..."
+          autocomplete="off"
+        />
+        <button type="button" id="oppSearchBtn" class="header-search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="cx/cart-checkout.html" class="cart-btn-wrap">
+          <span>🛒</span>
+          <span class="hide-mobile">Cart</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </a>
+        <a href="cx/dashboard.html" class="btn btn-primary btn-sm" id="headerCxBtn">
+          Nanded CX Login
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Strip -->
+    <nav class="header-nav-strip">
+      <div class="container">
+        <div class="nav-links-list">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item">Wellness & Store <span class="nav-new-tag">New</span></a>
+          <a href="promotions.html" class="nav-link-item">Promotions & Coupons</a>
+          <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
+          <a href="opportunities.html" class="nav-link-item active">Franchise & Opportunities</a>
+          <a href="about.html" class="nav-link-item">About Us</a>
+          <a href="blog-legal.html" class="nav-link-item">Health Blog & Legal</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Opportunities Hero -->
+  <section style="background:linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-bottom:1px solid var(--border-color); padding:36px 0;">
+    <div class="container">
+      <span class="section-kicker">Growth & Partnerships</span>
+      <h1 class="hero-title" style="font-size:2.1rem;">
+        Grow With <span>MedForest Chemist & Lifestyle</span>
+      </h1>
+      <p class="hero-desc">
+        Whether you are an entrepreneur seeking a MedForest Franchise, a licensed pharmaceutical stockist, a commercial shop owner in Nanded, or a registered pharmacist—connect directly with Founder <strong>SAINATH GAIKWAD</strong>'s expansion desk.
+      </p>
+
+      <!-- 4 MedPlus-Style Opportunity Selector Cards -->
+      <div class="grid-4 mt-3" id="oppCategoryCards">
+        <button type="button" class="opp-card selected" data-opp="Franchise Partner">
+          <div class="opp-icon-box">🏪</div>
+          <h3 style="font-size:1rem; font-weight:800;">Franchise Partner</h3>
+          <p class="text-muted mt-1" style="font-size:0.8rem;">
+            Launch an organized MedForest Chemist & Lifestyle outlet with supply chain, POS & brand support.
+          </p>
+          <span class="badge badge-emerald mt-2">Apply Now →</span>
+        </button>
+
+        <button type="button" class="opp-card" data-opp="Vendor / Stockist">
+          <div class="opp-icon-box">📦</div>
+          <h3 style="font-size:1rem; font-weight:800;">Vendor / Stockist</h3>
+          <p class="text-muted mt-1" style="font-size:0.8rem;">
+            Supply authorized pharma, derma-cosmetic, surgical, or wellness brands to our Nanded network.
+          </p>
+          <span class="badge badge-slate mt-2">Register Supply →</span>
+        </button>
+
+        <button type="button" class="opp-card" data-opp="Commercial Landlord">
+          <div class="opp-icon-box">🏢</div>
+          <h3 style="font-size:1rem; font-weight:800;">Landlord (Shop Space)</h3>
+          <p class="text-muted mt-1" style="font-size:0.8rem;">
+            Offer ground-floor main-road retail space (300–800 sq.ft.) in Nanded for upcoming outlets.
+          </p>
+          <span class="badge badge-slate mt-2">Submit Property →</span>
+        </button>
+
+        <button type="button" class="opp-card" data-opp="Pharmacist / Staff Career">
+          <div class="opp-icon-box">🩺</div>
+          <h3 style="font-size:1rem; font-weight:800;">Pharmacist & Careers</h3>
+          <p class="text-muted mt-1" style="font-size:0.8rem;">
+            Join as a D.Pharm / B.Pharm Registered Pharmacist, Billing Executive, or Delivery Associate.
+          </p>
+          <span class="badge badge-slate mt-2">Apply for Job →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form + Upcoming Franchise Hubs -->
+  <section class="section-pad">
+    <div class="container grid-2" style="align-items:start; gap:28px;">
+      <!-- Left: Partnership & Career Application Form -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.2rem; font-weight:800;">Submit Partnership / Career Inquiry</h2>
+          <span class="badge badge-emerald" id="selectedOppBadge">Franchise Partner</span>
+        </div>
+        <p class="text-muted" style="font-size:0.82rem; margin-bottom:18px;">
+          Your application is saved directly in our Owner Admin Dashboard and can also be shared instantly on WhatsApp.
+        </p>
+
+        <form id="opportunityForm">
+          <div class="form-group">
+            <label class="form-label" for="oppTypeSelect">Opportunity Category</label>
+            <select id="oppTypeSelect" class="form-control">
+              <option value="Franchise Partner">Franchise Partner</option>
+              <option value="Vendor / Stockist">Vendor / Stockist</option>
+              <option value="Commercial Landlord">Commercial Landlord</option>
+              <option value="Pharmacist / Staff Career">Pharmacist / Staff Career</option>
+            </select>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="oppFullName">Full Name</label>
+              <input type="text" id="oppFullName" class="form-control" required placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="oppPhone">Mobile / WhatsApp Number</label>
+              <input type="tel" id="oppPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="oppEmail">Email Address (Optional)</label>
+              <input type="email" id="oppEmail" class="form-control" placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="oppCityArea">Proposed Area / City</label>
+              <input type="text" id="oppCityArea" class="form-control" required placeholder="e.g., CIDCO Nanded / Vazirabad" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="oppDetails">Proposal / Qualification / Property Details</label>
+            <textarea
+              id="oppDetails"
+              class="form-control"
+              rows="3"
+              required
+              placeholder="Mention shop size, pharmacy license status, distribution brand list, or D.Pharm/B.Pharm qualification..."
+            ></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" id="oppSubmitBtn" class="btn btn-primary" style="flex:1;">
+              Submit Application to Admin
+            </button>
+            <button type="button" id="oppDirectWaBtn" class="btn btn-whatsapp">
+              💬 Send on WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Upcoming MedForest Franchise Locations (Synced from Admin CMS) -->
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <div>
+            <span class="section-kicker" style="background:var(--bg-amber-tint); color:#b45309;">Expansion Roadmap</span>
+            <h2 class="section-title" style="font-size:1.35rem;">Upcoming MedForest Franchise Hubs</h2>
+            <p class="section-subtitle">Priority locations open for franchise & property tie-ups.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;" id="upcomingBranchesList">
+          <!-- Populated dynamically from Firestore -->
+        </div>
+
+        <div class="card mt-3" style="background:var(--bg-page);">
+          <h3 style="font-size:0.95rem; font-weight:800;">Why Partner With MedForest?</h3>
+          <ul class="footer-links mt-2" style="font-size:0.82rem; color:var(--text-secondary);">
+            <li>✓ Standardized crisp-white store branding & interior layout blueprint</li>
+            <li>✓ Centralized distributor procurement & high-margin wellness catalog</li>
+            <li>✓ Integrated billing, batch expiry tracking & digital Nanded customer network</li>
+            <li>✓ Direct mentorship from Founder <strong>SAINATH GAIKWAD</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Mega Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo">
+            <div class="brand-mark">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">MedForest</span>
+              <span class="brand-tagline">Chemist & Lifestyle</span>
+            </div>
+          </div>
+          <p class="text-muted mt-2" style="font-size:0.83rem; line-height:1.6;">
+            Organized retail pharmacy & wellness store in Nanded, Maharashtra. Managed by <strong>SAINATH GAIKWAD</strong> with strict cold-chain storage and ethical pharmacist verification.
+          </p>
+          <p class="mt-2 font-bold" style="font-size:0.82rem; color:var(--primary);">
+            📞 +91 77670 43135 | ✉️ medforestchemist@gmail.com
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store & Services</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Wellness & OTC Catalog</a></li>
+            <li><a href="promotions.html">Active Offers & Coupons</a></li>
+            <li><a href="cx/dashboard.html">Nanded Customer Login</a></li>
+            <li><a href="cx/regular-meds.html">Regular Route Medicines</a></li>
+            <li><a href="cx/refer-earn.html">Refer & Earn Program</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Corporate & Portals</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About MedForest & Leadership</a></li>
+            <li><a href="opportunities.html">Franchise & Vendor Inquiry</a></li>
+            <li><a href="blog-legal.html">Health Awareness Blog</a></li>
+            <li><a href="blog-legal.html#terms">Terms, Conditions & Compliance</a></li>
+            <li><a href="admin/index.html">Staff HR & Owner Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Regulatory & Compliance</h4>
+          <p class="text-muted" style="font-size:0.79rem; line-height:1.6;">
+            In compliance with the Drugs and Cosmetics Act, 1940 & Rules, 1945, prescription medications (Schedule H, H1, and X) are dispensed exclusively against a valid prescription from a Registered Medical Practitioner within Nanded city limits.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MedForest Chemist & Lifestyle, Nanded. Proprietor: SAINATH GAIKWAD.</span>
+        <span>Designed & Engineered by <strong>QwickDesk Solutions</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Order or Send Prescription on WhatsApp">
+    💬
+  </button>
+
+  <!-- Mobile Bottom App Navigation Bar -->
+  <nav class="mobile-bottom-nav storefront-only">
+    <a href="index.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="products.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">💊</span>
+      <span>Store</span>
+    </a>
+    <a href="promotions.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🏷️</span>
+      <span>Offers</span>
+    </a>
+    <a href="cx/cart-checkout.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">🛒</span>
+      <span>Cart</span>
+      <span class="mobile-bottom-badge" data-cart-count>0</span>
+    </a>
+    <a href="cx/dashboard.html" class="mobile-bottom-link">
+      <span class="mobile-bottom-icon">👤</span>
+      <span>Account</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    import { addRecord, listenCollection, watchAuth } from "./js/firebase-core.js";
+    import { openWhatsAppChat, showToast } from "./js/app-utils.js";
+
+    const FALLBACK_BRANCHES = [
+      {
+        locationName: "CIDCO New Nanded Hub",
+        pincode: "431603",
+        status: "Franchise Open",
+        notes: "High-footfall residential & clinic zone; looking for 400+ sq.ft. partner."
+      },
+      {
+        locationName: "Vazirabad Medical Corridor",
+        pincode: "431601",
+        status: "Coming Soon",
+        notes: "Prime hospital & diagnostic cluster expansion."
+      },
+      {
+        locationName: "Vishnupuri / Kautha Medical Zone",
+        pincode: "431606",
+        status: "Inviting Applications",
+        notes: "Ideal for D.Pharm / B.Pharm entrepreneur franchise tie-up."
+      }
+    ];
+
+    watchAuth((user) => {
+      if (user) {
+        document.getElementById("headerCxBtn").textContent = "My CX Account";
+      }
+    });
+
+    // Render Upcoming Franchise Locations from Firestore
+    listenCollection("franchises", (items) => {
+      const list = items.length > 0 ? items : FALLBACK_BRANCHES;
+      const container = document.getElementById("upcomingBranchesList");
+      container.innerHTML = list.map((f) => `
+        <div class="branch-status-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 style="font-size:1rem; font-weight:800;">📍 ${f.locationName}</h3>
+              <span class="badge badge-emerald">${f.status || "Upcoming"}</span>
+            </div>
+            <p class="text-muted mt-1" style="font-size:0.8rem;">Pincode: <strong>${f.pincode || "Nanded"}</strong> • ${f.notes || ""}</p>
+          </div>
+          <div class="mt-2">
+            <button type="button" class="btn btn-outline btn-sm" data-branch-apply="${f.locationName}">
+              Inquire for This Location →
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-branch-apply]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("oppCityArea").value = btn.dataset.branchApply;
+          document.getElementById("oppFullName").focus();
+          showToast(`Selected ${btn.dataset.branchApply}`, "success");
+        });
+      });
+    });
+
+    // 4-Card Opportunity Selector Sync
+    const cards = document.querySelectorAll("#oppCategoryCards .opp-card");
+    const oppSelect = document.getElementById("oppTypeSelect");
+    const oppBadge = document.getElementById("selectedOppBadge");
+
+    function setOpportunityCategory(val) {
+      oppSelect.value = val;
+      oppBadge.textContent = val;
+      cards.forEach((c) => {
+        c.classList.toggle("selected", c.dataset.opp === val);
+      });
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => setOpportunityCategory(card.dataset.opp));
+    });
+
+    oppSelect.addEventListener("change", (e) => setOpportunityCategory(e.target.value));
+
+    // Form Submit to Firestore
+    document.getElementById("opportunityForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("oppSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const payload = {
+        type: oppSelect.value,
+        name: document.getElementById("oppFullName").value.trim(),
+        phone: document.getElementById("oppPhone").value.trim(),
+        email: document.getElementById("oppEmail").value.trim(),
+        area: document.getElementById("oppCityArea").value.trim(),
+        details: document.getElementById("oppDetails").value.trim(),
+        status: "new"
+      };
+
+      try {
+        await addRecord("opportunities", payload);
+        showToast("Application submitted! Our Nanded expansion team will contact you.", "success");
+        e.target.reset();
+        setOpportunityCategory("Franchise Partner");
+      } catch (err) {
+        showToast(err.message || "Submission failed. Try WhatsApp option.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Application to Admin";
+      }
+    });
+
+    // Direct WhatsApp Inquiry
+    document.getElementById("oppDirectWaBtn").addEventListener("click", () => {
+      const type = oppSelect.value;
+      const name = document.getElementById("oppFullName").value.trim() || "Prospective Partner";
+      const area = document.getElementById("oppCityArea").value.trim() || "Nanded";
+      const details = document.getElementById("oppDetails").value.trim();
+      openWhatsAppChat(
+        `*MedForest Opportunity Inquiry*\n*Category:* ${type}\n*Name:* ${name}\n*Location:* ${area}\n*Details:* ${details || "Interested in discussing partnership/career."}`
+      );
+    });
+
+    document.getElementById("oppSearchBtn").addEventListener("click", () => {
+      window.location.href = "products.html";
+    });
+
+    document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+  </script>
+</body>
+</html>
