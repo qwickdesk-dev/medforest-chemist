@@ -3,574 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedForest Chemist & Lifestyle | Pharmacy, Wellness & Nanded Delivery</title>
-  <meta name="description" content="MedForest Chemist & Lifestyle Nanded — 24/7 Pharmacy, Batch-Verified Wellness, Derma, Diabetic Care & Fast Nanded City Delivery (431601-431606)." />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/storefront.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <title>Owner Command Center & Staff Login | MedForest Chemist & Lifestyle</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .alert-strip-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+    .alert-strip-box.urgent {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+  </style>
 </head>
-<body class="has-bottom-nav">
+<body>
 
-  <!-- 1. Top 24/7 Running Ticker & Staff/Owner Login Bar -->
-  <div class="top-utility-bar">
-    <div class="container top-utility-inner">
-      <div class="running-ticker-wrap">
-        <div class="running-ticker-track" id="storeLiveStatusText">
-          <span><span class="pulse-dot"></span> STORE OPEN 24 HOURS • Nanded City Delivery (431601–431606) • 24/7 WhatsApp Rx Desk: +91 77670 43135</span>
-        </div>
+  <!-- 1. Unified Staff & Owner Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap">
+    <div class="auth-gate-card">
+      <div style="text-align:center;">
+        <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+        <span class="badge badge-blue">MedForest Nanded ERP</span>
+        <h1 style="font-size:1.45rem; font-weight:800; margin-top:10px;">Staff & Owner Sign In</h1>
+        <p class="text-muted mt-1" style="font-size:0.83rem;">
+          Sign in with your authorized email and password. Staff members are routed to the Staff HR Portal; the Founder is routed to the Owner Command Center.
+        </p>
       </div>
-      <div class="top-utility-links">
-        <a href="admin/index.html">Staff & Owner Login →</a>
+
+      <form id="staffOwnerLoginForm" class="mt-3">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Registered Email ID</label>
+          <input type="email" id="loginEmail" class="form-control" required placeholder="name@medforest.in" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" required placeholder="Enter your password" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-blue btn-lg btn-block mt-2">
+          Sign In to Portal →
+        </button>
+      </form>
+
+      <div id="loginErrorBox" class="order-decision-banner decision-declined hidden mt-2"></div>
+
+      <div class="mt-3" style="text-align:center;">
+        <a href="../index.html" class="text-muted" style="font-size:0.8rem; font-weight:600;">
+          ← Back to MedForest Storefront
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- 2. Corporate Storefront Header (Centered Blue Brand Logo) -->
-  <header class="site-header">
-    <div class="container">
-      <div class="header-main-row">
-        <!-- Left: Nanded Delivery Zone Badge -->
-        <div class="header-left-group">
-          <div class="location-pill">
-            <span>📍</span>
-            <div>
-              <div class="location-pill-title">Delivering in Nanded</div>
-              <div class="location-pill-sub">431601 – 431606</div>
-            </div>
-          </div>
-        </div>
+  <!-- 2. Authenticated Owner Command Center Shell -->
+  <div id="adminPortalApp" class="portal-shell hidden">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-        <!-- Center: Highlighted Blue MedForest Logo -->
-        <div class="header-center-brand">
-          <a href="index.html" class="brand-logo">
-            <div class="brand-mark">M</div>
-            <div class="brand-text-wrap">
-              <span class="brand-name">MedForest</span>
-              <span class="brand-tagline">Chemist & Lifestyle</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Right: Cart & Customer Login / Profile Logout Dropdown -->
-        <div class="header-actions">
-          <a href="cx/cart-checkout.html" class="cart-btn-wrap" title="View Cart">
-            <span>🛒</span>
-            <span class="hide-mobile">Cart</span>
-            <span class="cart-count-badge" data-cart-count>0</span>
-          </a>
-
-          <!-- Logged Out State -->
-          <a href="cx/dashboard.html" id="headerCustomerLoginBtn" class="btn btn-blue btn-sm">
-            Customer Login
-          </a>
-
-          <!-- Logged In State (Click Profile for My Account + Logout Dropdown) -->
-          <div class="sf-profile-wrap hidden" id="headerProfileMenuWrap">
-            <button type="button" id="headerProfileTriggerBtn" class="btn btn-outline btn-sm" style="border-color:#93c5fd; color:#1d4ed8;">
-              👤 <span id="headerCustomerShortName">My Account</span> ▾
-            </button>
-            <div class="sf-profile-dropdown" id="headerProfileDropdown">
-              <a href="cx/dashboard.html" class="sf-dropdown-item">🏠 My Dashboard & Orders</a>
-              <a href="cx/regular-meds.html" class="sf-dropdown-item">🔄 Regular Route Meds</a>
-              <button type="button" id="headerCustomerLogoutBtn" class="sf-dropdown-item danger">
-                ⏻ Logout
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Search Bar Row -->
-      <div class="header-search-row">
-        <form class="header-search" id="globalSearchForm">
-          <input
-            type="text"
-            id="globalSearchInput"
-            placeholder="Search wellness, derma, diabetic care, baby nutrition..."
-            autocomplete="off"
-          />
-          <button type="submit" class="header-search-btn" aria-label="Search">🔍</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Secondary Navigation Strip -->
-    <nav class="header-nav-strip">
-      <div class="container">
-        <div class="nav-links-list">
-          <a href="index.html" class="nav-link-item active">Home</a>
-          <a href="products.html" class="nav-link-item">Wellness & Store <span class="nav-new-tag">New</span></a>
-          <a href="promotions.html" class="nav-link-item">Promotions & Coupons</a>
-          <a href="cx/regular-meds.html" class="nav-link-item">Monthly Refill Alerts</a>
-          <a href="cx/refer-earn.html" class="nav-link-item">Refer & Earn</a>
-          <a href="about.html" class="nav-link-item">About & Store Locator</a>
-          <a href="opportunities.html" class="nav-link-item">Franchise & Opportunities</a>
-          <a href="blog-legal.html" class="nav-link-item">Health Guides & Policies</a>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <!-- 3. Hero Section & Instant WhatsApp / Portal Rx Card -->
-  <section class="store-hero">
-    <div class="container hero-grid">
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
       <div>
-        <span class="badge badge-blue">24 Hours Open • Nanded Healthcare & Lifestyle</span>
-        <h1 class="hero-title">
-          Genuine Pharmacy Care, <span>Wellness & Lifestyle</span> Under One Roof.
-        </h1>
-        <p class="hero-desc">
-          Every product at MedForest Chemist & Lifestyle is batch-verified and dispensed under qualified pharmacist supervision. Order wellness essentials online in Nanded or share your doctor's prescription directly on WhatsApp.
-        </p>
-
-        <div class="hero-cta-row">
-          <button type="button" id="heroWhatsappRxBtn" class="btn btn-whatsapp btn-lg">
-            💬 Send Prescription on WhatsApp
-          </button>
-          <a href="products.html" class="btn btn-blue btn-lg">
-            Explore Wellness Store →
-          </a>
-        </div>
-
-        <div class="hero-trust-metrics">
-          <div class="metric-item">
-            <strong>24 Hours Open</strong>
-            <span>Day & night Nanded support</span>
-          </div>
-          <div class="metric-item">
-            <strong>Nanded Local</strong>
-            <span>Fast delivery in 431601–06</span>
-          </div>
-          <div class="metric-item">
-            <strong>Rx Verified</strong>
-            <span>Pharmacist-checked dispensing</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Action Card -->
-      <div class="quick-rx-card">
-        <span class="badge badge-emerald">Fast Nanded Order Desk</span>
-        <h2 style="font-size:1.18rem; font-weight:800; margin-top:8px;">
-          Upload Prescription or Request Unlisted Product
-        </h2>
-        <p class="text-muted mt-1" style="font-size:0.83rem;">
-          Sign in with Google to upload your prescription photo, request an unlisted medicine with MRP, or set up automatic monthly refill reminders.
-        </p>
-
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-          <a href="cx/cart-checkout.html" class="btn btn-blue btn-block">
-            📎 Upload Prescription (Rx) & Checkout
-          </a>
-          <a href="cx/dashboard.html#unlisted" class="btn btn-outline btn-block">
-            📸 Request Unlisted Medicine (Photo + MRP)
-          </a>
-          <a href="cx/regular-meds.html" class="btn btn-outline btn-block">
-            🔄 Set Monthly Refill Reminder
-          </a>
-        </div>
-
-        <div class="card-flat mt-3" style="background:var(--bg-page); font-size:0.78rem; color:var(--text-secondary);">
-          <strong>Direct Store Desk:</strong> +91 77670 43135 • Proprietor: <strong>SAINATH GAIKWAD</strong>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Live Promotional Banners (Synced with Owner CMS + Fallback Defaults) -->
-  <section class="promo-strip-section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Nanded Store Offers & Health Campaigns</h2>
-          <p class="section-subtitle">Curated savings on daily wellness, derma care, and chronic monthly courses.</p>
-        </div>
-        <a href="promotions.html" class="btn btn-outline btn-sm">View All Coupons →</a>
-      </div>
-
-      <div class="promo-cards-grid" id="homePromoBannersGrid">
-        <!-- Populated dynamically from Firestore `promotions` with clean default cards -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Newly Launched & Featured Wellness Catalog -->
-  <section class="section-block">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Newly Launched & Wellness Essentials</h2>
-          <p class="section-subtitle">Batch-verified healthcare, skincare, nutrition, and medical devices in Nanded.</p>
-        </div>
-        <a href="products.html" class="btn btn-blue btn-sm">Browse Full Store →</a>
-      </div>
-
-      <div class="category-pills-bar" id="homeCategoryPills">
-        <button type="button" class="cat-pill active" data-cat="ALL">All Essentials</button>
-        <button type="button" class="cat-pill" data-cat="Derma & Skin">Derma & Skin</button>
-        <button type="button" class="cat-pill" data-cat="Vitamins & Nutrition">Vitamins & Nutrition</button>
-        <button type="button" class="cat-pill" data-cat="Diabetic & Cardiac Care">Diabetic & Cardiac Care</button>
-        <button type="button" class="cat-pill" data-cat="Baby & Mother Care">Baby & Mother Care</button>
-        <button type="button" class="cat-pill" data-cat="Devices & Ortho">Devices & Ortho</button>
-      </div>
-
-      <div class="products-grid" id="homeProductsGrid">
-        <!-- Populated from Firestore `products` + curated pharmacy essentials -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Nanded Chronic Care & Refer-a-Friend Banner -->
-  <section class="section-block" style="padding-top:10px;">
-    <div class="container">
-      <div class="grid-2">
-        <div class="card" style="background:linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color:#93c5fd;">
-          <span class="badge badge-blue">Never Miss a Dose</span>
-          <h3 class="section-title mt-2" style="font-size:1.25rem;">Monthly Refill Intimation Service</h3>
-          <p class="text-muted mt-1" style="font-size:0.85rem;">
-            Save your family's regular blood pressure, diabetes, thyroid, or cardiac medicines once. MedForest sends timely refill alerts and keeps your stock ready for Nanded delivery.
-          </p>
-          <div class="mt-3">
-            <a href="cx/regular-meds.html" class="btn btn-blue btn-sm">Manage Regular Medicines →</a>
-          </div>
-        </div>
-
-        <div class="card" style="background:linear-gradient(135deg, #ffffff 0%, #fffbeb 100%); border-color:#fde68a;">
-          <span class="badge badge-amber">Nanded Family Rewards</span>
-          <h3 class="section-title mt-2" style="font-size:1.25rem;">Refer Neighbors & Earn Store Credits</h3>
-          <p class="text-muted mt-1" style="font-size:0.85rem;">
-            Share your personal MedForest referral link with friends and neighbors in Nanded. Earn reward credits on every successful referral and redeem coupons on wellness orders.
-          </p>
-          <div class="mt-3">
-            <a href="cx/refer-earn.html" class="btn btn-secondary btn-sm">Get My Referral Link →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Corporate Mega Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand-logo">
-            <div class="brand-mark">M</div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo" style="padding:4px 10px;">
+            <div class="brand-mark" style="width:34px; height:34px; font-size:1rem;">M</div>
             <div class="brand-text-wrap">
-              <span class="brand-name">MedForest</span>
-              <span class="brand-tagline">Chemist & Lifestyle</span>
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
             </div>
           </a>
-          <p class="text-muted mt-2" style="font-size:0.82rem; line-height:1.6;">
-            Nanded's trusted 24-hour retail pharmacy and lifestyle wellness destination. Committed to authentic medicines, cold-chain integrity, and ethical patient guidance.
-          </p>
-          <p class="mt-2" style="font-size:0.8rem; font-weight:700; color:var(--text-main);">
-            Proprietor: SAINATH GAIKWAD<br />
-            <span class="text-muted font-bold">Phone / WhatsApp: +91 77670 43135</span>
-          </p>
         </div>
 
-        <div>
-          <div class="footer-heading">Customer Services</div>
-          <div class="footer-links">
-            <a href="products.html">Wellness & OTC Store</a>
-            <a href="cx/cart-checkout.html">Upload Prescription (Rx)</a>
-            <a href="cx/dashboard.html#unlisted">Request Unlisted Item</a>
-            <a href="cx/regular-meds.html">Monthly Refill Reminders</a>
-            <a href="cx/orders.html">Track My Orders</a>
-          </div>
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
         </div>
 
-        <div>
-          <div class="footer-heading">Business & Careers</div>
-          <div class="footer-links">
-            <a href="opportunities.html#franchise">Apply for MedForest Franchise</a>
-            <a href="opportunities.html#vendor">Pharmaceutical Vendor Registration</a>
-            <a href="opportunities.html#landlord">Offer Commercial Shop Space</a>
-            <a href="opportunities.html#careers">Pharmacist & Staff Careers</a>
-            <a href="admin/index.html">Staff & Owner Login</a>
-          </div>
-        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link active">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
 
-        <div>
-          <div class="footer-heading">Compliance & Policies</div>
-          <div class="footer-links">
-            <a href="about.html">About MedForest Nanded</a>
-            <a href="blog-legal.html#guides">Health & Wellness Guides</a>
-            <a href="blog-legal.html#privacy">Privacy & Data Policy</a>
-            <a href="blog-legal.html#terms">Terms of Service & Rx Rules</a>
-            <a href="blog-legal.html#refund">Return & Cold-Chain Policy</a>
-          </div>
-        </div>
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+            <span class="sidebar-badge" id="navPendingRxBadge">0</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+            <span class="sidebar-badge" id="navUnlistedBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link">
+            <span class="sidebar-link-left">👥 Staff IDs, Leaves & Payroll</span>
+            <span class="sidebar-badge" id="navHrPendingBadge">0</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+            <span class="sidebar-badge" id="navLeadsBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 MedForest Chemist & Lifestyle, Nanded (Maharashtra). All Rights Reserved.</span>
-        <span>Serving Nanded Pincodes: 431601, 431602, 431603, 431604, 431605, 431606</span>
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">
+          Sign Out
+        </button>
       </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Owner Command Center</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="orders-rx.html" class="btn btn-blue btn-sm">Review Rx Queue</a>
+          <div class="user-chip" title="Click profile for Logout">
+            <div class="user-avatar" style="background:#0f172a;">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Executive Financial & Operational KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Approved Order Revenue</div>
+            <div class="kpi-value" id="kpiTotalRevenue">₹0</div>
+            <div class="kpi-sub" id="kpiApprovedOrdersSub">0 approved / delivered orders</div>
+          </div>
+
+          <div class="kpi-card danger">
+            <div class="kpi-label">Shop & Staff Expenses</div>
+            <div class="kpi-value" id="kpiTotalExpenses">₹0</div>
+            <div class="kpi-sub" id="kpiExpenseBreakdownSub">Shop bills + approved claims</div>
+          </div>
+
+          <div class="kpi-card amber">
+            <div class="kpi-label">Pending Rx & Unlisted</div>
+            <div class="kpi-value" id="kpiPendingActionCount">0</div>
+            <div class="kpi-sub">Orders & item requests awaiting review</div>
+          </div>
+
+          <div class="kpi-card slate">
+            <div class="kpi-label">Net Store Balance</div>
+            <div class="kpi-value" id="kpiNetProfit">₹0</div>
+            <div class="kpi-sub">Revenue minus recorded expenses</div>
+          </div>
+        </div>
+
+        <!-- Action Center & Today's Staff Attendance -->
+        <div class="grid-2" style="align-items:start;">
+          <!-- Priority Action Queue -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h2 style="font-size:1.08rem; font-weight:800;">Priority Approval Alerts</h2>
+              <span class="badge badge-blue">Real-Time ERP</span>
+            </div>
+
+            <div id="priorityAlertsList">
+              <p class="text-muted" style="font-size:0.84rem;">Checking store queues...</p>
+            </div>
+          </div>
+
+          <!-- Today's Staff Attendance Snapshot -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Today's Staff Attendance</h2>
+                <p class="text-muted" style="font-size:0.77rem;" id="todayDateSubtitle">Date: --</p>
+              </div>
+              <a href="hr-payroll.html" class="btn btn-outline btn-sm">HR & Payroll →</a>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Staff Member</th>
+                    <th>Punch In</th>
+                    <th>Punch Out</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="todayAttendanceBody">
+                  <tr><td colspan="4" class="text-muted" style="text-align:center;">Loading staff roster...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Customer Orders Preview -->
+        <div class="card mt-4">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:1.08rem; font-weight:800;">Latest Nanded Customer Orders</h2>
+            <a href="orders-rx.html" class="btn btn-outline btn-sm">Open Full Order Desk →</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer & Pincode</th>
+                  <th>Order Type</th>
+                  <th>Est. Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="5" class="text-muted" style="text-align:center;">Loading latest orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
     </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <button type="button" id="floatingWaBtn" class="floating-wa-btn" title="Chat with MedForest Pharmacist on WhatsApp">
-    💬
-  </button>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-bottom-nav storefront-only">
-    <a href="index.html" class="mobile-bottom-link active">
-      <span class="mobile-bottom-icon">🏠</span>
-      <span>Home</span>
-    </a>
-    <a href="products.html" class="mobile-bottom-link">
-      <span class="mobile-bottom-icon">💊</span>
-      <span>Store</span>
-    </a>
-    <a href="promotions.html" class="mobile-bottom-link">
-      <span class="mobile-bottom-icon">🏷️</span>
-      <span>Offers</span>
-    </a>
-    <a href="cx/cart-checkout.html" class="mobile-bottom-link">
-      <span class="mobile-bottom-icon">🛒</span>
-      <span class="mobile-bottom-badge" data-cart-count>0</span>
-      <span>Cart</span>
-    </a>
-    <a href="cx/dashboard.html" class="mobile-bottom-link">
-      <span class="mobile-bottom-icon">👤</span>
-      <span>Account</span>
-    </a>
-  </nav>
+  </div>
 
   <script type="module">
-    import { listenCollection, logoutUser, watchAuth } from "./js/firebase-core.js";
     import {
-      addToCart,
-      calcDiscountPercent,
+      listenCollection,
+      loginStaffOrOwner,
+      logoutUser,
+      resolvePortalRole,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
       formatINR,
-      inquireProductOnWhatsApp,
-      openWhatsAppChat
-    } from "./js/app-utils.js";
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
 
-    const DEFAULT_BANNERS = [
-      {
-        title: "Up to 20% Off on Monthly Chronic Care",
-        tag: "Nanded Care",
-        description: "Save on regular blood pressure, diabetes, cardiac & thyroid courses with free local delivery.",
-        imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
-        linkUrl: "cx/regular-meds.html"
-      },
-      {
-        title: "Dermatologist-Approved Skin & Hair Fest",
-        tag: "Derma & Skin",
-        description: "Flat 15% savings on Cetaphil, Bioderma, Sebamed, La Roche-Posay & daily sunscreens.",
-        imageUrl: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
-        linkUrl: "products.html?cat=Derma%20%26%20Skin"
-      },
-      {
-        title: "Need an Unlisted Medicine in Nanded?",
-        tag: "Express Sourcing",
-        description: "Snap a photo of any pack with MRP in our portal — our Nanded team arranges it fast.",
-        imageUrl: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=800&q=80",
-        linkUrl: "cx/dashboard.html#unlisted"
+    initPortalSidebar();
+
+    let allOrders = [];
+    let allUnlisted = [];
+    let allStaff = [];
+    let allAttendance = [];
+    let allLeaves = [];
+    let allClaims = [];
+    let allShopExpenses = [];
+    let allLeads = [];
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+    const errorBox = document.getElementById("loginErrorBox");
+
+    document.getElementById("todayDateSubtitle").textContent = `Nanded Store Shift: ${formatReadableDate(todayISO())}`;
+
+    // Unified Staff & Owner Login Form
+    document.getElementById("staffOwnerLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginSubmitBtn");
+      errorBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Verifying Credentials...";
+
+      try {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const roleInfo = await loginStaffOrOwner(email, password);
+
+        if (roleInfo.role === "staff") {
+          showToast(`Welcome ${roleInfo.name}! Opening Staff Portal...`, "success");
+          window.location.href = "../staff/dashboard.html";
+          return;
+        }
+        showToast("Welcome Owner Admin!", "success");
+      } catch (err) {
+        errorBox.textContent = err.message || "Invalid email or password.";
+        errorBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to Portal →";
       }
-    ];
+    });
 
-    const SEED_PRODUCTS = [
-      {
-        id: "seed-1",
-        name: "Cetaphil Gentle Skin Cleanser 250ml",
-        brand: "Galderma",
-        category: "Derma & Skin",
-        mrp: 685,
-        price: 589,
-        isNew: true,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: "seed-2",
-        name: "Accu-Chek Active Blood Glucose Strips (50s)",
-        brand: "Roche Diabetes",
-        category: "Diabetic & Cardiac Care",
-        mrp: 1149,
-        price: 965,
-        isNew: false,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: "seed-3",
-        name: "Ensure Diabetes Care Vanilla Jar 400g",
-        brand: "Abbott Nutrition",
-        category: "Vitamins & Nutrition",
-        mrp: 845,
-        price: 735,
-        isNew: true,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: "seed-4",
-        name: "Omron HEM-7120 Automatic BP Monitor",
-        brand: "Omron Healthcare",
-        category: "Devices & Ortho",
-        mrp: 2340,
-        price: 1890,
-        isNew: false,
-        inStock: true,
-        imageUrl: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=500&q=80"
-      }
-    ];
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
 
-    let activeProducts = [...SEED_PRODUCTS];
-    let selectedCategory = "ALL";
-
-    function renderPromotions(banners) {
-      const list = banners.length > 0 ? banners.filter((b) => b.active !== false).slice(0, 3) : DEFAULT_BANNERS;
-      const grid = document.getElementById("homePromoBannersGrid");
-      grid.innerHTML = list
-        .map(
-          (b) => `
-          <a href="${b.linkUrl || "promotions.html"}" class="promo-banner-card">
-            <img src="${b.imageUrl || DEFAULT_BANNERS[0].imageUrl}" alt="${b.title}" class="promo-banner-img" loading="lazy" />
-            <div class="promo-banner-body">
-              <span class="badge badge-blue">${b.tag || "Store Offer"}</span>
-              <h3 class="promo-banner-title">${b.title}</h3>
-              <p class="promo-banner-desc">${b.description || ""}</p>
-            </div>
-          </a>
-        `
-        )
-        .join("");
-    }
-
-    function renderHomeProducts() {
-      const grid = document.getElementById("homeProductsGrid");
-      const filtered = activeProducts.filter(
-        (p) => p.inStock !== false && (selectedCategory === "ALL" || p.category === selectedCategory)
-      );
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">
-          <p class="font-bold">No products listed in this category yet.</p>
-          <a href="cx/dashboard.html#unlisted" class="btn btn-blue btn-sm mt-2">Request This Item via Photo + MRP</a>
-        </div>`;
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
         return;
       }
 
-      grid.innerHTML = filtered
-        .slice(0, 8)
-        .map((p) => {
-          const disc = calcDiscountPercent(p.mrp, p.price);
-          return `
-            <div class="product-card">
-              <div>
-                <div class="product-thumb-wrap">
-                  ${disc > 0 ? `<span class="product-discount-tag">${disc}% OFF</span>` : ""}
-                  ${p.isNew ? `<span class="product-new-tag">NEW</span>` : ""}
-                  <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"}" alt="${p.name}" loading="lazy" />
-                </div>
-                <div class="product-brand">${p.brand || "MedForest Verified"}</div>
-                <h3 class="product-title">${p.name}</h3>
-              </div>
-              <div>
-                <div class="product-price-row">
-                  <span class="price-selling">${formatINR(p.price)}</span>
-                  ${p.mrp > p.price ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
-                </div>
-                <div class="product-actions-row">
-                  <button type="button" class="btn btn-blue btn-sm" data-add-id="${p.id}">+ Add to Cart</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-wa-id="${p.id}" title="Inquire on WhatsApp">💬</button>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
 
-      grid.querySelectorAll("[data-add-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = activeProducts.find((x) => x.id === btn.dataset.addId);
-          if (item) addToCart(item, 1);
-        });
+      if (roleInfo.role === "staff") {
+        window.location.href = "../staff/dashboard.html";
+        return;
+      }
+
+      // Role is Founder / Owner Admin
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+      startRealtimeCommandStreams();
+    });
+
+    function startRealtimeCommandStreams() {
+      listenCollection("orders", (items) => {
+        allOrders = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        recomputeExecutiveDashboard();
       });
 
-      grid.querySelectorAll("[data-wa-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = activeProducts.find((x) => x.id === btn.dataset.waId);
-          if (item) inquireProductOnWhatsApp(item);
-        });
+      listenCollection("unlisted_requests", (items) => {
+        allUnlisted = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("staff", (items) => {
+        allStaff = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("attendance", (items) => {
+        allAttendance = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("leaves", (items) => {
+        allLeaves = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("reimbursements", (items) => {
+        allClaims = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("shop_expenses", (items) => {
+        allShopExpenses = items;
+        recomputeExecutiveDashboard();
+      });
+
+      listenCollection("opportunities", (items) => {
+        allLeads = items;
+        recomputeExecutiveDashboard();
       });
     }
 
-    // Category filter buttons
-    document.querySelectorAll("#homeCategoryPills .cat-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#homeCategoryPills .cat-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        selectedCategory = pill.dataset.cat;
-        renderHomeProducts();
-      });
-    });
+    function recomputeExecutiveDashboard() {
+      const approvedOrders = allOrders.filter((o) => ["approved", "delivered"].includes(o.status));
+      const revenue = approvedOrders.reduce((sum, o) => sum + (Number(o.finalAmount) || Number(o.grandTotal) || 0), 0);
 
-    // Global Search Form
-    document.getElementById("globalSearchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = document.getElementById("globalSearchInput").value.trim();
-      window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : "products.html";
-    });
+      const shopExpTotal = allShopExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const approvedClaimsTotal = allClaims
+        .filter((c) => c.status === "approved")
+        .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+      const totalExpenses = shopExpTotal + approvedClaimsTotal;
 
-    // WhatsApp Triggers
-    document.getElementById("heroWhatsappRxBtn").addEventListener("click", () => openWhatsAppChat());
-    document.getElementById("floatingWaBtn").addEventListener("click", () => openWhatsAppChat());
+      const pendingOrders = allOrders.filter((o) => (o.status || "pending") === "pending");
+      const pendingUnlisted = allUnlisted.filter((u) => (u.status || "pending") === "pending");
+      const pendingLeaves = allLeaves.filter((l) => (l.status || "pending") === "pending");
+      const pendingClaims = allClaims.filter((c) => (c.status || "pending") === "pending");
+      const newLeads = allLeads.filter((lead) => (lead.status || "new") === "new");
 
-    // Header Login vs Profile Dropdown Toggle
-    const loginBtn = document.getElementById("headerCustomerLoginBtn");
-    const profileWrap = document.getElementById("headerProfileMenuWrap");
-    const profileTrigger = document.getElementById("headerProfileTriggerBtn");
-    const profileDropdown = document.getElementById("headerProfileDropdown");
+      // KPIs
+      document.getElementById("kpiTotalRevenue").textContent = formatINR(revenue);
+      document.getElementById("kpiApprovedOrdersSub").textContent = `${approvedOrders.length} approved / delivered order(s)`;
+      document.getElementById("kpiTotalExpenses").textContent = formatINR(totalExpenses);
+      document.getElementById("kpiExpenseBreakdownSub").textContent = `${formatINR(shopExpTotal)} shop + ${formatINR(approvedClaimsTotal)} staff claims`;
+      document.getElementById("kpiPendingActionCount").textContent = pendingOrders.length + pendingUnlisted.length;
+      document.getElementById("kpiNetProfit").textContent = formatINR(revenue - totalExpenses);
 
-    profileTrigger?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      profileDropdown.classList.toggle("open");
-    });
+      // Sidebar Badges
+      document.getElementById("navPendingRxBadge").textContent = pendingOrders.length;
+      document.getElementById("navUnlistedBadge").textContent = pendingUnlisted.length;
+      document.getElementById("navHrPendingBadge").textContent = pendingLeaves.length + pendingClaims.length;
+      document.getElementById("navLeadsBadge").textContent = newLeads.length;
 
-    document.addEventListener("click", (e) => {
-      if (profileWrap && !profileWrap.contains(e.target)) {
-        profileDropdown?.classList.remove("open");
+      // Priority Alerts List
+      const alertsBox = document.getElementById("priorityAlertsList");
+      const alerts = [];
+      if (pendingOrders.length > 0) {
+        alerts.push({
+          title: `${pendingOrders.length} Customer Order(s) / Prescription(s) Awaiting Pharmacist Verification`,
+          link: "orders-rx.html",
+          btn: "Verify Rx →",
+          urgent: true
+        });
       }
-    });
+      if (pendingUnlisted.length > 0) {
+        alerts.push({
+          title: `${pendingUnlisted.length} Unlisted Product Request(s) Submitted by Customers`,
+          link: "cms-products.html",
+          btn: "Review Items →",
+          urgent: true
+        });
+      }
+      if (pendingClaims.length > 0) {
+        alerts.push({
+          title: `${pendingClaims.length} Staff Expense Reimbursement Claim(s) Pending`,
+          link: "hr-payroll.html",
+          btn: "Inspect Claims →",
+          urgent: false
+        });
+      }
+      if (pendingLeaves.length > 0) {
+        alerts.push({
+          title: `${pendingLeaves.length} Staff Leave Application(s) Pending Approval`,
+          link: "hr-payroll.html",
+          btn: "Review Leaves →",
+          urgent: false
+        });
+      }
+      if (newLeads.length > 0) {
+        alerts.push({
+          title: `${newLeads.length} New Franchise / Vendor / Job Inquiry Received`,
+          link: "expenses-franchises.html",
+          btn: "View Leads →",
+          urgent: false
+        });
+      }
 
-    document.getElementById("headerCustomerLogoutBtn")?.addEventListener("click", () => {
-      logoutUser("index.html");
-    });
-
-    watchAuth((user) => {
-      if (user) {
-        loginBtn.classList.add("hidden");
-        profileWrap.classList.remove("hidden");
-        const firstName = (user.displayName || "My Account").split(" ")[0];
-        document.getElementById("headerCustomerShortName").textContent = firstName;
+      if (alerts.length === 0) {
+        alertsBox.innerHTML = `<div class="card-flat" style="background:var(--bg-emerald-tint); border-color:var(--primary-border); font-size:0.84rem; font-weight:700; color:var(--primary);">
+          ✓ All store queues, prescriptions, and HR approvals are up to date!
+        </div>`;
       } else {
-        loginBtn.classList.remove("hidden");
-        profileWrap.classList.add("hidden");
+        alertsBox.innerHTML = alerts
+          .map(
+            (a) => `
+            <div class="alert-strip-box ${a.urgent ? "urgent" : ""}">
+              <span style="font-size:0.83rem; font-weight:700;">${a.title}</span>
+              <a href="${a.link}" class="btn btn-blue btn-sm">${a.btn}</a>
+            </div>
+          `
+          )
+          .join("");
       }
-    });
 
-    // Real-time Firestore Streams
-    renderPromotions(DEFAULT_BANNERS);
-    renderHomeProducts();
-
-    listenCollection("promotions", (items) => {
-      if (items.length > 0) renderPromotions(items);
-    });
-
-    listenCollection("products", (items) => {
-      if (items.length > 0) {
-        activeProducts = items;
-        renderHomeProducts();
+      // Today's Staff Attendance Table
+      const today = todayISO();
+      const activeStaff = allStaff.filter((s) => s.status === "active");
+      const attBody = document.getElementById("todayAttendanceBody");
+      if (activeStaff.length === 0) {
+        attBody.innerHTML = `<tr><td colspan="4" class="text-muted" style="text-align:center;">No active staff members added yet.</td></tr>`;
+      } else {
+        attBody.innerHTML = activeStaff
+          .map((st) => {
+            const log = allAttendance.find((a) => a.staffId === st.id && a.date === today);
+            return `
+              <tr>
+                <td>
+                  <div class="font-bold">${st.name}</div>
+                  <div class="text-muted" style="font-size:0.73rem;">${st.designation || "Staff"}</div>
+                </td>
+                <td class="font-bold">${log?.punchIn || "--:--"}</td>
+                <td class="font-bold">${log?.punchOut || "--:--"}</td>
+                <td>
+                  <span class="badge ${log?.punchIn ? "badge-emerald" : "badge-slate"}">
+                    ${log?.punchIn ? "Present" : "Not Punched"}
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
       }
-    });
+
+      // Latest Orders Table
+      const ordBody = document.getElementById("recentOrdersBody");
+      if (allOrders.length === 0) {
+        ordBody.innerHTML = `<tr><td colspan="5" class="text-muted" style="text-align:center;">No customer orders yet.</td></tr>`;
+      } else {
+        ordBody.innerHTML = allOrders
+          .slice(0, 6)
+          .map((o) => {
+            const st = o.status || "pending";
+            const badge =
+              st === "approved" || st === "delivered"
+                ? "badge-emerald"
+                : st === "declined"
+                ? "badge-rose"
+                : "badge-amber";
+            return `
+              <tr>
+                <td>
+                  <div class="font-bold">${o.customerName}</div>
+                  <div class="text-muted" style="font-size:0.73rem;">PIN ${o.pincode} • ${o.customerPhone}</div>
+                </td>
+                <td>${o.hasPrescription ? "📎 Rx + Cart" : "🛒 Wellness"}</td>
+                <td class="font-extrabold">${formatINR(o.finalAmount || o.grandTotal)}</td>
+                <td><span class="badge ${badge}">${st.toUpperCase()}</span></td>
+                <td><a href="orders-rx.html" class="btn btn-outline btn-sm">Open</a></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
   </script>
 </body>
 </html>
