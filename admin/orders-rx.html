@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders & Prescription Verification Desk | MedForest Owner Admin</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .admin-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .admin-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .admin-pill.active,
+    .admin-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .rx-decision-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .rx-action-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 768px) {
+      .rx-action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Owner Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+      <span class="badge badge-slate">MedForest Owner ERP</span>
+      <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Owner Authentication Required</h1>
+      <p class="text-muted mt-1" style="font-size:0.83rem;">
+        Sign in with the Founder account to review Nanded customer prescriptions and approve orders.
+      </p>
+      <a href="index.html" class="btn btn-primary btn-lg btn-block mt-3">Go to Admin Login →</a>
+    </div>
+  </div>
+
+  <!-- Authenticated Owner ERP Shell -->
+  <div id="adminPortalApp" class="portal-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
+
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+            <span class="sidebar-badge" id="navPendingOrdersBadge">0</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link">
+            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Pharmacist Order & Prescription Verification</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <div class="user-chip">
+            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Filter Tabs & Search -->
+        <div class="admin-filter-row">
+          <div class="admin-pills" id="adminOrderStatusTabs">
+            <button type="button" class="admin-pill active" data-status="pending">⏳ Pending Verification</button>
+            <button type="button" class="admin-pill" data-status="approved">✓ Approved (Billed)</button>
+            <button type="button" class="admin-pill" data-status="delivered">📦 Delivered</button>
+            <button type="button" class="admin-pill" data-status="declined">✕ Declined</button>
+            <button type="button" class="admin-pill" data-status="ALL">All Orders</button>
+          </div>
+
+          <input
+            type="text"
+            id="adminOrderSearch"
+            class="form-control"
+            style="max-width:260px;"
+            placeholder="Search order #, name, phone, pincode..."
+          />
+        </div>
+
+        <!-- Orders Verification Feed -->
+        <div id="adminOrdersFeed">
+          <div class="card" style="text-align:center;">
+            <p class="text-muted" style="font-size:0.85rem;">Loading customer orders & prescriptions...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Prescription Zoom Lightbox Modal -->
+  <div class="modal-backdrop" id="adminRxLightbox">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Doctor Prescription Inspection</h3>
+        <div style="display:flex; gap:8px;">
+          <a id="adminRxOpenTabLink" href="#" target="_blank" class="btn btn-outline btn-sm">Open Full Image ↗</a>
+          <button type="button" id="closeAdminRxModal" class="btn btn-secondary btn-sm">✕ Close</button>
+        </div>
+      </div>
+      <img id="adminRxModalImg" src="" alt="Prescription Full View" style="width:100%; border-radius:12px; border:1px solid var(--border-color);" />
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      listenCollection,
+      logoutUser,
+      resolvePortalRole,
+      updateRecord,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let allOrders = [];
+    let selectedStatus = "pending";
+    let searchQuery = "";
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo || roleInfo.role !== "admin") {
+        window.location.href = roleInfo?.role === "staff" ? "../staff/dashboard.html" : "index.html";
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      listenCollection("orders", (items) => {
+        allOrders = items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        const pendingCount = allOrders.filter((o) => (o.status || "pending") === "pending").length;
+        document.getElementById("navPendingOrdersBadge").textContent = pendingCount;
+        renderAdminOrders();
+      });
+    });
+
+    function renderAdminOrders() {
+      const container = document.getElementById("adminOrdersFeed");
+      const q = searchQuery.toLowerCase();
+
+      const filtered = allOrders.filter((o) => {
+        const matchStatus = selectedStatus === "ALL" || (o.status || "pending") === selectedStatus;
+        const matchText =
+          !q ||
+          (o.orderNumber || "").toLowerCase().includes(q) ||
+          (o.customerName || "").toLowerCase().includes(q) ||
+          (o.customerPhone || "").toLowerCase().includes(q) ||
+          (o.pincode || "").toLowerCase().includes(q);
+        return matchStatus && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding:36px 20px;">
+            <p class="font-bold" style="font-size:0.98rem;">No orders in this filter.</p>
+            <p class="text-muted mt-1" style="font-size:0.83rem;">Switch status tabs above to view other Nanded orders.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((o) => {
+        const st = o.status || "pending";
+        const items = Array.isArray(o.items) ? o.items : [];
+        const badgeClass =
+          st === "approved" || st === "delivered"
+            ? "badge-emerald"
+            : st === "declined"
+            ? "badge-rose"
+            : "badge-amber";
+
+        const defaultBill =
+          o.approvedFinalAmount !== null && o.approvedFinalAmount !== undefined
+            ? o.approvedFinalAmount
+            : o.estimatedTotal || "";
+
+        return `
+          <div class="order-card">
+            <div class="order-card-header">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <strong style="font-size:1.05rem;">#${o.orderNumber || o.id.slice(0, 6).toUpperCase()}</strong>
+                  <span class="badge ${badgeClass}">${st.toUpperCase()}</span>
+                  ${o.rxImageUrl ? `<span class="badge badge-emerald">📎 Prescription Attached</span>` : `<span class="badge badge-slate">OTC / Cart Only</span>`}
+                </div>
+                <div class="text-muted mt-1" style="font-size:0.8rem;">
+                  <strong>${o.customerName}</strong> • 📞 ${o.customerPhone || "N/A"} • 📍 ${o.address}, Nanded - <strong>${o.pincode}</strong>
+                </div>
+                <div class="text-muted" style="font-size:0.75rem; margin-top:2px;">
+                  Placed: ${formatReadableDate(o.createdAt)} • ${o.fulfillmentMode || "Nanded Delivery"} • ${o.paymentMode || "COD/UPI"}
+                </div>
+              </div>
+
+              <div style="text-align:right;">
+                <div class="text-muted" style="font-size:0.72rem; font-weight:700;">ESTIMATED CART</div>
+                <strong style="font-size:1.1rem;">${formatINR(o.estimatedTotal || 0)}</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
+              ${
+                o.rxImageUrl
+                  ? `<div>
+                      <img src="${o.rxImageUrl}" alt="Rx" class="order-rx-preview" data-inspect-rx="${o.rxImageUrl}" />
+                      <div class="text-primary font-bold" style="font-size:0.7rem; text-align:center; margin-top:4px; cursor:pointer;" data-inspect-rx="${o.rxImageUrl}">
+                        🔍 Inspect Rx
+                      </div>
+                    </div>`
+                  : ""
+              }
+
+              <div style="flex:1; min-width:250px;">
+                ${
+                  o.notes
+                    ? `<div class="card-flat" style="background:var(--bg-amber-tint); border-color:#fde68a; font-size:0.8rem; margin-bottom:10px;">
+                        <strong>Customer / Refill Note:</strong> ${o.notes}
+                      </div>`
+                    : ""
+                }
+
+                ${
+                  items.length > 0
+                    ? `<div class="table-wrap">
+                        <table class="data-table">
+                          <thead>
+                            <tr>
+                              <th>Item</th>
+                              <th>Qty</th>
+                              <th>Offer Price</th>
+                              <th>Subtotal</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${items.map((it) => `
+                              <tr>
+                                <td class="font-bold">${it.name}</td>
+                                <td>${it.qty}</td>
+                                <td>${formatINR(it.price)}</td>
+                                <td>${formatINR(it.price * it.qty)}</td>
+                              </tr>
+                            `).join("")}
+                          </tbody>
+                        </table>
+                      </div>`
+                    : `<p class="text-muted" style="font-size:0.82rem;"><em>Rx-only inquiry — enter verified medicine bill amount below.</em></p>`
+                }
+              </div>
+            </div>
+
+            <!-- Pharmacist Verification & Approval / Decline Control Panel -->
+            <div class="rx-decision-panel">
+              <div class="rx-action-grid">
+                <div>
+                  <label class="form-label" style="font-size:0.74rem;">Final Verified Bill (₹)</label>
+                  <input
+                    type="number"
+                    id="billInput_${o.id}"
+                    class="form-control"
+                    min="0"
+                    value="${defaultBill}"
+                    placeholder="Enter ₹ bill"
+                  />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:0.74rem;">Pharmacist Note / Decline Reason (Sent to CX)</label>
+                  <input
+                    type="text"
+                    id="remarkInput_${o.id}"
+                    class="form-control"
+                    value="${o.adminRemark || ""}"
+                    placeholder="e.g., Verified & packed for CIDCO dispatch OR Decline reason (expired Rx / out of stock)..."
+                  />
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" data-approve-order="${o.id}">
+                    ✓ Approve & Send Bill
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" data-decline-order="${o.id}">
+                    ✕ Decline
+                  </button>
+                  ${
+                    st === "approved"
+                      ? `<button type="button" class="btn btn-secondary btn-sm" data-deliver-order="${o.id}">
+                          📦 Mark Delivered
+                        </button>`
+                      : ""
+                  }
+                  <button type="button" class="btn btn-whatsapp btn-sm" data-wa-cx="${o.id}">
+                    💬 WhatsApp CX
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Inspect Rx Lightbox
+      container.querySelectorAll("[data-inspect-rx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const url = el.dataset.inspectRx;
+          document.getElementById("adminRxModalImg").src = url;
+          document.getElementById("adminRxOpenTabLink").href = url;
+          document.getElementById("adminRxLightbox").classList.add("active");
+        });
+      });
+
+      // Approve Order
+      container.querySelectorAll("[data-approve-order]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.approveOrder;
+          const order = allOrders.find((x) => x.id === id);
+          if (!order) return;
+
+          const billVal = Number(document.getElementById(`billInput_${id}`).value);
+          const remark = document.getElementById(`remarkInput_${id}`).value.trim();
+
+          if (isNaN(billVal) || billVal < 0) {
+            showToast("Enter a valid final bill amount in ₹.", "error");
+            return;
+          }
+
+          btn.disabled = true;
+          try {
+            await updateRecord("orders", id, {
+              status: "approved",
+              approvedFinalAmount: billVal,
+              adminRemark: remark || "Verified by MedForest Pharmacist, Nanded."
+            });
+
+            if (order.customerUid) {
+              await addRecord("notifications", {
+                customerUid: order.customerUid,
+                type: "order",
+                title: `Order #${order.orderNumber || id.slice(0, 6)} Approved!`,
+                message: `Your prescription/order has been verified by our Nanded pharmacist. Final Payable Bill: ${formatINR(billVal)}. ${remark}`,
+                read: false
+              });
+            }
+
+            showToast(`Order #${order.orderNumber} approved & customer notified!`, "success");
+          } catch (err) {
+            showToast(err.message || "Update failed.", "error");
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Decline Order (Requires Reason)
+      container.querySelectorAll("[data-decline-order]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.declineOrder;
+          const order = allOrders.find((x) => x.id === id);
+          if (!order) return;
+
+          const remark = document.getElementById(`remarkInput_${id}`).value.trim();
+          if (!remark) {
+            showToast("Please enter a clear Pharmacist Decline Reason first.", "error");
+            document.getElementById(`remarkInput_${id}`).focus();
+            return;
+          }
+
+          btn.disabled = true;
+          try {
+            await updateRecord("orders", id, {
+              status: "declined",
+              adminRemark: remark
+            });
+
+            if (order.customerUid) {
+              await addRecord("notifications", {
+                customerUid: order.customerUid,
+                type: "order",
+                title: `Order #${order.orderNumber || id.slice(0, 6)} Declined`,
+                message: `Pharmacist Note: ${remark}`,
+                read: false
+              });
+            }
+
+            showToast(`Order #${order.orderNumber} declined with reason.`, "success");
+          } catch (err) {
+            showToast(err.message || "Update failed.", "error");
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Mark Delivered
+      container.querySelectorAll("[data-deliver-order]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.deliverOrder;
+          const order = allOrders.find((x) => x.id === id);
+          await updateRecord("orders", id, { status: "delivered" });
+          if (order?.customerUid) {
+            await addRecord("notifications", {
+              customerUid: order.customerUid,
+              type: "order",
+              title: `Order #${order.orderNumber || id.slice(0, 6)} Delivered`,
+              message: "Thank you for choosing MedForest Chemist & Lifestyle, Nanded!",
+              read: false
+            });
+          }
+          showToast("Order marked as Delivered!", "success");
+        });
+      });
+
+      // WhatsApp Customer Directly
+      container.querySelectorAll("[data-wa-cx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.waCx;
+          const order = allOrders.find((x) => x.id === id);
+          if (!order) return;
+          const cleanPhone = String(order.customerPhone || "").replace(/\D/g, "");
+          const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+          const bill = document.getElementById(`billInput_${id}`).value || order.estimatedTotal || 0;
+          const remark = document.getElementById(`remarkInput_${id}`).value.trim();
+          const msg = encodeURIComponent(
+            `Hello ${order.customerName},\nUpdate from *MedForest Chemist & Lifestyle, Nanded* regarding your Order *#${order.orderNumber}*:\n*Status:* ${(order.status || "Verified").toUpperCase()}\n*Final Bill:* ₹${bill}\n${remark ? `*Note:* ${remark}` : ""}`
+          );
+          if (waPhone) {
+            window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank");
+          } else {
+            showToast("Customer phone number not available on this order.", "error");
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll("#adminOrderStatusTabs .admin-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#adminOrderStatusTabs .admin-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedStatus = pill.dataset.status;
+        renderAdminOrders();
+      });
+    });
+
+    document.getElementById("adminOrderSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderAdminOrders();
+    });
+
+    const rxModal = document.getElementById("adminRxLightbox");
+    document.getElementById("closeAdminRxModal").addEventListener("click", () => rxModal.classList.remove("active"));
+    rxModal.addEventListener("click", (e) => {
+      if (e.target === rxModal) rxModal.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
