@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Attendance & Shift Dashboard | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- Staff / Owner Email Login Gate -->
+  <div id="staffLoginGate" class="auth-gate-wrap">
+    <div class="auth-gate-card">
+      <div style="text-align:center;">
+        <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+        <span class="badge badge-slate">MedForest Nanded HR & Operations</span>
+        <h1 style="font-size:1.4rem; font-weight:800; margin-top:10px;">Staff Portal Sign In</h1>
+        <p class="text-muted mt-1" style="font-size:0.83rem;">
+          Log in with your official MedForest employee credentials to punch shift attendance, apply for leaves, and submit expense claims.
+        </p>
+      </div>
+
+      <form id="staffLoginForm" class="mt-3">
+        <div class="form-group">
+          <label class="form-label" for="staffLoginEmail">Official Email ID</label>
+          <input type="email" id="staffLoginEmail" class="form-control" required placeholder="staff@medforestchemist.in" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="staffLoginPass">Password</label>
+          <input type="password" id="staffLoginPass" class="form-control" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="staffLoginSubmitBtn" class="btn btn-primary btn-block btn-lg">
+          Sign In to Staff Portal →
+        </button>
+      </form>
+
+      <div class="mt-3" style="display:flex; justify-content:space-between; font-size:0.8rem;">
+        <a href="../index.html" class="text-muted font-bold">← Storefront</a>
+        <a href="../admin/index.html" class="text-primary font-bold">Owner Admin Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Staff Portal Shell -->
+  <div id="staffPortalApp" class="portal-shell hidden">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Staff HR Portal</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-staff" id="staffRoleChip">Pharmacy Staff</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Attendance & HR</div>
+          <a href="dashboard.html" class="sidebar-link active">
+            <span class="sidebar-link-left">⏱️ Punch-In & Attendance</span>
+          </a>
+          <a href="leaves.html" class="sidebar-link">
+            <span class="sidebar-link-left">📅 Leave Requests & PL</span>
+          </a>
+
+          <div class="sidebar-section-label">Claims & Payroll</div>
+          <a href="reimbursements.html" class="sidebar-link">
+            <span class="sidebar-link-left">🧾 Expense Claims</span>
+          </a>
+          <a href="payroll-docs.html" class="sidebar-link">
+            <span class="sidebar-link-left">📄 Salary Slip & Offer Letter</span>
+          </a>
+
+          <div class="sidebar-section-label">Quick Links</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🏠 Public Website</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="staffLogoutBtn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Daily Attendance & Shift Tracker</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <span class="badge badge-emerald" id="todayDateBadge">--</span>
+          <div class="user-chip">
+            <div class="user-avatar" id="staffAvatarInitials">ST</div>
+            <span class="user-chip-name" id="staffDisplayName">Staff Member</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Daily Punch-In / Punch-Out Hero Card -->
+        <div class="punch-box">
+          <div>
+            <span class="badge badge-emerald" id="shiftStatusBadge">Shift Not Started</span>
+            <h2 style="font-size:1.3rem; font-weight:800; margin-top:8px;" id="welcomeStaffHeading">
+              Welcome back!
+            </h2>
+            <p class="text-muted mt-1" style="font-size:0.83rem;" id="shiftDetailLine">
+              Record your shift start and end times accurately for monthly payroll calculation.
+            </p>
+          </div>
+
+          <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+            <div class="live-clock-display" id="liveShiftClock">00:00:00</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="punchInBtn" class="btn btn-primary">
+                ▶ Punch In (Start Shift)
+              </button>
+              <button type="button" id="punchOutBtn" class="btn btn-secondary" disabled>
+                ⏹ Punch Out (End Shift)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Attendance & Leave KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Days Present (This Month)</div>
+            <div class="kpi-value" id="kpiPresentDays">0</div>
+            <div class="kpi-sub" id="kpiMonthName">Current Month</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Paid Leave (PL) Balance</div>
+            <div class="kpi-value" id="kpiPlBalance">0 Days</div>
+            <div class="kpi-sub">Allocated by Management</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Approved Claims Bucket</div>
+            <div class="kpi-value" id="kpiApprovedClaims">₹0</div>
+            <div class="kpi-sub">Added to next salary</div>
+          </div>
+          <div class="kpi-card slate">
+            <div class="kpi-label">Assigned Shift</div>
+            <div class="kpi-value" style="font-size:1.15rem;" id="kpiShiftWindow">9:00 AM – 6:00 PM</div>
+            <div class="kpi-sub" id="kpiDesignation">Pharmacist / Store Staff</div>
+          </div>
+        </div>
+
+        <!-- Monthly Attendance Log Table -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:1.08rem; font-weight:800;">My Monthly Attendance Log</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Real-time punch-in and punch-out records synced with Owner Payroll.</p>
+            </div>
+            <a href="leaves.html" class="btn btn-outline btn-sm">+ Apply for Leave</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Punch In</th>
+                  <th>Punch Out</th>
+                  <th>Worked Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <tr>
+                  <td colspan="5" class="text-muted" style="text-align:center;">Loading attendance records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      listenCollection,
+      loginStaffOrOwner,
+      logoutUser,
+      resolvePortalRole,
+      setRecord,
+      updateRecord,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast,
+      todayISO
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let staffProfile = null;
+    let todayRecord = null;
+    let monthAttendance = [];
+
+    const loginGate = document.getElementById("staffLoginGate");
+    const portalApp = document.getElementById("staffPortalApp");
+
+    // Live Digital Clock
+    function startLiveClock() {
+      const clockEl = document.getElementById("liveShiftClock");
+      const update = () => {
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      };
+      update();
+      setInterval(update, 1000);
+    }
+    startLiveClock();
+
+    document.getElementById("todayDateBadge").textContent = formatReadableDate(todayISO());
+
+    // Login Form Submit
+    document.getElementById("staffLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("staffLoginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying Credentials...";
+
+      try {
+        const email = document.getElementById("staffLoginEmail").value;
+        const pass = document.getElementById("staffLoginPass").value;
+        const info = await loginStaffOrOwner(email, pass);
+        if (info.role === "admin") {
+          window.location.href = "../admin/index.html";
+          return;
+        }
+        showToast(`Welcome, ${info.name}!`, "success");
+      } catch (err) {
+        showToast(err.message || "Invalid staff email or password.", "error");
+        btn.disabled = false;
+        btn.textContent = "Sign In to Staff Portal →";
+      }
+    });
+
+    document.getElementById("staffLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    function formatTimeFromISO(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+
+    function calcWorkedHours(inISO, outISO) {
+      if (!inISO || !outISO) return "In Progress";
+      const diffMs = new Date(outISO) - new Date(inISO);
+      if (diffMs <= 0) return "-";
+      const hrs = Math.floor(diffMs / 3600000);
+      const mins = Math.round((diffMs % 3600000) / 60000);
+      return `${hrs}h ${mins}m`;
+    }
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      if (roleInfo.role === "admin") {
+        window.location.href = "../admin/index.html";
+        return;
+      }
+
+      staffProfile = roleInfo;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      const initials = (roleInfo.name || "ST")
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      document.getElementById("staffAvatarInitials").textContent = initials;
+      document.getElementById("staffDisplayName").textContent = roleInfo.name || "Staff";
+      document.getElementById("staffRoleChip").textContent = roleInfo.designation || "Pharmacy Staff";
+      document.getElementById("welcomeStaffHeading").textContent = `Welcome, ${roleInfo.name}`;
+      document.getElementById("kpiPlBalance").textContent = `${roleInfo.plBalance ?? 12} Days`;
+      document.getElementById("kpiShiftWindow").textContent = roleInfo.shiftTiming || "9:00 AM – 6:00 PM";
+      document.getElementById("kpiDesignation").textContent = roleInfo.designation || "Store Executive";
+
+      const monthKey = currentMonthKey();
+      document.getElementById("kpiMonthName").textContent = `Month: ${monthKey}`;
+
+      // Listen to Staff's Attendance Logs
+      listenCollection("attendance", (records) => {
+        const myLogs = records.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        monthAttendance = myLogs.filter((r) => (r.date || "").startsWith(monthKey));
+
+        const presentCount = monthAttendance.filter((r) => r.punchIn).length;
+        document.getElementById("kpiPresentDays").textContent = presentCount;
+
+        const today = todayISO();
+        todayRecord = myLogs.find((r) => r.date === today) || null;
+        updatePunchUI();
+        renderAttendanceTable(myLogs);
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+
+      // Listen to Approved Reimbursements for Current Month
+      listenCollection("reimbursements", (claims) => {
+        const approvedSum = claims
+          .filter((c) => c.status === "approved" && (c.expenseDate || "").startsWith(monthKey))
+          .reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+        document.getElementById("kpiApprovedClaims").textContent = formatINR(approvedSum);
+      }, [{ field: "staffId", op: "==", value: roleInfo.staffId }]);
+    });
+
+    function updatePunchUI() {
+      const inBtn = document.getElementById("punchInBtn");
+      const outBtn = document.getElementById("punchOutBtn");
+      const badge = document.getElementById("shiftStatusBadge");
+      const detail = document.getElementById("shiftDetailLine");
+
+      if (!todayRecord) {
+        badge.className = "badge badge-amber";
+        badge.textContent = "Not Punched In Today";
+        detail.textContent = "Click 'Punch In' when you arrive at MedForest Nanded store.";
+        inBtn.disabled = false;
+        outBtn.disabled = true;
+      } else if (todayRecord.punchIn && !todayRecord.punchOut) {
+        badge.className = "badge badge-emerald";
+        badge.textContent = `On Duty Since ${formatTimeFromISO(todayRecord.punchIn)}`;
+        detail.textContent = "Your shift is active. Remember to click 'Punch Out' before leaving.";
+        inBtn.disabled = true;
+        outBtn.disabled = false;
+      } else {
+        badge.className = "badge badge-slate";
+        badge.textContent = "Shift Completed Today";
+        detail.textContent = `Punched In: ${formatTimeFromISO(todayRecord.punchIn)} • Punched Out: ${formatTimeFromISO(todayRecord.punchOut)} (${calcWorkedHours(todayRecord.punchIn, todayRecord.punchOut)})`;
+        inBtn.disabled = true;
+        outBtn.disabled = true;
+      }
+    }
+
+    function renderAttendanceTable(logs) {
+      const tbody = document.getElementById("attendanceTableBody");
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-muted" style="text-align:center;">No attendance punches recorded yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logs.slice(0, 31).map((r) => `
+        <tr>
+          <td class="font-bold">${formatReadableDate(r.date)}</td>
+          <td>${formatTimeFromISO(r.punchIn)}</td>
+          <td>${formatTimeFromISO(r.punchOut)}</td>
+          <td>${calcWorkedHours(r.punchIn, r.punchOut)}</td>
+          <td>
+            <span class="badge ${r.punchOut ? "badge-emerald" : "badge-amber"}">
+              ${r.punchOut ? "Present (Full)" : "Active Shift"}
+            </span>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Punch In Action
+    document.getElementById("punchInBtn").addEventListener("click", async () => {
+      if (!staffProfile) return;
+      const btn = document.getElementById("punchInBtn");
+      btn.disabled = true;
+      try {
+        const today = todayISO();
+        const docId = `${staffProfile.staffId}_${today}`;
+        await setRecord("attendance", docId, {
+          staffId: staffProfile.staffId,
+          staffName: staffProfile.name,
+          staffEmail: staffProfile.email,
+          date: today,
+          monthKey: currentMonthKey(),
+          punchIn: new Date().toISOString(),
+          punchOut: null,
+          status: "present"
+        });
+        showToast("Shift Punch-In recorded!", "success");
+      } catch (err) {
+        showToast(err.message || "Punch-in failed.", "error");
+        btn.disabled = false;
+      }
+    });
+
+    // Punch Out Action
+    document.getElementById("punchOutBtn").addEventListener("click", async () => {
+      if (!staffProfile || !todayRecord) return;
+      const btn = document.getElementById("punchOutBtn");
+      btn.disabled = true;
+      try {
+        const docId = `${staffProfile.staffId}_${todayISO()}`;
+        await updateRecord("attendance", docId, {
+          punchOut: new Date().toISOString()
+        });
+        showToast("Shift Punch-Out recorded! Have a great evening.", "success");
+      } catch (err) {
+        showToast(err.message || "Punch-out failed.", "error");
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
