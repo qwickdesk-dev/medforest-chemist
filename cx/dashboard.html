@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard & Unlisted Request | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- Google Login Gate (Shown when logged out) -->
+  <div id="cxLoginGate" class="auth-gate-wrap">
+    <div class="auth-gate-card" style="text-align:center;">
+      <div class="brand-mark" style="margin:0 auto 14px; width:52px; height:52px; font-size:1.45rem;">M</div>
+      <span class="badge badge-emerald">Nanded City Exclusive (431601–06)</span>
+      <h1 style="font-size:1.45rem; font-weight:800; margin-top:12px;">MedForest Customer Portal</h1>
+      <p class="text-muted mt-1" style="font-size:0.85rem; line-height:1.6;">
+        Sign in instantly with your Google account—no password or OTP required. Upload prescriptions, request unlisted products with MRP, and manage monthly medicine refills.
+      </p>
+
+      <button type="button" id="googleSignInBtn" class="btn btn-primary btn-lg btn-block mt-3">
+        Continue with Google Account →
+      </button>
+
+      <div class="card-flat mt-3" style="text-align:left; background:var(--bg-page); font-size:0.77rem; color:var(--text-muted);">
+        <strong>Service Notice:</strong> Doorstep delivery and prescription fulfillment are available strictly within Nanded city pincodes (431601 to 431606).
+      </div>
+
+      <div class="mt-3">
+        <a href="../index.html" class="text-primary font-bold" style="font-size:0.82rem;">← Back to MedForest Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Customer Portal Shell -->
+  <div id="cxPortalApp" class="portal-shell hidden">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Nanded CX App</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-cx">Verified Nanded Customer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">My Pharmacy</div>
+          <a href="dashboard.html" class="sidebar-link active">
+            <span class="sidebar-link-left">🏠 Dashboard & Unlisted</span>
+          </a>
+          <a href="cart-checkout.html" class="sidebar-link">
+            <span class="sidebar-link-left">🛒 Cart & Rx Checkout</span>
+            <span class="sidebar-badge" data-cart-count>0</span>
+          </a>
+          <a href="orders.html" class="sidebar-link">
+            <span class="sidebar-link-left">📦 My Orders & Rx Status</span>
+          </a>
+          <a href="regular-meds.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔄 Regular Route Meds</span>
+          </a>
+
+          <div class="sidebar-section-label">Rewards & Alerts</div>
+          <a href="refer-earn.html" class="sidebar-link">
+            <span class="sidebar-link-left">🎁 Refer & Earn</span>
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <span class="sidebar-link-left">🔔 Refill & Offer Alerts</span>
+            <span class="sidebar-badge" id="sidebarNotifBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">Storefront</div>
+          <a href="../products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Browse Public Store</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="cxLogoutBtn" class="btn btn-outline btn-sm btn-block">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="portal-page-title">Customer Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="portal-topbar-right">
+          <a href="cart-checkout.html" class="btn btn-outline btn-sm">
+            🛒 Cart (<span data-cart-count>0</span>)
+          </a>
+          <div class="user-chip">
+            <img id="cxAvatarImg" src="" alt="User" class="user-avatar" />
+            <span class="user-chip-name" id="cxDisplayName">Customer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- KPI Summary Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Orders</div>
+            <div class="kpi-value" id="kpiTotalOrders">0</div>
+            <div class="kpi-sub">Track approval & bill status</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Regular Route Meds</div>
+            <div class="kpi-value" id="kpiRegularMeds">0</div>
+            <div class="kpi-sub">Auto monthly refill alerts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Reward Credits</div>
+            <div class="kpi-value" id="kpiRewardPts">50</div>
+            <div class="kpi-sub">Referral & loyalty points</div>
+          </div>
+          <div class="kpi-card slate">
+            <div class="kpi-label">Delivery Zone</div>
+            <div class="kpi-value" id="kpiPincodeVal" style="font-size:1.3rem;">Set Pincode</div>
+            <div class="kpi-sub">Nanded (431601–431606)</div>
+          </div>
+        </div>
+
+        <!-- Nanded Delivery Address & Pincode Profile Card -->
+        <div class="card mb-4" style="margin-bottom:24px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:1.08rem; font-weight:800;">Nanded Delivery Profile & Pincode Verification</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Save your Nanded address once for fast checkout and refill deliveries.</p>
+            </div>
+            <span class="badge badge-emerald" id="profileZoneBadge">Nanded Service Zone</span>
+          </div>
+
+          <form id="cxAddressForm">
+            <div class="grid-3" style="gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="profFullName">Full Name</label>
+                <input type="text" id="profFullName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPhone">Mobile / WhatsApp Number</label>
+                <input type="tel" id="profPhone" class="form-control" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPincode">Nanded Pincode</label>
+                <select id="profPincode" class="form-control" required>
+                  <option value="">Select Nanded Pincode</option>
+                  <option value="431601">431601 — Vazirabad / Station Road</option>
+                  <option value="431602">431602 — Shivaji Nagar / Degloor Naka</option>
+                  <option value="431603">431603 — CIDCO / New Nanded</option>
+                  <option value="431604">431604 — Harsh Nagar / Itwara</option>
+                  <option value="431605">431605 — Taroda Naka / Airport Road</option>
+                  <option value="431606">431606 — Vishnupuri / Kautha</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profAddress">Complete Street / Flat / Landmark Address in Nanded</label>
+              <input type="text" id="profAddress" class="form-control" required placeholder="House/Flat No., Colony, Near Hospital/Landmark, Nanded" />
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-sm">
+                Save Nanded Address
+              </button>
+              <a href="cart-checkout.html" class="btn btn-outline btn-sm">Proceed to Cart & Rx Checkout →</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- UNLISTED PRODUCT / MEDICINE PHOTO + MRP REQUEST SECTION -->
+        <div class="grid-2" id="unlisted" style="align-items:start; gap:22px; margin-bottom:28px;">
+          <div class="card" style="border-color:var(--primary-border);">
+            <span class="badge badge-emerald">Custom Store Request</span>
+            <h2 style="font-size:1.12rem; font-weight:800; margin-top:8px;">Request Unlisted Product (Photo + MRP)</h2>
+            <p class="text-muted mt-1" style="font-size:0.8rem; margin-bottom:14px;">
+              Need a specific wellness product, supplement, or medicine not listed in our catalog? Upload its photo and MRP—our Nanded pharmacist team will verify availability and publish or arrange it for you.
+            </p>
+
+            <form id="unlistedRequestForm">
+              <div class="form-group">
+                <label class="form-label" for="unlItemName">Product / Medicine Name</label>
+                <input type="text" id="unlItemName" class="form-control" required placeholder="e.g., Cetaphil Gentle Skin Cleanser 250ml" />
+              </div>
+
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="unlBrand">Brand / Company</label>
+                  <input type="text" id="unlBrand" class="form-control" placeholder="e.g., Galderma" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="unlMrp">Printed MRP (₹)</label>
+                  <input type="number" id="unlMrp" class="form-control" min="1" required placeholder="e.g., 599" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="unlQty">Required Qty</label>
+                  <input type="number" id="unlQty" class="form-control" min="1" value="1" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="unlPhotoInput">Upload Pack / Strip Photo (Shows Name & MRP)</label>
+                <input type="file" id="unlPhotoInput" class="form-control" accept="image/*" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="unlNotes">Additional Notes (Optional)</label>
+                <input type="text" id="unlNotes" class="form-control" placeholder="Urgency, pack size, or doctor prescription note..." />
+              </div>
+
+              <button type="submit" id="unlSubmitBtn" class="btn btn-primary btn-block">
+                Upload Photo & Submit Request
+              </button>
+            </form>
+          </div>
+
+          <!-- Live Status of Customer's Unlisted Requests -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h2 style="font-size:1.08rem; font-weight:800;">My Unlisted Item Requests</h2>
+              <span class="badge badge-slate" id="unlCountBadge">0 Requests</span>
+            </div>
+            <div id="myUnlistedRequestsList">
+              <p class="text-muted" style="font-size:0.84rem;">No unlisted item requests submitted yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Wellness Store Shelf inside Customer Dashboard -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:1.1rem; font-weight:800;">Quick Add From MedForest Store</h2>
+              <p class="text-muted" style="font-size:0.8rem;">Add wellness & OTC items directly to your Nanded checkout cart.</p>
+            </div>
+            <input type="text" id="cxQuickSearch" class="form-control" style="max-width:260px;" placeholder="Filter store items..." />
+          </div>
+
+          <div class="products-grid" id="cxQuickProductsGrid">
+            <!-- Populated from Firestore -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addRecord,
+      fetchRecord,
+      listenCollection,
+      loginCustomerWithGoogle,
+      logoutUser,
+      setRecord,
+      uploadToCloudinary,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      addToCart,
+      calcDiscountPercent,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      isNandedPincode,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    let currentUser = null;
+    let storeProducts = [];
+
+    const loginGate = document.getElementById("cxLoginGate");
+    const portalApp = document.getElementById("cxPortalApp");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await loginCustomerWithGoogle();
+        showToast("Signed in with Google!", "success");
+      } catch (err) {
+        showToast(err.message || "Google Sign-In failed.", "error");
+      }
+    });
+
+    document.getElementById("cxLogoutBtn").addEventListener("click", () => {
+      logoutUser("../index.html");
+    });
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      document.getElementById("cxDisplayName").textContent = user.displayName || "Nanded Customer";
+      const avatar = document.getElementById("cxAvatarImg");
+      avatar.src = user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "MF") + "&background=047857&color=fff";
+
+      // Load Customer Profile
+      const profile = await fetchRecord("customers", user.uid);
+      if (profile) {
+        document.getElementById("profFullName").value = profile.name || user.displayName || "";
+        document.getElementById("profPhone").value = profile.phone || "";
+        document.getElementById("profPincode").value = profile.pincode || "";
+        document.getElementById("profAddress").value = profile.address || "";
+        document.getElementById("kpiRewardPts").textContent = profile.rewardPoints ?? 50;
+        document.getElementById("kpiPincodeVal").textContent = profile.pincode || "Not Set";
+      } else {
+        document.getElementById("profFullName").value = user.displayName || "";
+      }
+
+      // Listen to Customer's Orders Count
+      listenCollection("orders", (orders) => {
+        document.getElementById("kpiTotalOrders").textContent = orders.length;
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+
+      // Listen to Regular Medicines Count
+      listenCollection("regular_meds", (meds) => {
+        document.getElementById("kpiRegularMeds").textContent = meds.length;
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+
+      // Listen to Unread Notifications Count
+      listenCollection("notifications", (notifs) => {
+        const unread = notifs.filter((n) => !n.read).length;
+        document.getElementById("sidebarNotifBadge").textContent = unread;
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+
+      // Listen to Customer's Unlisted Item Requests
+      listenCollection("unlisted_requests", (reqs) => {
+        document.getElementById("unlCountBadge").textContent = `${reqs.length} Request(s)`;
+        const box = document.getElementById("myUnlistedRequestsList");
+        if (reqs.length === 0) {
+          box.innerHTML = `<p class="text-muted" style="font-size:0.84rem;">No unlisted item requests submitted yet.</p>`;
+          return;
+        }
+        box.innerHTML = reqs.map((r) => {
+          const badgeClass =
+            r.status === "approved" ? "badge-emerald" : r.status === "declined" ? "badge-rose" : "badge-amber";
+          const statusLabel =
+            r.status === "approved" ? "Approved & Available" : r.status === "declined" ? "Declined" : "Under Pharmacist Review";
+          return `
+            <div class="card-flat" style="margin-bottom:10px; display:flex; gap:12px; align-items:flex-start;">
+              ${r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.itemName}" style="width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--border-color);" />` : ""}
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <strong style="font-size:0.9rem;">${r.itemName}</strong>
+                  <span class="badge ${badgeClass}">${statusLabel}</span>
+                </div>
+                <p class="text-muted" style="font-size:0.78rem; margin-top:3px;">
+                  MRP: <strong>${formatINR(r.mrp)}</strong> • Qty: ${r.qty} • ${formatReadableDate(r.createdAt)}
+                </p>
+                ${r.adminNote ? `<p style="font-size:0.78rem; color:var(--primary); margin-top:4px; font-weight:600;">Pharmacist Note: ${r.adminNote}</p>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }, [{ field: "customerUid", op: "==", value: user.uid }]);
+    });
+
+    // Save Nanded Address Profile
+    document.getElementById("cxAddressForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const pin = document.getElementById("profPincode").value;
+      if (!isNandedPincode(pin)) {
+        showToast("Only Nanded city pincodes (431601–431606) are supported.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("saveProfileBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        await setRecord("customers", currentUser.uid, {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          name: document.getElementById("profFullName").value.trim(),
+          phone: document.getElementById("profPhone").value.trim(),
+          pincode: pin,
+          city: "Nanded",
+          address: document.getElementById("profAddress").value.trim()
+        });
+        document.getElementById("kpiPincodeVal").textContent = pin;
+        showToast("Nanded delivery address saved!", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to save profile.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Nanded Address";
+      }
+    });
+
+    // Submit Unlisted Product Photo + MRP Request
+    document.getElementById("unlistedRequestForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const file = document.getElementById("unlPhotoInput").files[0];
+      if (!file) {
+        showToast("Please select a product photo showing name & MRP.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("unlSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading Photo to Cloudinary...";
+
+      try {
+        const imageUrl = await uploadToCloudinary(file, "unlisted_requests");
+        btn.textContent = "Submitting to MedForest Admin...";
+
+        await addRecord("unlisted_requests", {
+          customerUid: currentUser.uid,
+          customerName: document.getElementById("profFullName").value.trim() || currentUser.displayName,
+          customerEmail: currentUser.email,
+          customerPhone: document.getElementById("profPhone").value.trim(),
+          itemName: document.getElementById("unlItemName").value.trim(),
+          brand: document.getElementById("unlBrand").value.trim(),
+          mrp: Number(document.getElementById("unlMrp").value),
+          qty: Number(document.getElementById("unlQty").value) || 1,
+          notes: document.getElementById("unlNotes").value.trim(),
+          imageUrl,
+          status: "pending",
+          adminNote: ""
+        });
+
+        showToast("Unlisted item request sent to MedForest Pharmacist Desk!", "success");
+        e.target.reset();
+      } catch (err) {
+        showToast(err.message || "Upload failed. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload Photo & Submit Request";
+      }
+    });
+
+    // Quick Store Shelf Render
+    function renderQuickStore(filterText = "") {
+      const q = filterText.toLowerCase();
+      const filtered = storeProducts.filter(
+        (p) => !q || (p.name || "").toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q)
+      );
+      const grid = document.getElementById("cxQuickProductsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-muted" style="grid-column:1/-1; font-size:0.84rem;">No store items found. Use the Unlisted Item form above to upload photo & MRP.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.slice(0, 8).map((p) => {
+        const off = calcDiscountPercent(p.mrp, p.price);
+        return `
+          <div class="product-card">
+            <div>
+              <div class="product-thumb-wrap" style="height:125px;">
+                ${off > 0 ? `<span class="product-discount-tag">${off}% OFF</span>` : ""}
+                <img src="${p.imageUrl || "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80"}" alt="${p.name}" />
+              </div>
+              <div class="product-brand">${p.brand || "MedForest"}</div>
+              <h3 class="product-title">${p.name}</h3>
+              <div class="product-price-row">
+                <span class="price-selling">${formatINR(p.price)}</span>
+                ${Number(p.mrp) > Number(p.price) ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-quick-add="${p.id}">
+              + Add to Cart
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-quick-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = storeProducts.find((x) => x.id === btn.dataset.quickAdd);
+          if (item) addToCart(item, 1);
+        });
+      });
+    }
+
+    listenCollection("products", (items) => {
+      storeProducts = items.filter((p) => p.inStock !== false);
+      renderQuickStore(document.getElementById("cxQuickSearch").value);
+    });
+
+    document.getElementById("cxQuickSearch").addEventListener("input", (e) => {
+      renderQuickStore(e.target.value);
+    });
+  </script>
+</body>
+</html>
