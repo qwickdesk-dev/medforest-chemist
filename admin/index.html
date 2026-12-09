@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Super-Admin ERP & Command Center | MedForest Chemist Nanded</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/portals.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- Owner & Staff Unified Email Login Gate -->
+  <div id="adminLoginGate" class="auth-gate-wrap">
+    <div class="auth-gate-card">
+      <div style="text-align:center;">
+        <div class="brand-mark" style="margin:0 auto 14px; width:50px; height:50px; font-size:1.4rem;">M</div>
+        <span class="badge badge-slate">MedForest Nanded ERP & HR</span>
+        <h1 style="font-size:1.42rem; font-weight:800; margin-top:10px;">Management & Staff Login</h1>
+        <p class="text-muted mt-1" style="font-size:0.83rem;">
+          Sign in with your authorized MedForest Owner or Employee email credentials.
+        </p>
+      </div>
+
+      <form id="adminLoginForm" class="mt-3">
+        <div class="form-group">
+          <label class="form-label" for="adminEmailInput">Registered Email ID</label>
+          <input
+            type="email"
+            id="adminEmailInput"
+            class="form-control"
+            required
+            placeholder="medforestchemist@gmail.com"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassInput">Password</label>
+          <input
+            type="password"
+            id="adminPassInput"
+            class="form-control"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+        <button type="submit" id="adminLoginBtn" class="btn btn-primary btn-block btn-lg">
+          Sign In to Portal →
+        </button>
+      </form>
+
+      <div class="mt-3" style="display:flex; justify-content:space-between; font-size:0.8rem;">
+        <a href="../index.html" class="text-muted font-bold">← Public Website</a>
+        <a href="../cx/dashboard.html" class="text-primary font-bold">Customer Google Login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Owner Super-Admin ERP Shell -->
+  <div id="adminPortalApp" class="portal-shell hidden">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="portal-sidebar" id="portalSidebar">
+      <div>
+        <div class="sidebar-brand-box">
+          <a href="../index.html" class="brand-logo">
+            <div class="brand-mark" style="width:36px; height:36px; font-size:1.05rem;">M</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="font-size:1.05rem;">MedForest</span>
+              <span class="brand-tagline">Owner Super-Admin</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="padding:12px 16px 0;">
+          <span class="portal-role-chip role-admin">Founder • Sainath Gaikwad</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Executive Overview</div>
+          <a href="index.html" class="sidebar-link active">
+            <span class="sidebar-link-left">📊 Command Center</span>
+          </a>
+
+          <div class="sidebar-section-label">Store & Orders</div>
+          <a href="orders-rx.html" class="sidebar-link">
+            <span class="sidebar-link-left">🩺 Orders & Rx Verification</span>
+            <span class="sidebar-badge" id="navPendingOrdersBadge">0</span>
+          </a>
+          <a href="cms-products.html" class="sidebar-link">
+            <span class="sidebar-link-left">💊 Products, Banners & Unlisted</span>
+            <span class="sidebar-badge" id="navUnlistedBadge">0</span>
+          </a>
+
+          <div class="sidebar-section-label">HR, Expenses & Expansion</div>
+          <a href="hr-payroll.html" class="sidebar-link">
+            <span class="sidebar-link-left">👥 Staff, Leaves & Payroll</span>
+            <span class="sidebar-badge" id="navHrPendingBadge">0</span>
+          </a>
+          <a href="expenses-franchises.html" class="sidebar-link">
+            <span class="sidebar-link-left">💰 Shop Expenses & Franchises</span>
+          </a>
+
+          <div class="sidebar-section-label">Live Website</div>
+          <a href="../index.html" class="sidebar-link">
+            <span class="sidebar-link-left">🌐 View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm btn-block">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="portal-topbar-left">
+          <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menu">☰</button>
+          <h1 class="portal-page-title">Nanded Store Command Center</h1>
+        </div>
+
+        <div class="portal-topbar-right">
+          <input type="month" id="adminMonthFilter" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;" />
+          <div class="user-chip">
+            <div class="user-avatar" style="background:var(--secondary);">SG</div>
+            <span class="user-chip-name">SAINATH GAIKWAD</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <!-- Executive Financial & Operations KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Approved Order Revenue</div>
+            <div class="kpi-value" id="kpiMonthlyRevenue">₹0</div>
+            <div class="kpi-sub" id="kpiApprovedOrdersSub">0 approved/delivered orders</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">Total Outflow (Expenses + Payroll)</div>
+            <div class="kpi-value" id="kpiTotalOutflow">₹0</div>
+            <div class="kpi-sub" id="kpiOutflowSplit">Shop Exp: ₹0 • Payroll: ₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Store Balance</div>
+            <div class="kpi-value" id="kpiNetProfit">₹0</div>
+            <div class="kpi-sub">Revenue minus recorded expenses</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Action Queue (Pending)</div>
+            <div class="kpi-value" id="kpiActionQueueCount">0</div>
+            <div class="kpi-sub" id="kpiQueueDetail">Rx Orders, Claims & Leaves</div>
+          </div>
+        </div>
+
+        <!-- Quick Action Shortcuts -->
+        <div class="grid-4 mb-4" style="margin-bottom:24px;">
+          <a href="orders-rx.html" class="card" style="border-color:var(--primary-border);">
+            <span class="badge badge-amber" id="cardRxBadge">0 Pending</span>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-top:8px;">Verify Prescriptions</h3>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">Approve or decline Nanded Rx orders & enter final bill.</p>
+          </a>
+
+          <a href="cms-products.html" class="card">
+            <span class="badge badge-emerald" id="cardUnlistedBadge">0 Requests</span>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-top:8px;">Catalog & Unlisted Items</h3>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">Add products, Cloudinary banners, coupons & review CX uploads.</p>
+          </a>
+
+          <a href="hr-payroll.html" class="card">
+            <span class="badge badge-slate" id="cardHrBadge">0 HR Items</span>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-top:8px;">Staff, Leaves & Claims</h3>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">Add staff, approve leaves/claims & calculate net salaries.</p>
+          </a>
+
+          <a href="expenses-franchises.html" class="card">
+            <span class="badge badge-slate" id="cardOppBadge">0 Inquiries</span>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-top:8px;">Shop Expenses & Franchises</h3>
+            <p class="text-muted mt-1" style="font-size:0.78rem;">Log rent/electricity/stock bills & manage Nanded franchises.</p>
+          </a>
+        </div>
+
+        <!-- Two-Column Live Priority Queues -->
+        <div class="grid-2" style="align-items:start; gap:22px;">
+          <!-- Left: Latest Pending Customer Orders & Rx -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Recent Nanded Orders & Rx Queue</h2>
+                <p class="text-muted" style="font-size:0.78rem;">Requires pharmacist verification & final bill entry.</p>
+              </div>
+              <a href="orders-rx.html" class="btn btn-primary btn-sm">Open Full Desk →</a>
+            </div>
+
+            <div id="recentOrdersPreview">
+              <p class="text-muted" style="font-size:0.84rem;">Loading customer orders...</p>
+            </div>
+          </div>
+
+          <!-- Right: Pending Staff Claims, Leaves & Franchise Inquiries -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:1.08rem; font-weight:800;">Pending HR & Expansion Alerts</h2>
+                <p class="text-muted" style="font-size:0.78rem;">Staff leave requests, expense claims & franchise leads.</p>
+              </div>
+              <a href="hr-payroll.html" class="btn btn-outline btn-sm">Manage HR →</a>
+            </div>
+
+            <div id="hrAlertsPreview">
+              <p class="text-muted" style="font-size:0.84rem;">Loading operational alerts...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      listenCollection,
+      loginStaffOrOwner,
+      logoutUser,
+      resolvePortalRole,
+      watchAuth
+    } from "../js/firebase-core.js";
+    import {
+      calculateStaffPayroll,
+      currentMonthKey,
+      formatINR,
+      formatReadableDate,
+      initPortalSidebar,
+      showToast
+    } from "../js/app-utils.js";
+
+    initPortalSidebar();
+
+    const loginGate = document.getElementById("adminLoginGate");
+    const portalApp = document.getElementById("adminPortalApp");
+    const monthFilter = document.getElementById("adminMonthFilter");
+    monthFilter.value = currentMonthKey();
+
+    let state = {
+      orders: [],
+      unlisted: [],
+      staff: [],
+      attendance: [],
+      leaves: [],
+      claims: [],
+      shopExpenses: [],
+      opportunities: []
+    };
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("adminLoginBtn");
+      btn.disabled = true;
+      btn.textContent = "Authenticating...";
+
+      try {
+        const email = document.getElementById("adminEmailInput").value;
+        const pass = document.getElementById("adminPassInput").value;
+        const info = await loginStaffOrOwner(email, pass);
+        if (info.role === "staff") {
+          window.location.href = "../staff/dashboard.html";
+          return;
+        }
+        showToast("Welcome back, Sainath Gaikwad!", "success");
+      } catch (err) {
+        showToast(err.message || "Invalid credentials.", "error");
+        btn.disabled = false;
+        btn.textContent = "Sign In to Portal →";
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutUser("../index.html"));
+
+    function recomputeDashboard() {
+      const month = monthFilter.value || currentMonthKey();
+
+      // 1. Orders & Revenue
+      const pendingOrders = state.orders.filter((o) => (o.status || "pending") === "pending");
+      const approvedOrders = state.orders.filter((o) => o.status === "approved" || o.status === "delivered");
+      const revenue = approvedOrders.reduce((sum, o) => {
+        const amt = o.approvedFinalAmount !== null && o.approvedFinalAmount !== undefined
+          ? Number(o.approvedFinalAmount)
+          : Number(o.estimatedTotal) || 0;
+        return sum + amt;
+      }, 0);
+
+      // 2. Shop Expenses for Selected Month
+      const monthShopExp = state.shopExpenses
+        .filter((e) => (e.date || "").startsWith(month))
+        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+      // 3. Total Estimated Payroll for Selected Month
+      let monthPayrollTotal = 0;
+      state.staff.forEach((st) => {
+        if (st.status === "inactive") return;
+        const presentDays = state.attendance.filter(
+          (a) => a.staffId === st.id && (a.date || "").startsWith(month) && a.punchIn
+        ).length;
+        const paidLeaves = state.leaves
+          .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === true && (l.fromDate || "").startsWith(month))
+          .reduce((s, l) => s + (Number(l.days) || 0), 0);
+        const unpaidLeaves = state.leaves
+          .filter((l) => l.staffId === st.id && l.status === "approved" && l.isPaidLeave === false && (l.fromDate || "").startsWith(month))
+          .reduce((s, l) => s + (Number(l.days) || 0), 0);
+        const approvedClaims = state.claims
+          .filter((c) => c.staffId === st.id && c.status === "approved" && (c.expenseDate || "").startsWith(month))
+          .reduce((s, c) => s + (Number(c.amount) || 0), 0);
+
+        const pay = calculateStaffPayroll({
+          baseSalary: Number(st.baseSalary) || 0,
+          presentDays,
+          approvedPaidLeaves: paidLeaves,
+          unpaidLeaves,
+          approvedReimbursements: approvedClaims,
+          workingDaysInMonth: 30
+        });
+        monthPayrollTotal += pay.netPayable;
+      });
+
+      const totalOutflow = monthShopExp + monthPayrollTotal;
+      const netProfit = revenue - totalOutflow;
+
+      // 4. Pending Counts
+      const pendingUnlisted = state.unlisted.filter((u) => (u.status || "pending") === "pending");
+      const pendingLeaves = state.leaves.filter((l) => (l.status || "pending") === "pending");
+      const pendingClaims = state.claims.filter((c) => (c.status || "pending") === "pending");
+      const newOpps = state.opportunities.filter((op) => (op.status || "new") === "new");
+      const totalQueue = pendingOrders.length + pendingUnlisted.length + pendingLeaves.length + pendingClaims.length;
+
+      // Update KPI Cards & Badges
+      document.getElementById("kpiMonthlyRevenue").textContent = formatINR(revenue);
+      document.getElementById("kpiApprovedOrdersSub").textContent = `${approvedOrders.length} approved/delivered orders`;
+      document.getElementById("kpiTotalOutflow").textContent = formatINR(totalOutflow);
+      document.getElementById("kpiOutflowSplit").textContent = `Shop Exp: ${formatINR(monthShopExp)} • Payroll: ${formatINR(monthPayrollTotal)}`;
+      document.getElementById("kpiNetProfit").textContent = formatINR(netProfit);
+      document.getElementById("kpiActionQueueCount").textContent = totalQueue;
+      document.getElementById("kpiQueueDetail").textContent = `${pendingOrders.length} Orders • ${pendingClaims.length} Claims • ${pendingLeaves.length} Leaves`;
+
+      document.getElementById("navPendingOrdersBadge").textContent = pendingOrders.length;
+      document.getElementById("navUnlistedBadge").textContent = pendingUnlisted.length;
+      document.getElementById("navHrPendingBadge").textContent = pendingLeaves.length + pendingClaims.length;
+
+      document.getElementById("cardRxBadge").textContent = `${pendingOrders.length} Pending`;
+      document.getElementById("cardUnlistedBadge").textContent = `${pendingUnlisted.length} Unlisted`;
+      document.getElementById("cardHrBadge").textContent = `${pendingLeaves.length + pendingClaims.length} HR Pending`;
+      document.getElementById("cardOppBadge").textContent = `${newOpps.length} New Leads`;
+
+      // Render Recent Orders Preview
+      const ordersBox = document.getElementById("recentOrdersPreview");
+      const sortedOrders = [...state.orders].sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (sortedOrders.length === 0) {
+        ordersBox.innerHTML = `<p class="text-muted" style="font-size:0.84rem;">No customer orders received yet.</p>`;
+      } else {
+        ordersBox.innerHTML = sortedOrders.slice(0, 5).map((o) => {
+          const st = o.status || "pending";
+          const badge =
+            st === "approved" || st === "delivered"
+              ? "badge-emerald"
+              : st === "declined"
+              ? "badge-rose"
+              : "badge-amber";
+          return `
+            <div class="card-flat" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <strong style="font-size:0.88rem;">#${o.orderNumber || o.id.slice(0, 6)}</strong>
+                  <span class="badge ${badge}">${st.toUpperCase()}</span>
+                </div>
+                <div class="text-muted" style="font-size:0.76rem; margin-top:3px;">
+                  ${o.customerName} (${o.pincode}) • ${o.rxImageUrl ? "📎 Rx Attached" : "Cart Items"}
+                </div>
+              </div>
+              <a href="orders-rx.html" class="btn btn-outline btn-sm">Review →</a>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render HR & Expansion Alerts Preview
+      const alertsBox = document.getElementById("hrAlertsPreview");
+      const alertRows = [];
+      pendingClaims.slice(0, 3).forEach((c) => {
+        alertRows.push(`
+          <div class="card-flat" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge badge-amber">Expense Claim</span>
+              <div class="font-bold mt-1" style="font-size:0.85rem;">${c.staffName} — ${formatINR(c.amount)}</div>
+              <div class="text-muted" style="font-size:0.75rem;">${c.category} • ${formatReadableDate(c.expenseDate)}</div>
+            </div>
+            <a href="hr-payroll.html" class="btn btn-outline btn-sm">Verify</a>
+          </div>
+        `);
+      });
+      pendingLeaves.slice(0, 3).forEach((l) => {
+        alertRows.push(`
+          <div class="card-flat" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge badge-slate">Leave Request</span>
+              <div class="font-bold mt-1" style="font-size:0.85rem;">${l.staffName} (${l.days} Day)</div>
+              <div class="text-muted" style="font-size:0.75rem;">${l.leaveType} • From ${formatReadableDate(l.fromDate)}</div>
+            </div>
+            <a href="hr-payroll.html" class="btn btn-outline btn-sm">Review</a>
+          </div>
+        `);
+      });
+      newOpps.slice(0, 2).forEach((op) => {
+        alertRows.push(`
+          <div class="card-flat" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge badge-emerald">${op.type}</span>
+              <div class="font-bold mt-1" style="font-size:0.85rem;">${op.name} (${op.area})</div>
+              <div class="text-muted" style="font-size:0.75rem;">📞 ${op.phone}</div>
+            </div>
+            <a href="expenses-franchises.html" class="btn btn-outline btn-sm">View</a>
+          </div>
+        `);
+      });
+
+      alertsBox.innerHTML =
+        alertRows.length > 0
+          ? alertRows.join("")
+          : `<p class="text-muted" style="font-size:0.84rem;">All staff claims, leave requests, and inquiries are up to date.</p>`;
+    }
+
+    monthFilter.addEventListener("change", recomputeDashboard);
+
+    watchAuth(async (user) => {
+      if (!user) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      const roleInfo = await resolvePortalRole(user);
+      if (!roleInfo) {
+        loginGate.classList.remove("hidden");
+        portalApp.classList.add("hidden");
+        return;
+      }
+
+      if (roleInfo.role === "staff") {
+        window.location.href = "../staff/dashboard.html";
+        return;
+      }
+
+      loginGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      listenCollection("orders", (items) => { state.orders = items; recomputeDashboard(); });
+      listenCollection("unlisted_requests", (items) => { state.unlisted = items; recomputeDashboard(); });
+      listenCollection("staff", (items) => { state.staff = items; recomputeDashboard(); });
+      listenCollection("attendance", (items) => { state.attendance = items; recomputeDashboard(); });
+      listenCollection("leaves", (items) => { state.leaves = items; recomputeDashboard(); });
+      listenCollection("reimbursements", (items) => { state.claims = items; recomputeDashboard(); });
+      listenCollection("shop_expenses", (items) => { state.shopExpenses = items; recomputeDashboard(); });
+      listenCollection("opportunities", (items) => { state.opportunities = items; recomputeDashboard(); });
+    });
+  </script>
+</body>
+</html>
